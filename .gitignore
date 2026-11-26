@@ -12,3 +12,6 @@ __pycache__/
 # Local logs and scratch output (never commit these)
 logs/
 *.log
+
+# Built website (python -m src.build_site)
+_site/

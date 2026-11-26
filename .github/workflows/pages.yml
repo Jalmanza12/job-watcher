@@ -1,0 +1,42 @@
+# Publish the website to GitHub Pages.
+# Runs on pushes to main (site changes), by hand, and is called by the daily
+# pipeline after it commits new data (pushes made by the workflow's own token
+# do not trigger other workflows, so the daily pipeline calls this directly).
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main            # the latest commit, including today's data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build site (site/ + data/history.csv + data/status.json)
+        run: python -m src.build_site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
