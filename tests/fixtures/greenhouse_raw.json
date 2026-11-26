@@ -1,0 +1,473 @@
+{
+ "jobs": {
+  "jobs": [
+   {
+    "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8250300?t=gh_src=&gh_jid=8250300",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": true
+     }
+    ],
+    "internal_job_id": 3569481,
+    "location": {
+     "name": "Chicago, IL; Menlo Park, CA; New York, NY"
+    },
+    "metadata": [
+     {
+      "id": 4288026,
+      "name": "Careers Page Bucket",
+      "value": "FINANCE & STRATEGY",
+      "value_type": "single_select"
+     }
+    ],
+    "id": 8250300,
+    "updated_at": "2026-10-30T11:15:01-04:00",
+    "requisition_id": "JR109638",
+    "title": "Senior Manager, Valuation",
+    "company_name": "Robinhood",
+    "first_published": "2026-10-16T20:19:52-04:00",
+    "language": "en",
+    "application_deadline": null
+   },
+   {
+    "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8324648?t=gh_src=&gh_jid=8324648",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": true
+     }
+    ],
+    "internal_job_id": 3598694,
+    "location": {
+     "name": "Chicago, IL; Menlo Park, CA; New York, NY"
+    },
+    "metadata": [
+     {
+      "id": 4288026,
+      "name": "Careers Page Bucket",
+      "value": "FINANCE & STRATEGY",
+      "value_type": "single_select"
+     }
+    ],
+    "id": 8324648,
+    "updated_at": "2026-10-30T11:25:35-04:00",
+    "requisition_id": "JR109809",
+    "title": "Senior Payroll Tax Specialist",
+    "company_name": "Robinhood",
+    "first_published": "2026-10-29T11:20:17-04:00",
+    "language": "en",
+    "application_deadline": null
+   },
+   {
+    "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8186166?t=gh_src=&gh_jid=8186166",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 3542430,
+    "location": {
+     "name": "London, UK"
+    },
+    "metadata": [
+     {
+      "id": 4288026,
+      "name": "Careers Page Bucket",
+      "value": "INFRASTRUCTURE ENGINEERING",
+      "value_type": "single_select"
+     }
+    ],
+    "id": 8186166,
+    "updated_at": "2026-11-10T13:17:33-05:00",
+    "requisition_id": "JR109440",
+    "title": "Staff Software Engineer, Exchange Platform",
+    "company_name": "Robinhood",
+    "first_published": "2026-10-09T10:55:03-04:00",
+    "language": "en",
+    "application_deadline": "2026-12-13T10:55:03-05:00"
+   },
+   {
+    "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8232853?t=gh_src=&gh_jid=8232853",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 3562596,
+    "location": {
+     "name": "London, UK"
+    },
+    "metadata": [
+     {
+      "id": 4288026,
+      "name": "Careers Page Bucket",
+      "value": "SOFTWARE ENGINEERING",
+      "value_type": "single_select"
+     }
+    ],
+    "id": 8232853,
+    "updated_at": "2026-11-10T13:17:35-05:00",
+    "requisition_id": "JR109517",
+    "title": "Senior Software Engineer, Prime",
+    "company_name": "Robinhood",
+    "first_published": "2026-09-29T06:53:40-04:00",
+    "language": "en",
+    "application_deadline": null
+   },
+   {
+    "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8105960?t=gh_src=&gh_jid=8105960",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 3511577,
+    "location": {
+     "name": "Luxembourg, Luxembourg (Bitstamp)"
+    },
+    "metadata": [
+     {
+      "id": 4288026,
+      "name": "Careers Page Bucket",
+      "value": "COMPLIANCE, RISK, & FRAUD",
+      "value_type": "single_select"
+     }
+    ],
+    "id": 8105960,
+    "updated_at": "2026-11-06T12:16:47-05:00",
+    "requisition_id": "JR109207",
+    "title": "ICT Risk Oversight Lead",
+    "company_name": "Robinhood",
+    "first_published": "2026-08-24T03:06:34-04:00",
+    "language": "en",
+    "application_deadline": null
+   },
+   {
+    "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8350712?t=gh_src=&gh_jid=8350712",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 3599825,
+    "location": {
+     "name": "Luxembourg, Luxembourg (Bitstamp)"
+    },
+    "metadata": [
+     {
+      "id": 4288026,
+      "name": "Careers Page Bucket",
+      "value": "OPERATIONS",
+      "value_type": "single_select"
+     }
+    ],
+    "id": 8350712,
+    "updated_at": "2026-11-23T17:30:05-05:00",
+    "requisition_id": "JR109717",
+    "title": "President, Bitstamp Europe",
+    "company_name": "Robinhood",
+    "first_published": "2026-11-05T13:55:20-05:00",
+    "language": "en",
+    "application_deadline": null
+   },
+   {
+    "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/6732930002",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": true
+     }
+    ],
+    "internal_job_id": 3569481,
+    "location": {
+     "name": "Stamford, CT and New York, NY"
+    },
+    "metadata": [
+     {
+      "id": 4288026,
+      "name": "Careers Page Bucket",
+      "value": "FINANCE & STRATEGY",
+      "value_type": "single_select"
+     }
+    ],
+    "id": 6732930002,
+    "updated_at": "2026-10-30T11:15:01-04:00",
+    "requisition_id": "JR109638",
+    "title": "Investment Services Emerging Talent Network",
+    "company_name": "Robinhood",
+    "first_published": "2023-09-08T11:13:57-04:00",
+    "language": "en",
+    "application_deadline": null
+   }
+  ],
+  "meta": {
+   "total": 7
+  }
+ },
+ "departments": {
+  "departments": [
+   {
+    "id": 78087,
+    "name": "Accounting",
+    "parent_id": null,
+    "child_ids": [],
+    "jobs": [
+     {
+      "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8250300?t=gh_src=&gh_jid=8250300",
+      "data_compliance": [
+       {
+        "type": "gdpr",
+        "requires_consent": false,
+        "requires_processing_consent": false,
+        "requires_retention_consent": false,
+        "retention_period": null,
+        "demographic_data_consent_applies": true
+       }
+      ],
+      "internal_job_id": 3569481,
+      "location": {
+       "name": "Chicago, IL; Menlo Park, CA; New York, NY"
+      },
+      "metadata": [
+       {
+        "id": 4288026,
+        "name": "Careers Page Bucket",
+        "value": "FINANCE & STRATEGY",
+        "value_type": "single_select"
+       }
+      ],
+      "id": 8250300,
+      "updated_at": "2026-10-30T11:15:01-04:00",
+      "requisition_id": "JR109638",
+      "title": "Senior Manager, Valuation",
+      "company_name": "Robinhood",
+      "first_published": "2026-10-16T20:19:52-04:00",
+      "language": "en",
+      "application_deadline": null
+     },
+     {
+      "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8324648?t=gh_src=&gh_jid=8324648",
+      "data_compliance": [
+       {
+        "type": "gdpr",
+        "requires_consent": false,
+        "requires_processing_consent": false,
+        "requires_retention_consent": false,
+        "retention_period": null,
+        "demographic_data_consent_applies": true
+       }
+      ],
+      "internal_job_id": 3598694,
+      "location": {
+       "name": "Chicago, IL; Menlo Park, CA; New York, NY"
+      },
+      "metadata": [
+       {
+        "id": 4288026,
+        "name": "Careers Page Bucket",
+        "value": "FINANCE & STRATEGY",
+        "value_type": "single_select"
+       }
+      ],
+      "id": 8324648,
+      "updated_at": "2026-10-30T11:25:35-04:00",
+      "requisition_id": "JR109809",
+      "title": "Senior Payroll Tax Specialist",
+      "company_name": "Robinhood",
+      "first_published": "2026-10-29T11:20:17-04:00",
+      "language": "en",
+      "application_deadline": null
+     }
+    ]
+   },
+   {
+    "id": 336704,
+    "name": "Bitstamp - Engineering Division",
+    "parent_id": null,
+    "child_ids": [],
+    "jobs": [
+     {
+      "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8186166?t=gh_src=&gh_jid=8186166",
+      "data_compliance": [
+       {
+        "type": "gdpr",
+        "requires_consent": false,
+        "requires_processing_consent": false,
+        "requires_retention_consent": false,
+        "retention_period": null,
+        "demographic_data_consent_applies": false
+       }
+      ],
+      "internal_job_id": 3542430,
+      "location": {
+       "name": "London, UK"
+      },
+      "metadata": [
+       {
+        "id": 4288026,
+        "name": "Careers Page Bucket",
+        "value": "INFRASTRUCTURE ENGINEERING",
+        "value_type": "single_select"
+       }
+      ],
+      "id": 8186166,
+      "updated_at": "2026-11-10T13:17:33-05:00",
+      "requisition_id": "JR109440",
+      "title": "Staff Software Engineer, Exchange Platform",
+      "company_name": "Robinhood",
+      "first_published": "2026-10-09T10:55:03-04:00",
+      "language": "en",
+      "application_deadline": "2026-12-13T10:55:03-05:00"
+     },
+     {
+      "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8232853?t=gh_src=&gh_jid=8232853",
+      "data_compliance": [
+       {
+        "type": "gdpr",
+        "requires_consent": false,
+        "requires_processing_consent": false,
+        "requires_retention_consent": false,
+        "retention_period": null,
+        "demographic_data_consent_applies": false
+       }
+      ],
+      "internal_job_id": 3562596,
+      "location": {
+       "name": "London, UK"
+      },
+      "metadata": [
+       {
+        "id": 4288026,
+        "name": "Careers Page Bucket",
+        "value": "SOFTWARE ENGINEERING",
+        "value_type": "single_select"
+       }
+      ],
+      "id": 8232853,
+      "updated_at": "2026-11-10T13:17:35-05:00",
+      "requisition_id": "JR109517",
+      "title": "Senior Software Engineer, Prime",
+      "company_name": "Robinhood",
+      "first_published": "2026-09-29T06:53:40-04:00",
+      "language": "en",
+      "application_deadline": null
+     }
+    ]
+   },
+   {
+    "id": 308270,
+    "name": "Bitstamp G and A",
+    "parent_id": null,
+    "child_ids": [],
+    "jobs": [
+     {
+      "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8105960?t=gh_src=&gh_jid=8105960",
+      "data_compliance": [
+       {
+        "type": "gdpr",
+        "requires_consent": false,
+        "requires_processing_consent": false,
+        "requires_retention_consent": false,
+        "retention_period": null,
+        "demographic_data_consent_applies": false
+       }
+      ],
+      "internal_job_id": 3511577,
+      "location": {
+       "name": "Luxembourg, Luxembourg (Bitstamp)"
+      },
+      "metadata": [
+       {
+        "id": 4288026,
+        "name": "Careers Page Bucket",
+        "value": "COMPLIANCE, RISK, & FRAUD",
+        "value_type": "single_select"
+       }
+      ],
+      "id": 8105960,
+      "updated_at": "2026-11-06T12:16:47-05:00",
+      "requisition_id": "JR109207",
+      "title": "ICT Risk Oversight Lead",
+      "company_name": "Robinhood",
+      "first_published": "2026-08-24T03:06:34-04:00",
+      "language": "en",
+      "application_deadline": null
+     },
+     {
+      "absolute_url": "https://boards.greenhouse.io/robinhood/jobs/8350712?t=gh_src=&gh_jid=8350712",
+      "data_compliance": [
+       {
+        "type": "gdpr",
+        "requires_consent": false,
+        "requires_processing_consent": false,
+        "requires_retention_consent": false,
+        "retention_period": null,
+        "demographic_data_consent_applies": false
+       }
+      ],
+      "internal_job_id": 3599825,
+      "location": {
+       "name": "Luxembourg, Luxembourg (Bitstamp)"
+      },
+      "metadata": [
+       {
+        "id": 4288026,
+        "name": "Careers Page Bucket",
+        "value": "OPERATIONS",
+        "value_type": "single_select"
+       }
+      ],
+      "id": 8350712,
+      "updated_at": "2026-11-23T17:30:05-05:00",
+      "requisition_id": "JR109717",
+      "title": "President, Bitstamp Europe",
+      "company_name": "Robinhood",
+      "first_published": "2026-11-05T13:55:20-05:00",
+      "language": "en",
+      "application_deadline": null
+     }
+    ]
+   },
+   {
+    "id": 157420,
+    "name": "Activation Division",
+    "parent_id": null,
+    "child_ids": [],
+    "jobs": []
+   }
+  ]
+ }
+}
