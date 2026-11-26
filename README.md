@@ -3,7 +3,7 @@
 [![Daily pipeline](https://github.com/Jalmanza12/job-watcher/actions/workflows/daily.yml/badge.svg)](https://github.com/Jalmanza12/job-watcher/actions/workflows/daily.yml)
 [![Tests](https://github.com/Jalmanza12/job-watcher/actions/workflows/tests.yml/badge.svg)](https://github.com/Jalmanza12/job-watcher/actions/workflows/tests.yml)
 
-> Status: **Phase 3 – daily raw collection is live.** Sections marked _(coming)_ are filled in as each phase is built.
+> Status: **Phase 4 – daily collection, history and status are live.** Sections marked _(coming)_ are filled in as each phase is built.
 
 A daily pipeline that watches the public job boards of 16 finance/fintech employers,
 saves the raw JSON each day, rebuilds a reproducible posting history, opens a GitHub
@@ -71,7 +71,34 @@ unexpected response shape makes the whole source fail for that run (it never cou
 
 Live check of every source (calls the real APIs, saves nothing): `python -m src.check_sources`
 
-## Title rule _(coming)_
+## Title rule (`in_role`)
+
+My role is **financial and data analyst work**: financial analyst, FP&A, strategic finance,
+data analyst, business intelligence, and investment / credit / quant / risk / accounting
+analysts. The rule lives in `src/roles.py` and reads only the job title, lower-cased, matching
+whole words, in this order:
+
+1. **Strong phrase → in.** `fp&a`, `fp & a`, `financial planning`, `financial analyst`,
+   `finance analyst`, `financial data analyst`, `data analyst`, `business intelligence`,
+   `strategic finance`, `quantitative analyst`, `quant analyst`, `investment analyst`,
+   `credit analyst`.
+2. **Exclude word → out.** `engineer`, `engineering`, `developer`, `scientist`, `security`,
+   `cyber`, `threat`, `systems analyst`, `it`, `network`, `site reliability`, `compliance`, `kyc`,
+   `kyb`, `aml`, `edd`, `financial crimes`, `fraud`, `scam`, `complaints`, `privacy`,
+   `account executive`, `sales development`, `recruiter`, `talent`, `compensation`, `hris`,
+   `procurement`, `sourcing`, `product manager`.
+3. **`analytics` → in** (e.g. "Manager, Marketing Analytics").
+4. **`analyst` plus a finance/data word → in.** Words: finance, financial, financing, data,
+   business, investment, credit, risk, quantitative, quant, treasury, pricing, revenue,
+   monetization, accounting, valuation, tax, cost, accounts payable, accounts receivable, ar,
+   reporting, insights, portfolio, fund, equity, capital, macro, sector, research, fundamental,
+   trading, banking, deal, economic, strategy, forecasting, budget, payments.
+5. **Anything else → out.**
+
+Examples: "Senior Financial Analyst, FP&A" → in; "Fund Reporting Analyst" → in;
+"Security Analyst" → out; "Analytics Engineer" → out; "Senior Analyst" (no domain word) → out.
+On 2026-11-26 the rule marked about 110 of 3,459 postings as in my role.
+Because history is rebuilt from raw files, changing the rule re-classifies every day of history.
 ## Raw data
 
 `python -m src.collect` runs once per day (GitHub Actions). It:
@@ -100,12 +127,52 @@ Testing options: `python -m src.collect --date 2026-11-26 --raw-dir /some/tmp/ra
 The collector always exits normally (even if every source fails) so the run still finishes and
 commits its record; a run where everything failed adds no raw files and so no successful date.
 
-## History logic, status file _(coming)_
+## History (`data/history.csv`)
+
+**Command that builds the history file from the raw files:**
+
+```bash
+python -m src.history
+```
+
+`src/history.py` never reads the existing `history.csv`. It replays every raw file, oldest date
+first, so deleting `history.csv` and running the command again produces the identical file.
+
+For each date, for each source **that has a raw file on that date**:
+
+| Situation | Result |
+|---|---|
+| Posting listed for the first time | `first_seen` = that date, `status` = open; `first_run` = true if this is the source's first raw file |
+| Posting listed again | `last_seen` = that date, `status` = open, `removed_date` cleared, `first_seen` unchanged |
+| Previously open posting no longer listed | `status` = removed, `removed_date` = that date |
+| Source has **no** raw file that day (it failed) | nothing changes for its postings |
+
+One row per posting, sorted by `posting_id` (`<source>:<source_id>`). Descriptive columns
+(title, location, …) and `in_role` reflect the latest version of the posting. `in_role` and
+`first_run` are written as `true`/`false`; dates are UTC `YYYY-MM-DD`; columns a source does not
+provide are left empty.
+
+Columns: `posting_id, source, source_id, employer, title, location, department, posted_date, url,
+in_role, first_run, first_seen, last_seen, status, removed_date`.
+
+## Status file (`data/status.json`)
+
+`python -m src.status` (run after the history build) writes:
+
+| Key | Meaning | Computed from |
+|---|---|---|
+| `run_time` | UTC time of the latest run | latest `data/runs/<date>.json` |
+| `first_run_date` | date of the earliest raw file | `data/raw/` |
+| `days_with_success` | number of different dates with a raw file | `data/raw/` |
+| `open` | postings with status open | `history.csv` |
+| `new_today` | first seen on the latest run date, excluding first-run postings | `history.csv` |
+| `removed_today` | removed on the latest run date | `history.csv` |
+| `sources` | `name`, `ok`, `count` for every source in the latest run | latest run record |
 ## GitHub Actions
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `.github/workflows/daily.yml` | every day 06:17 UTC, backup run 18:17 UTC, + manual "Run workflow" | checkout → Python 3.12 → install → collect → commit & push `data/` |
+| `.github/workflows/daily.yml` | every day 06:17 UTC, backup run 18:17 UTC, + manual "Run workflow" | checkout → Python 3.12 → install → collect → build history → write status → commit & push `data/` |
 | `.github/workflows/tests.yml` | every push and pull request | runs `pytest -v` |
 
 The daily workflow uses the built-in `GITHUB_TOKEN` (no stored credentials) with
@@ -129,14 +196,22 @@ activity for 60 days; re-enable it from the Actions tab if that ever happens.
 | `src/log.py` | Shared UTC console logging |
 | `src/adapters.py` | Fetches each board's JSON and converts it to the common posting columns |
 | `src/collect.py` | Daily collection: saves raw files for successful sources, records failures |
+| `src/roles.py` | The title rule that sets `in_role` |
+| `src/history.py` | Rebuilds `data/history.csv` from the raw files only |
+| `src/status.py` | Writes `data/status.json` for the latest run |
 | `src/check_sources.py` | Live smoke test: prints job counts and missing-field counts per source |
 | `tests/test_adapters.py` | Conversion and error-handling tests for every ATS (no network) |
 | `tests/test_collect.py` | Collector tests: failures, empty boards, same-day re-runs |
+| `tests/test_roles.py` | Title rule examples (in and out of role) |
+| `tests/test_history.py` | first_seen, last_seen, removal, reopening, failed sources, reproducibility |
+| `tests/test_status.py` | status.json counts |
 | `tests/fixtures/*.json` | Trimmed real responses from 2026-11-26 used by the tests |
 | `tests/test_config.py` | Checks the watch list and fixed paths |
 | `pytest.ini` | pytest settings (test folder, import path) |
 | `requirements.txt` | Pinned Python dependencies |
 | `data/raw/<date>/<source>.json.gz` | Daily compressed raw responses (filled by the pipeline) |
+| `data/history.csv` | One row per posting ever seen (built from raw files) |
+| `data/status.json` | Summary of the latest run |
 | `data/runs/<date>.json` | Result (ok/count/error) of every source for that day's latest run |
 | `.github/workflows/daily.yml` | Daily pipeline workflow |
 | `.github/workflows/tests.yml` | Runs the tests on every push |

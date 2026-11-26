@@ -1,5 +1,6 @@
 # Daily pipeline: collect every job board and commit the raw data.
-# Later phases add: build history, write status.json, open the daily Issue.
+# Then rebuilds history.csv from the raw files and writes status.json.
+# A later phase adds: open the daily Issue.
 name: Daily pipeline
 
 on:
@@ -37,6 +38,12 @@ jobs:
 
       - name: Collect raw job data
         run: python -m src.collect
+
+      - name: Build history from raw files
+        run: python -m src.history
+
+      - name: Write status file
+        run: python -m src.status
 
       - name: Commit and push generated data
         run: |
