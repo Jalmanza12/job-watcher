@@ -172,7 +172,7 @@ in_role, first_run, first_seen, last_seen, status, removed_date`.
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `.github/workflows/daily.yml` | every day 06:17 UTC, backup run 18:17 UTC, + manual "Run workflow" | checkout → Python 3.12 → install → collect → build history → write status → commit & push `data/` |
+| `.github/workflows/daily.yml` | every day 06:17 UTC, backup run 18:17 UTC, + manual "Run workflow" | checkout → Python 3.12 → install → collect → build history → write status → open/update Issue → commit & push `data/` |
 | `.github/workflows/tests.yml` | every push and pull request | runs `pytest -v` |
 
 The daily workflow uses the built-in `GITHUB_TOKEN` (no stored credentials) with
@@ -183,7 +183,23 @@ same-day run replaces that day's files, a day with two runs still counts once.
 GitHub may start scheduled runs late, and it pauses scheduled workflows in a repository with no
 activity for 60 days; re-enable it from the Actions tab if that ever happens.
 
-## Issues, Pages _(coming)_
+## GitHub Issues
+
+`python -m src.issue` (run by the daily workflow) opens one Issue per day, **titled with the run's
+UTC date** (e.g. `2026-11-27`) and labelled `daily-report`. The Issue lists every new posting
+(first seen that day, excluding first-run postings) and every removed posting, each as a link
+with its employer and location; in-role postings are listed first and marked ⭐. It also shows
+the counts and any failed sources.
+
+- It is opened every day, even when nothing changed ("_None today._").
+- A second run on the same day **updates** that day's Issue instead of opening another.
+- Every other open `daily-report` Issue (the previous day's) is closed.
+- Authentication uses the workflow's built-in `GITHUB_TOKEN` (`issues: write` permission); no
+  credentials are stored in the repository.
+- Very large days are truncated below GitHub's 65,536-character limit with a note.
+- Preview locally without posting: `python -m src.issue --dry-run`
+
+## GitHub Pages _(coming)_
 ## Website and PWA _(coming)_
 ## Testing _(coming)_
 
@@ -199,12 +215,14 @@ activity for 60 days; re-enable it from the Actions tab if that ever happens.
 | `src/roles.py` | The title rule that sets `in_role` |
 | `src/history.py` | Rebuilds `data/history.csv` from the raw files only |
 | `src/status.py` | Writes `data/status.json` for the latest run |
+| `src/issue.py` | Opens/updates the daily Issue and closes the previous one |
 | `src/check_sources.py` | Live smoke test: prints job counts and missing-field counts per source |
 | `tests/test_adapters.py` | Conversion and error-handling tests for every ATS (no network) |
 | `tests/test_collect.py` | Collector tests: failures, empty boards, same-day re-runs |
 | `tests/test_roles.py` | Title rule examples (in and out of role) |
 | `tests/test_history.py` | first_seen, last_seen, removal, reopening, failed sources, reproducibility |
 | `tests/test_status.py` | status.json counts |
+| `tests/test_issue.py` | Issue text and create/update/close logic (fake GitHub) |
 | `tests/fixtures/*.json` | Trimmed real responses from 2026-11-26 used by the tests |
 | `tests/test_config.py` | Checks the watch list and fixed paths |
 | `pytest.ini` | pytest settings (test folder, import path) |

@@ -1,6 +1,5 @@
 # Daily pipeline: collect every job board and commit the raw data.
-# Then rebuilds history.csv from the raw files and writes status.json.
-# A later phase adds: open the daily Issue.
+# Then rebuilds history.csv from the raw files, writes status.json, and opens the daily Issue.
 name: Daily pipeline
 
 on:
@@ -44,6 +43,15 @@ jobs:
 
       - name: Write status file
         run: python -m src.status
+
+      # Uses the workflow's built-in token: no credentials are stored in the repo.
+      # continue-on-error: if GitHub's Issue API hiccups, the data is still committed,
+      # so the day still counts as a successful run.
+      - name: Open or update today's Issue, close the previous one
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m src.issue
 
       - name: Commit and push generated data
         run: |
