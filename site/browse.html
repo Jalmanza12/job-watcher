@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse · Job Watcher</title>
+  <meta name="description" content="Browse open finance and data analyst job postings.">
+  <meta name="theme-color" content="#1b64be">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site"><div class="inner">
+    <a class="brand" href="index.html">Job Watcher</a>
+    <nav><a href="index.html">Today</a><a href="browse.html">Browse</a><a href="market.html">Market</a></nav>
+  </div></header>
+  <div id="offline-banner" hidden>Offline — showing the last data this device loaded.</div>
+
+  <main>
+    <h1>Browse open postings</h1>
+    <p class="sub">As of the last run (<span id="as-of">loading…</span>). Star a posting to add it to your shortlist; it is saved in this browser.</p>
+
+    <section class="card">
+      <div class="controls">
+        <div>
+          <div class="meta" style="font-size:.8rem;margin-bottom:4px">Show</div>
+          <div class="toggle" role="group" aria-label="Which postings">
+            <button type="button" id="role-mine" aria-pressed="true">In my role</button>
+            <button type="button" id="role-all" aria-pressed="false">All postings</button>
+          </div>
+        </div>
+        <label>Search titles <input type="search" id="search" placeholder="e.g. FP&A, credit, data"></label>
+        <label>Employer <select id="employer"><option value="">All employers</option></select></label>
+        <label>Location <select id="location"><option value="">All locations</option></select></label>
+        <label>Days open
+          <select id="days">
+            <option value="">Any</option>
+            <option value="0-1">0–1 days</option>
+            <option value="0-7">7 days or less</option>
+            <option value="0-30">30 days or less</option>
+            <option value="31-">More than 30 days</option>
+          </select>
+        </label>
+        <label>Sort by first seen
+          <select id="sort">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+          </select>
+        </label>
+        <label style="flex-direction:row;align-items:center;gap:8px;color:var(--text)">
+          <input type="checkbox" id="starred-only"> Shortlist only (<span id="star-count">0</span>)
+        </label>
+      </div>
+    </section>
+
+    <p class="result-count" id="result-count"></p>
+    <section class="card" style="padding:4px 18px">
+      <table class="jobs">
+        <thead><tr><th></th><th>Title</th><th>Employer</th><th>Location</th><th>First seen</th><th>Days open</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p style="text-align:center"><button type="button" id="more" hidden>Show more</button></p>
+    </section>
+  </main>
+  <footer>“Days open” = days between the posting's first-seen date and the last run. Postings first seen on a source's first day were already open before watching started.</footer>
+
+  <script src="js/metrics.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/browse.js"></script>
+</body>
+</html>
