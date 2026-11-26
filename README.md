@@ -3,7 +3,7 @@
 [![Daily pipeline](https://github.com/Jalmanza12/job-watcher/actions/workflows/daily.yml/badge.svg)](https://github.com/Jalmanza12/job-watcher/actions/workflows/daily.yml)
 [![Tests](https://github.com/Jalmanza12/job-watcher/actions/workflows/tests.yml/badge.svg)](https://github.com/Jalmanza12/job-watcher/actions/workflows/tests.yml)
 
-> Status: **Phase 4 – daily collection, history and status are live.** Sections marked _(coming)_ are filled in as each phase is built.
+> Status: **pipeline, Issues and website are live.**
 
 A daily pipeline that watches the public job boards of 16 finance/fintech employers,
 saves the raw JSON each day, rebuilds a reproducible posting history, opens a GitHub
@@ -97,7 +97,7 @@ whole words, in this order:
 
 Examples: "Senior Financial Analyst, FP&A" → in; "Fund Reporting Analyst" → in;
 "Security Analyst" → out; "Analytics Engineer" → out; "Senior Analyst" (no domain word) → out.
-On 2026-11-26 the rule marked about 110 of 3,459 postings as in my role.
+On 2026-11-26 the rule marked 119 of 3,459 postings as in my role.
 Because history is rebuilt from raw files, changing the rule re-classifies every day of history.
 ## Raw data
 
@@ -199,9 +199,78 @@ the counts and any failed sources.
 - Very large days are truncated below GitHub's 65,536-character limit with a note.
 - Preview locally without posting: `python -m src.issue --dry-run`
 
-## GitHub Pages _(coming)_
-## Website and PWA _(coming)_
-## Testing _(coming)_
+## Website (GitHub Pages)
+
+Live site: **https://jalmanza12.github.io/job-watcher/**
+
+The site is plain HTML, CSS and JavaScript (no build framework). Every page fetches
+`data/status.json` and `data/history.csv` in the browser and does all calculations there
+(`site/js/metrics.js`), so nothing on the site is hard-coded. All three pages share one
+navigation bar, one stylesheet and one set of fonts and colors, with a dark mode.
+
+| Page | What it shows |
+|---|---|
+| **Today** (`index.html`) | Time of the last run; the status (✓ count / ✗ failed) of every source; days with a successful run, open, new today and removed today (from `status.json`); the lists of new and removed postings in the latest run, with links |
+| **Browse** (`browse.html`) | Open postings with: In my role (default) / All postings switch; employer, location and days-open filters; title search; sort by first-seen date (newest/oldest); an Apply link on every posting; a ☆/★ star that saves the posting to a shortlist in `localStorage` (survives reloads) and a "Shortlist only" view |
+| **Market** (`market.html`) | Six findings, each with a heading that states the finding (computed live), an explanatory paragraph, a chart (Chart.js) and a data table |
+
+Market definitions (implemented in `site/js/metrics.js`):
+
+1. **New postings per day** – rows with `first_run = false`, counted by `first_seen`; all postings and in-role postings.
+2. **Removed postings per day** – rows counted by `removed_date`.
+3. **Open postings per employer** – rows with `status = open`, counted by employer.
+4. **Days open** – for rows with `status = removed` and `first_run = false`: `removed_date − first_seen` in days; the median is reported.
+5. **Share removed within seven days** – among rows with `first_run = false` and `first_seen ≤ last run − 7 days`, the share with a removed date and `removed_date − first_seen ≤ 7`.
+6. **Top locations** – the ten most common `location` values among open rows (blank shown as "Not listed").
+
+The "last run" is the date of `run_time` in `status.json`. Early in the project some sections
+show "not enough history yet": e.g. section 5 needs postings first seen at least seven days
+after watching started.
+
+**Deployment.** `.github/workflows/pages.yml` runs `python -m src.build_site`, which copies
+`site/` plus `data/history.csv` and `data/status.json` into `_site/`, and publishes it with
+GitHub Pages (source: GitHub Actions). It runs on every push to `main`, and the daily pipeline
+calls it after committing new data.
+
+Run the site locally:
+
+```bash
+python -m src.build_site
+python -m http.server -d _site 8000     # open http://localhost:8000
+```
+
+## PWA and offline use
+
+- `site/manifest.webmanifest` – name, colors, start page and icons (192 px, 512 px and a
+  maskable 512 px icon), so browsers offer **Install app**.
+- `site/service-worker.js` – pre-caches the pages, CSS, JavaScript, Chart.js and icons when it
+  installs, then answers every request **network first**: online, pages and data files come
+  from the network and a copy is saved; offline, the saved copy is served, so the site opens
+  and shows the last data it loaded, with an "Offline" banner.
+
+To install: open the live site in Chrome or Edge → install icon in the address bar (or menu →
+*Install Job Watcher*). To test offline: open the site once online, then DevTools → Network →
+*Offline* and reload.
+## Testing
+
+```bash
+pytest -v
+```
+
+All tests use local fixture data or temporary folders, never the live job boards, so they are
+deterministic. GitHub Actions runs them on every push (`.github/workflows/tests.yml`, badge at
+the top).
+
+| Test file | Covers |
+|---|---|
+| `tests/test_config.py` | watch list (≥ 15 sources, unique names) and the fixed file paths |
+| `tests/test_adapters.py` | conversion of each ATS (Greenhouse, Ashby, Lever) to the common columns; HTTP errors, timeouts, bad JSON, unexpected shapes, missing fields |
+| `tests/test_collect.py` | raw files for successes only, failures don't stop the run, empty boards, same-day re-runs |
+| `tests/test_roles.py` | the title rule, with real titles in and out of role |
+| `tests/test_history.py` | first_seen, last_seen, first_run, removal, reopening, failed-source days, late-starting sources, CSV format, reproducibility |
+| `tests/test_status.py` | status.json counts |
+| `tests/test_issue.py` | Issue text, create / update same day / close previous |
+| `tests/test_market_numbers.py` | runs `site/js/metrics.js` in Node and checks every Market number against an independent Python calculation (synthetic multi-week history and the real `history.csv`) |
 
 ## Repository structure (so far)
 
@@ -233,4 +302,20 @@ the counts and any failed sources.
 | `data/runs/<date>.json` | Result (ok/count/error) of every source for that day's latest run |
 | `.github/workflows/daily.yml` | Daily pipeline workflow |
 | `.github/workflows/tests.yml` | Runs the tests on every push |
+| `.github/workflows/pages.yml` | Builds and deploys the site to GitHub Pages |
+| `src/build_site.py` | Assembles `_site/` (site files + data files) for GitHub Pages |
+| `site/index.html` | Today page |
+| `site/browse.html` | Browse page |
+| `site/market.html` | Market page |
+| `site/css/style.css` | Shared fonts, colors, navigation and layout for all pages |
+| `site/js/metrics.js` | All calculations (CSV parsing, Today lists, Market sections); also runs in Node for tests |
+| `site/js/common.js` | Loads the data files, offline banner, shared helpers, service-worker registration |
+| `site/js/today.js` | Fills the Today page |
+| `site/js/browse.js` | Browse filters, search, sort and the localStorage shortlist |
+| `site/js/market.js` | Builds the six Market sections and charts |
+| `site/vendor/chart.umd.min.js` | Chart.js 4.4.1 (MIT), kept in the repo so charts also work offline |
+| `site/manifest.webmanifest` | Web app manifest (installable PWA) |
+| `site/service-worker.js` | Offline support: network-first with a cached fallback |
+| `site/icons/*.png` | App icons |
+| `tests/test_market_numbers.py` | Market numbers (JavaScript) vs an independent Python calculation |
 | `.gitattributes` | Marks raw `.json.gz` files as binary for git |
