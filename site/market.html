@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market · Job Watcher</title>
+  <meta name="description" content="What the job-posting history says about the market, computed in the browser.">
+  <meta name="theme-color" content="#1b64be">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site"><div class="inner">
+    <a class="brand" href="index.html">Job Watcher</a>
+    <nav><a href="index.html">Today</a><a href="browse.html">Browse</a><a href="market.html">Market</a></nav>
+  </div></header>
+  <div id="offline-banner" hidden>Offline — showing the last data this device loaded.</div>
+
+  <main>
+    <h1>Market</h1>
+    <p class="sub">Every number below is calculated in your browser from <a href="data/history.csv">history.csv</a>
+      (<span id="row-count">…</span> postings, last run <span id="as-of">…</span>), so this page updates as the history grows.
+      Postings with <code>first_run = true</code> were already open when watching started, so their start date is unknown;
+      they are left out where noted.</p>
+
+    <section class="card finding" id="s1">
+      <h2 id="s1-h">New postings per day</h2>
+      <p id="s1-p"></p>
+      <div class="chart-box"><canvas id="c1" aria-label="New postings per day chart" role="img"></canvas></div>
+      <details class="table-view"><summary>Show data table</summary><div id="t1"></div></details>
+    </section>
+
+    <section class="card finding" id="s2">
+      <h2 id="s2-h">Removed postings per day</h2>
+      <p id="s2-p"></p>
+      <div class="chart-box"><canvas id="c2" aria-label="Removed postings per day chart" role="img"></canvas></div>
+      <details class="table-view"><summary>Show data table</summary><div id="t2"></div></details>
+    </section>
+
+    <section class="card finding" id="s3">
+      <h2 id="s3-h">Open postings per employer</h2>
+      <p id="s3-p"></p>
+      <div class="chart-box tall"><canvas id="c3" aria-label="Open postings per employer chart" role="img"></canvas></div>
+      <details class="table-view"><summary>Show data table</summary><div id="t3"></div></details>
+    </section>
+
+    <section class="card finding" id="s4">
+      <h2 id="s4-h">Days open</h2>
+      <p id="s4-p"></p>
+      <div class="chart-box"><canvas id="c4" aria-label="Days open distribution chart" role="img"></canvas></div>
+      <details class="table-view"><summary>Show data table</summary><div id="t4"></div></details>
+    </section>
+
+    <section class="card finding" id="s5">
+      <h2 id="s5-h">Share removed within seven days</h2>
+      <p id="s5-p"></p>
+      <div class="chart-box"><canvas id="c5" aria-label="Removed within seven days chart" role="img"></canvas></div>
+      <details class="table-view"><summary>Show data table</summary><div id="t5"></div></details>
+    </section>
+
+    <section class="card finding" id="s6">
+      <h2 id="s6-h">Top locations among open postings</h2>
+      <p id="s6-p"></p>
+      <div class="chart-box tall"><canvas id="c6" aria-label="Top locations chart" role="img"></canvas></div>
+      <details class="table-view"><summary>Show data table</summary><div id="t6"></div></details>
+    </section>
+  </main>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/metrics.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/market.js"></script>
+</body>
+</html>
