@@ -1,6 +1,9 @@
 # Job Watcher
 
-> Status: **Phase 1 – project setup.** Sections marked _(coming)_ are filled in as each phase is built.
+[![Daily pipeline](https://github.com/Jalmanza12/job-watcher/actions/workflows/daily.yml/badge.svg)](https://github.com/Jalmanza12/job-watcher/actions/workflows/daily.yml)
+[![Tests](https://github.com/Jalmanza12/job-watcher/actions/workflows/tests.yml/badge.svg)](https://github.com/Jalmanza12/job-watcher/actions/workflows/tests.yml)
+
+> Status: **Phase 3 – daily raw collection is live.** Sections marked _(coming)_ are filled in as each phase is built.
 
 A daily pipeline that watches the public job boards of 16 finance/fintech employers,
 saves the raw JSON each day, rebuilds a reproducible posting history, opens a GitHub
@@ -69,8 +72,45 @@ unexpected response shape makes the whole source fail for that run (it never cou
 Live check of every source (calls the real APIs, saves nothing): `python -m src.check_sources`
 
 ## Title rule _(coming)_
-## Raw data, history logic, status file _(coming)_
-## GitHub Actions, Issues, Pages _(coming)_
+## Raw data
+
+`python -m src.collect` runs once per day (GitHub Actions). It:
+
+1. takes the current **UTC** date,
+2. calls every source independently,
+3. on success saves the response, unchanged and gzip-compressed, to
+   `data/raw/<UTC_DATE>/<source>.json.gz` (Greenhouse files hold both of its responses as
+   `{"jobs": ..., "departments": ...}`),
+4. on failure (HTTP error, timeout, invalid JSON, unexpected shape, or 0 postings) saves
+   **no file** for that source, logs the error and continues with the next source,
+5. writes `data/last_run.json` with `ok`/`count`/`error` for every source in this run.
+
+**A raw file existing is the definition of a successful source-day.** The history builder only
+makes removal decisions for a source on dates where its raw file exists, so a failed source is
+never mistaken for all of its jobs being removed.
+
+Same-day re-runs: a new success replaces that day's file; a failure leaves an earlier
+successful file from the same day untouched. Files are written atomically (temp file + rename)
+and gzip timestamps are zeroed, so identical responses give identical bytes.
+
+Testing options: `python -m src.collect --date 2026-11-26 --raw-dir /some/tmp/dir --last-run /some/tmp/last_run.json`
+
+## History logic, status file _(coming)_
+## GitHub Actions
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `.github/workflows/daily.yml` | every day 06:17 UTC + manual "Run workflow" | checkout → Python 3.12 → install → collect → commit & push `data/` |
+| `.github/workflows/tests.yml` | every push and pull request | runs `pytest -v` |
+
+The daily workflow uses the built-in `GITHUB_TOKEN` (no stored credentials) with
+`contents: write` and `issues: write` permissions. A `concurrency` group stops two runs from
+writing data at once. The workflow only fails if **every** source fails.
+
+GitHub may start scheduled runs late, and it pauses scheduled workflows in a repository with no
+activity for 60 days; re-enable it from the Actions tab if that ever happens.
+
+## Issues, Pages _(coming)_
 ## Website and PWA _(coming)_
 ## Testing _(coming)_
 
@@ -82,10 +122,16 @@ Live check of every source (calls the real APIs, saves nothing): `python -m src.
 | `src/sources.py` | The 16 watched employers plus verified backups |
 | `src/log.py` | Shared UTC console logging |
 | `src/adapters.py` | Fetches each board's JSON and converts it to the common posting columns |
+| `src/collect.py` | Daily collection: saves raw files for successful sources, records failures |
 | `src/check_sources.py` | Live smoke test: prints job counts and missing-field counts per source |
 | `tests/test_adapters.py` | Conversion and error-handling tests for every ATS (no network) |
+| `tests/test_collect.py` | Collector tests: failures, empty boards, same-day re-runs |
 | `tests/fixtures/*.json` | Trimmed real responses from 2026-11-26 used by the tests |
 | `tests/test_config.py` | Checks the watch list and fixed paths |
 | `pytest.ini` | pytest settings (test folder, import path) |
 | `requirements.txt` | Pinned Python dependencies |
-| `data/raw/` | Daily compressed raw responses (filled by the pipeline) |
+| `data/raw/<date>/<source>.json.gz` | Daily compressed raw responses (filled by the pipeline) |
+| `data/last_run.json` | Per-source result of the latest run |
+| `.github/workflows/daily.yml` | Daily pipeline workflow |
+| `.github/workflows/tests.yml` | Runs the tests on every push |
+| `.gitattributes` | Marks raw `.json.gz` files as binary for git |
