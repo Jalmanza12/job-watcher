@@ -83,29 +83,35 @@ Live check of every source (calls the real APIs, saves nothing): `python -m src.
    `{"jobs": ..., "departments": ...}`),
 4. on failure (HTTP error, timeout, invalid JSON, unexpected shape, or 0 postings) saves
    **no file** for that source, logs the error and continues with the next source,
-5. writes `data/last_run.json` with `ok`/`count`/`error` for every source in this run.
+5. records the result of every source, success or failure (`ok`, `count`, `error`), in
+   `data/runs/<UTC_DATE>.json`.
 
 **A raw file existing is the definition of a successful source-day.** The history builder only
 makes removal decisions for a source on dates where its raw file exists, so a failed source is
 never mistaken for all of its jobs being removed.
 
-Same-day re-runs: a new success replaces that day's file; a failure leaves an earlier
-successful file from the same day untouched. Files are written atomically (temp file + rename)
+Same-day re-runs **replace** that day's raw files: a success overwrites the file, and a failure
+deletes any file an earlier run saved that day, so the day's folder always matches the latest
+run and each day counts once. Files are written atomically (temp file + rename)
 and gzip timestamps are zeroed, so identical responses give identical bytes.
 
-Testing options: `python -m src.collect --date 2026-11-26 --raw-dir /some/tmp/dir --last-run /some/tmp/last_run.json`
+Testing options: `python -m src.collect --date 2026-11-26 --raw-dir /some/tmp/raw --runs-dir /some/tmp/runs`
+
+The collector always exits normally (even if every source fails) so the run still finishes and
+commits its record; a run where everything failed adds no raw files and so no successful date.
 
 ## History logic, status file _(coming)_
 ## GitHub Actions
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `.github/workflows/daily.yml` | every day 06:17 UTC + manual "Run workflow" | checkout → Python 3.12 → install → collect → commit & push `data/` |
+| `.github/workflows/daily.yml` | every day 06:17 UTC, backup run 18:17 UTC, + manual "Run workflow" | checkout → Python 3.12 → install → collect → commit & push `data/` |
 | `.github/workflows/tests.yml` | every push and pull request | runs `pytest -v` |
 
 The daily workflow uses the built-in `GITHUB_TOKEN` (no stored credentials) with
 `contents: write` and `issues: write` permissions. A `concurrency` group stops two runs from
-writing data at once. The workflow only fails if **every** source fails.
+writing data at once. The backup run guards against a delayed or skipped schedule; because a
+same-day run replaces that day's files, a day with two runs still counts once.
 
 GitHub may start scheduled runs late, and it pauses scheduled workflows in a repository with no
 activity for 60 days; re-enable it from the Actions tab if that ever happens.
@@ -131,7 +137,7 @@ activity for 60 days; re-enable it from the Actions tab if that ever happens.
 | `pytest.ini` | pytest settings (test folder, import path) |
 | `requirements.txt` | Pinned Python dependencies |
 | `data/raw/<date>/<source>.json.gz` | Daily compressed raw responses (filled by the pipeline) |
-| `data/last_run.json` | Per-source result of the latest run |
+| `data/runs/<date>.json` | Result (ok/count/error) of every source for that day's latest run |
 | `.github/workflows/daily.yml` | Daily pipeline workflow |
 | `.github/workflows/tests.yml` | Runs the tests on every push |
 | `.gitattributes` | Marks raw `.json.gz` files as binary for git |

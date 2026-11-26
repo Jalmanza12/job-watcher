@@ -62,11 +62,19 @@ def test_empty_board_is_treated_as_failure(tmp_path):
     assert not (tmp_path / "2026-11-26" / "ramp.json.gz").exists()
 
 
-def test_same_day_failure_keeps_earlier_successful_file(tmp_path):
+def test_same_day_rerun_replaces_raw_files_including_failures(tmp_path):
+    # Assignment: a second run on the same day replaces that day's raw files.
     C.collect("2026-11-26", tmp_path, SRC, fake_fetch())
-    before = (tmp_path / "2026-11-26" / "ramp.json.gz").read_bytes()
+    assert (tmp_path / "2026-11-26" / "ramp.json.gz").exists()
     C.collect("2026-11-26", tmp_path, SRC, fake_fetch(fail={"ramp"}))
-    assert (tmp_path / "2026-11-26" / "ramp.json.gz").read_bytes() == before
+    assert not (tmp_path / "2026-11-26" / "ramp.json.gz").exists()
+    assert (tmp_path / "2026-11-26" / "palantir.json.gz").exists()
+
+
+def test_failure_does_not_touch_other_days(tmp_path):
+    C.collect("2026-11-25", tmp_path, SRC, fake_fetch())
+    C.collect("2026-11-26", tmp_path, SRC, fake_fetch(fail={"ramp"}))
+    assert (tmp_path / "2026-11-25" / "ramp.json.gz").exists()
 
 
 def test_same_day_rerun_is_byte_identical(tmp_path):
@@ -77,21 +85,25 @@ def test_same_day_rerun_is_byte_identical(tmp_path):
     assert first == second  # no spurious git changes on a re-run
 
 
-def test_main_writes_last_run_and_exit_code(tmp_path, monkeypatch):
+def run_main(tmp_path):
+    return C.main(["--date", "2026-11-26", "--raw-dir", str(tmp_path / "raw"),
+                   "--runs-dir", str(tmp_path / "runs")])
+
+
+def test_main_records_every_source_result_for_the_day(tmp_path, monkeypatch):
     monkeypatch.setattr(C, "SOURCES", SRC)
     monkeypatch.setattr(C, "fetch_raw", fake_fetch(fail={"ramp"}))
-    last = tmp_path / "last_run.json"
-    code = C.main(["--date", "2026-11-26", "--raw-dir", str(tmp_path / "raw"), "--last-run", str(last)])
-    data = json.loads(last.read_text())
-    assert code == 0  # partial failure does not fail the workflow
-    assert data["run_date"] == "2026-11-26"
+    assert run_main(tmp_path) == 0  # partial failure still a successful run
+    data = json.loads((tmp_path / "runs" / "2026-11-26.json").read_text())
+    assert data["run_date"] == "2026-11-26" and data["run_time"].endswith("Z")
     assert [(s["name"], s["ok"]) for s in data["sources"]] == [
         ("ramp", False), ("palantir", True), ("robinhood", True)]
 
 
-def test_main_exit_code_1_when_every_source_fails(tmp_path, monkeypatch):
+def test_main_still_finishes_when_every_source_fails(tmp_path, monkeypatch):
+    # A run must finish (and the workflow commit) even if all sources fail.
     monkeypatch.setattr(C, "SOURCES", SRC)
     monkeypatch.setattr(C, "fetch_raw", fake_fetch(fail={"ramp", "palantir", "robinhood"}))
-    code = C.main(["--date", "2026-11-26", "--raw-dir", str(tmp_path / "raw"),
-                   "--last-run", str(tmp_path / "last_run.json")])
-    assert code == 1
+    assert run_main(tmp_path) == 0
+    data = json.loads((tmp_path / "runs" / "2026-11-26.json").read_text())
+    assert not any(s["ok"] for s in data["sources"])
