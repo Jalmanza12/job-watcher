@@ -38,3 +38,15 @@ BACKUP_SOURCES = [
     {"name": "airbnb",     "employer": "Airbnb",     "ats": "greenhouse", "token": "airbnb"},
     {"name": "betterment", "employer": "Betterment", "ats": "greenhouse", "token": "betterment"},
 ]
+
+# Sources that were watched in the past and then dropped. Their raw files stay
+# in data/raw/, so the history builder still needs to know how to parse them.
+RETIRED_SOURCES: list[dict] = []
+
+
+def source_by_name(name: str) -> dict:
+    """Look up any source (active, backup or retired) by its short name."""
+    for s in SOURCES + BACKUP_SOURCES + RETIRED_SOURCES:
+        if s["name"] == name:
+            return s
+    raise KeyError(f"raw file for unknown source '{name}' -- add it to src/sources.py")
