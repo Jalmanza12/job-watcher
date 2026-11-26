@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today · Job Watcher</title>
+  <meta name="description" content="Daily changes in finance and data analyst job postings at 16 employers.">
+  <meta name="theme-color" content="#1b64be">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site"><div class="inner">
+    <a class="brand" href="index.html">Job Watcher</a>
+    <nav><a href="index.html">Today</a><a href="browse.html">Browse</a><a href="market.html">Market</a></nav>
+  </div></header>
+  <div id="offline-banner" hidden>Offline — showing the last data this device loaded.</div>
+
+  <main>
+    <h1>Today</h1>
+    <p class="sub">Last run: <strong id="run-time">loading…</strong></p>
+
+    <section class="stats" aria-label="Counts from the latest run">
+      <div class="stat"><div class="label">Days with a successful run</div><div class="value" id="days">–</div></div>
+      <div class="stat"><div class="label">Open postings</div><div class="value" id="open">–</div></div>
+      <div class="stat"><div class="label">New today</div><div class="value" id="new">–</div></div>
+      <div class="stat"><div class="label">Removed today</div><div class="value" id="removed">–</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Source status <span class="meta" id="source-summary"></span></h2>
+      <ul class="sources" id="sources"></ul>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <h2>New postings <span class="meta" id="new-count"></span></h2>
+        <ul class="postings" id="new-list"></ul>
+      </section>
+      <section class="card">
+        <h2>Removed postings <span class="meta" id="removed-count"></span></h2>
+        <ul class="postings" id="removed-list"></ul>
+      </section>
+    </div>
+  </main>
+  <footer>Data: <a href="data/history.csv">history.csv</a> · <a href="data/status.json">status.json</a> · <a href="https://github.com/Jalmanza12/job-watcher">GitHub</a></footer>
+
+  <script src="js/metrics.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/today.js"></script>
+</body>
+</html>
