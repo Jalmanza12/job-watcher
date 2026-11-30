@@ -7,12 +7,13 @@
  * the site opens offline even before every page has been visited.
  * Bump VERSION when the list of shell files changes.
  */
-const VERSION = "jw-v4";
+const VERSION = "jw-v5";
 const SHELL = [
   "./", "index.html", "browse.html", "market.html",
   "css/style.css", "js/metrics.js", "js/common.js", "js/today.js", "js/browse.js", "js/market.js",
   "vendor/chart.umd.min.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
+  "fonts/inter-latin-wght-normal.woff2",
 ];
 
 self.addEventListener("install", event => {

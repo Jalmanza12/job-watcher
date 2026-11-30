@@ -41,12 +41,30 @@
     return d.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
   }
 
-  /** A posting as a list item: title link, employer, location, in-role badge. */
-  function postingItem(r) {
+  // Company "logo": initials on a soft color, the same color for an employer everywhere.
+  const AVATAR_HUES = [212, 24, 165, 40, 330, 130, 255, 0];
+  function avatar(employer) {
+    const words = employer.split(/\s+/).filter(Boolean);
+    const initials = words.length > 1 ? words[0][0] + words[1][0] : employer.slice(0, 2);
+    let h = 0; for (const c of employer) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const hue = AVATAR_HUES[h % AVATAR_HUES.length];
+    return el("span", { class: "avatar", "aria-hidden": "true",
+      style: `--h: ${hue}` }, initials.toUpperCase());
+  }
+
+  /** A posting as a list item: avatar, title link, employer, location, in-role badge, apply button. */
+  function postingItem(r, opts) {
     return el("li", { class: "posting" },
-      el("a", { href: r.url, target: "_blank", rel: "noopener" }, r.title),
-      el("span", { class: "meta" }, r.employer + (r.location ? " · " + r.location : "")),
-      r.in_role === "true" ? el("span", { class: "badge" }, "In my role") : null);
+      avatar(r.employer),
+      el("div", { class: "body" },
+        el("a", { class: "title", href: r.url, target: "_blank", rel: "noopener" }, r.title),
+        el("div", { class: "tags" },
+          el("span", { class: "meta" }, r.employer),
+          r.location ? el("span", { class: "tag" }, r.location) : null,
+          opts && opts.firstSeen ? el("span", { class: "tag" }, "first seen " + r.first_seen) : null,
+          r.in_role === "true" ? el("span", { class: "badge" }, "In my role") : null)),
+      el("a", { class: "btn-apply", href: r.url, target: "_blank", rel: "noopener",
+                "aria-label": "Apply: " + r.title }, "Apply"));
   }
 
   function showBanner(fromCache) {
@@ -80,5 +98,5 @@
   // Chart colors come from CSS variables so light/dark mode stay in sync.
   function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
-  window.App = { loadData, $, el, fmt, pct, formatRunTime, postingItem, showBanner, showError, cssVar };
+  window.App = { loadData, $, el, fmt, pct, formatRunTime, avatar, postingItem, showBanner, showError, cssVar };
 })();

@@ -53,6 +53,8 @@
       el("thead", {}, el("tr", {}, ...head.map(h => el("th", {}, h)))),
       el("tbody", {}, ...body.map(r => el("tr", {}, ...r.map(c => el("td", {}, c)))))));
   }
+  const kpi = (i, big, small) => $("#k" + i).replaceChildren(
+    el("span", { class: "big" }, big), el("span", { class: "small" }, small));
   const say = (n, word) => `${fmt(n)} ${word}${n === 1 ? "" : "s"}`;
   const shortDate = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
@@ -102,6 +104,7 @@
       `Open postings at each employer as of the last run (${lastRun}). ` +
       (s.length > 1 ? `The smallest board is ${bottom[0]} with ${fmt(bottom[1])}. ` : "") +
       `Large boards dominate the totals, so the other sections mix many employers of very different size.`;
+    kpi(3, fmt(tot), `open postings across ${say(s.length, "employer")}`);
     chart("#c3", s.map(x => x[0]), [bar("Open postings", s.map(x => x[1]), C.s1)], { horizontal: true, valueTitle: "Open postings" });
     table("#t3", ["Employer", "Open postings"], s.map(([e, n]) => [e, fmt(n)]));
   }
@@ -116,6 +119,9 @@
       `For postings that were removed and are not first-run postings, days open = removed date − first-seen date. ` +
       `Based on ${say(s.values.length, "posting")}. First-run postings are left out because their true start date is unknown. ` +
       `This figure is short while the history is young: a posting can only show as many days open as the tool has been watching.`;
+    kpi(4, s.values.length ? `${s.median} day${s.median === 1 ? "" : "s"}` : "—",
+      s.values.length ? `median days open · ${say(s.values.length, "removed posting")}`
+                      : `median days open · ${say(trackedOpen + trackedRemoved, "posting")} tracked, none removed yet`);
     if (s.values.length) {
       const max = Math.max(...s.values);
       const bins = Array.from({ length: max + 1 }, (_, d) => d);
@@ -149,6 +155,9 @@
       `(at least seven days before the last run, ${lastRun}), the share whose removed date − first-seen date is ` +
       `seven days or less. ${say(s.eligible, "posting")} qualify; ${fmt(s.quick)} of them were removed within seven days.` +
       (s.eligible ? "" : " The first postings to qualify will be those first seen on the second day of watching, seven days after it.");
+    kpi(5, s.eligible ? pct(s.share) : "—", s.eligible
+      ? `removed within seven days · ${fmt(s.quick)} of ${say(s.eligible, "posting")}`
+      : `removed within seven days · first postings count from ${tracked.length ? shortDate(tracked[0].eligibleFrom) : "—"}`);
     if (s.eligible) {
       chart("#c5", ["Removed within 7 days", "Still open or removed later"],
         [bar("Postings", [s.quick, s.eligible - s.quick], C.s1)], { valueTitle: "Postings" });

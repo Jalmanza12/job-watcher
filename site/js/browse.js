@@ -80,13 +80,16 @@
     const slice = list.slice(0, state.shown);
     $("#rows").replaceChildren(...(slice.length ? slice.map(r => el("tr", {},
       el("td", { class: "star-cell" }, starButton(r)),
-      el("td", {}, el("strong", {}, r.title), r.in_role === "true" && !state.mine ? el("span", { class: "badge", style: "margin-left:6px" }, "In my role") : null),
-      el("td", {}, r.employer),
+      el("td", {}, el("div", { class: "job-cell" }, App.avatar(r.employer),
+        el("div", {}, el("div", { class: "t" }, r.title,
+            r.in_role === "true" && !state.mine ? el("span", { class: "badge", style: "margin-left:8px" }, "In my role") : null),
+          el("div", { class: "e" }, r.employer)))),
       el("td", { class: "meta" }, r.location || "Not listed"),
       el("td", { class: "num" }, r.first_seen + (r.first_run === "true" ? " *" : "")),
       el("td", { class: "num" }, r.daysOpen + (r.daysOpen === 1 ? " day" : " days")),
-      el("td", {}, el("a", { class: "apply", href: r.url, target: "_blank", rel: "noopener" }, "Apply ↗"))))
-      : [el("tr", {}, el("td", { colspan: "7", class: "empty" }, "No postings match these filters."))]));
+      el("td", {}, el("a", { class: "btn-apply apply", href: r.url, target: "_blank", rel: "noopener",
+                            "aria-label": "Apply: " + r.title }, "Apply"))))
+      : [el("tr", {}, el("td", { colspan: "6", class: "empty" }, "No postings match these filters."))]));
     $("#more").hidden = list.length <= state.shown;
     $("#more").textContent = `Show more (${fmt(list.length - state.shown)} more)`;
   }

@@ -13,31 +13,39 @@
 </head>
 <body>
   <header class="site"><div class="inner">
-    <a class="brand" href="index.html">Job Watcher</a>
+    <a class="brand" href="index.html"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>Job Watcher</a>
     <nav><a href="index.html">Today</a><a href="browse.html">Browse</a><a href="market.html">Market</a></nav>
   </div></header>
   <div id="offline-banner" hidden>Offline — showing the last data this device loaded.</div>
 
   <main>
-    <h1>Today</h1>
-    <p class="sub">Last run: <strong id="run-time">loading…</strong></p>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Daily job watch · 16 employers</div>
+        <h1>Today</h1>
+        <p class="sub">Last run: <strong id="run-time">loading…</strong></p>
+      </div>
+      <span class="pill" id="health"><span class="dot"></span><span id="health-text">Checking sources…</span></span>
+    </div>
 
     <section class="stats" aria-label="Counts from the latest run">
-      <div class="stat"><div class="label">Days with a successful run</div><div class="value" id="days">–</div></div>
-      <div class="stat"><div class="label">Open postings</div><div class="value" id="open">–</div></div>
-      <div class="stat"><div class="label">New today</div><div class="value" id="new">–</div></div>
-      <div class="stat"><div class="label">Removed today</div><div class="value" id="removed">–</div></div>
+      <div class="stat violet"><div class="top"><div class="label">Days with a successful run</div><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span></div><div class="value" id="days">–</div></div>
+      <div class="stat"><div class="top"><div class="label">Open postings</div><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span></div><div class="value" id="open">–</div></div>
+      <div class="stat good"><div class="top"><div class="label">New today</div><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="value" id="new">–</div></div>
+      <div class="stat bad"><div class="top"><div class="label">Removed today</div><span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span></div><div class="value" id="removed">–</div></div>
     </section>
 
     <section class="card">
-      <h2>Jobs for you <span class="meta" id="mine-summary"></span></h2>
-      <p class="meta" style="margin:0 0 8px">Open postings in my role (internship to mid-level finance and data analyst titles) located in the US, newest first.</p>
+      <div class="card-head">
+        <h2>Jobs for you <span class="meta" id="mine-summary"></span></h2>
+        <span class="meta">Internship to mid-level finance &amp; data analyst roles in the US · newest first</span>
+      </div>
       <ul class="postings" id="mine-list" style="max-height:none"></ul>
-      <p style="margin:10px 0 0"><a href="browse.html" id="mine-more">See all of them on Browse →</a></p>
+      <p style="margin:12px 0 0"><a class="section-link" href="browse.html" id="mine-more">See all of them on Browse →</a></p>
     </section>
 
     <section class="card">
-      <h2>Source status <span class="meta" id="source-summary"></span></h2>
+      <div class="card-head"><h2>Source status</h2><span class="meta" id="source-summary"></span></div>
       <ul class="sources" id="sources"></ul>
     </section>
 

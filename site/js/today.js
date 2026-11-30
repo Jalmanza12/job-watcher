@@ -20,9 +20,12 @@
   // Source status
   const ok = status.sources.filter(s => s.ok).length;
   $("#source-summary").textContent = `${ok} of ${status.sources.length} OK`;
+  $("#health-text").textContent = ok === status.sources.length
+    ? `All ${ok} sources healthy` : `${status.sources.length - ok} source${status.sources.length - ok === 1 ? "" : "s"} failed`;
+  if (ok !== status.sources.length) $("#health").classList.add("warn");
   $("#sources").replaceChildren(...status.sources.map(s =>
-    el("li", {}, el("span", {}, s.name),
-      s.ok ? el("span", { class: "ok" }, "✓ " + fmt(s.count)) : el("span", { class: "fail" }, "✗ failed"))));
+    el("li", { class: s.ok ? "" : "down" }, el("span", { class: "name" }, s.name),
+      s.ok ? el("span", { class: "ok" }, fmt(s.count)) : el("span", { class: "fail" }, "failed"))));
 
   // "Jobs for you": open, in my role, in the US -- newest first.
   const mineFilter = r => r.in_role === "true" && Metrics.isUS(r.location);
@@ -32,9 +35,8 @@
   $("#mine-summary").textContent = `(${fmt(mine.length)} open)`;
   $("#mine-list").replaceChildren(...(mine.length
     ? mine.slice(0, SHOW).map(r => {
-        const li = App.postingItem(r);
+        const li = App.postingItem(r, { firstSeen: true });
         li.querySelector(".badge")?.remove();   // every job here is in my role
-        li.append(el("span", { class: "meta" }, "first seen " + r.first_seen));
         return li;
       })
     : [el("li", { class: "empty" }, "No open postings match right now.")]));

@@ -13,19 +13,20 @@
 </head>
 <body>
   <header class="site"><div class="inner">
-    <a class="brand" href="index.html">Job Watcher</a>
+    <a class="brand" href="index.html"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>Job Watcher</a>
     <nav><a href="index.html">Today</a><a href="browse.html">Browse</a><a href="market.html">Market</a></nav>
   </div></header>
   <div id="offline-banner" hidden>Offline — showing the last data this device loaded.</div>
 
   <main>
-    <h1>Browse open postings</h1>
+    <div class="eyebrow">Open postings</div>
+    <h1>Browse</h1>
     <p class="sub">As of the last run (<span id="as-of">loading…</span>). Star a posting to add it to your shortlist; it is saved in this browser.</p>
 
     <section class="card">
       <div class="controls">
         <div>
-          <div class="meta" style="font-size:.8rem;margin-bottom:4px">Show</div>
+          <div class="eyebrow" style="margin-bottom:5px">Show</div>
           <div class="toggle" role="group" aria-label="Which postings">
             <button type="button" id="role-mine" aria-pressed="true">In my role</button>
             <button type="button" id="role-all" aria-pressed="false">All postings</button>
@@ -49,19 +50,15 @@
             <option value="old">Oldest first</option>
           </select>
         </label>
-        <label style="flex-direction:row;align-items:center;gap:8px;color:var(--text)">
-          <input type="checkbox" id="us-only" checked> US only
-        </label>
-        <label style="flex-direction:row;align-items:center;gap:8px;color:var(--text)">
-          <input type="checkbox" id="starred-only"> Shortlist only (<span id="star-count">0</span>)
-        </label>
+        <label class="check"><input type="checkbox" id="us-only" checked> US only</label>
+        <label class="check"><input type="checkbox" id="starred-only"> ★ Shortlist only (<span id="star-count">0</span>)</label>
       </div>
     </section>
 
     <p class="result-count" id="result-count"></p>
-    <section class="card" style="padding:4px 18px">
+    <section class="card" style="padding:6px 18px">
       <table class="jobs">
-        <thead><tr><th></th><th>Title</th><th>Employer</th><th>Location</th><th>First seen</th><th>Days open</th><th></th></tr></thead>
+        <thead><tr><th></th><th>Job</th><th>Location</th><th>First seen</th><th>Days open</th><th></th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
       <p style="text-align:center"><button type="button" id="more" hidden>Show more</button></p>
