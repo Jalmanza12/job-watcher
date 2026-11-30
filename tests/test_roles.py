@@ -7,12 +7,14 @@ IN = [
     "Data Analyst",
     "Senior Financial Analyst, FP&A",
     "Senior Financial Analyst, Corporate Finance & Strategy",
-    "Strategic Finance Manager, Credit Card",
     "Credit Analyst",
     "Quantitative Analyst, Private Credit",
     "Fund Reporting Analyst",
     "Senior Analyst, Pricing & Monetization",
-    "Manager, Marketing Analytics",
+    "Marketing Analytics Intern",
+    "Senior Associate, Strategic Finance",            # mid level stays in
+    "Operations Insights, Business Partner Analyst",
+    "Internal Audit Analytics Intern",
     "Accounting Analyst",
     "Senior Tax Analyst",
     "AMER Data Analyst - Sales Strategy and Operations",   # strong phrase beats "sales"
@@ -36,6 +38,17 @@ OUT = [
     "Senior Analyst",                 # analyst with no finance/data word
     "Workplace Operations Analyst",
     "Fraud Intelligence Analyst",
+    # manager and above are out, even with strong finance words
+    "Strategic Finance Manager, Credit Card",
+    "Manager, Marketing Analytics",
+    "Senior Manager, Strategic Finance, Sales",
+    "Director, Global People Analytics",
+    "Analytics Lead, Full Stack",
+    "Lead Analyst, Financial Crimes",
+    "Senior Enterprise Product Manager, FP&A",
+    "Head of Data Analytics",
+    "VP, Financial Planning & Analysis",
+    "Staff Data Analyst",
     "Database Administrator",         # 'data' must match a whole word only
     "",
 ]

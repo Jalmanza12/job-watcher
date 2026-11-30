@@ -1,23 +1,31 @@
 """The title rule: is a posting "in my role"?
 
-My role: financial and data ANALYST work -- financial analyst, FP&A, strategic
-finance, data analyst, business intelligence, investment / credit / quant /
-risk / accounting analysts.
+My role: financial and data ANALYST work at internship, entry and mid level --
+corporate finance / FP&A, data / BI analytics, investing / markets, and
+accounting / tax / risk analysts. Engineers, scientists and managers are out.
 
 The rule reads only the job title (lower-cased, whole words), in this order:
 
-  1. STRONG phrase present (e.g. "fp&a", "data analyst")    -> IN
-  2. EXCLUDE word present (e.g. "engineer", "security")       -> OUT
-  3. "analytics" present (e.g. "Manager, Marketing Analytics") -> IN
-  4. "analyst" AND a DOMAIN word (e.g. "Risk Analyst")          -> IN
-  5. anything else                                             -> OUT
+  1. SENIOR-LEVEL word present (e.g. "manager", "director")  -> OUT
+  2. STRONG phrase present (e.g. "fp&a", "data analyst")     -> IN
+  3. EXCLUDE word present (e.g. "engineer", "security")       -> OUT
+  4. "analytics" present (e.g. "Marketing Analytics Intern")  -> IN
+  5. "analyst" AND a DOMAIN word (e.g. "Risk Analyst")         -> IN
+  6. anything else                                             -> OUT
 
 It is deterministic: the same title always gives the same answer, and a change
 here applies to every day of history the next time the history is rebuilt.
 """
 import re
 
-# 1. Always in my role, even if an exclude word also appears
+# 1. Manager-and-above titles are out, whatever else the title says.
+#    ("Senior Analyst" and "Senior Associate" stay in: that is mid level.)
+SENIOR_WORDS = [
+    "manager", "mgr", "lead", "director", "head", "vp", "vice president",
+    "president", "chief", "principal", "staff", "executive director",
+]
+
+# 2. Always in my role, even if an exclude word also appears
 #    ("AMER Data Analyst - Sales Strategy" is still a data analyst).
 STRONG_PHRASES = [
     "fp&a", "fp & a", "financial planning",
@@ -28,7 +36,7 @@ STRONG_PHRASES = [
     "investment analyst", "credit analyst",
 ]
 
-# 2. Jobs that are not analyst work, or are analyst work outside finance/data.
+# 3. Jobs that are not analyst work, or are analyst work outside finance/data.
 EXCLUDE_WORDS = [
     "engineer", "engineering", "developer", "scientist",          # build/model roles
     "security", "cyber", "threat",                                  # security analysts
@@ -40,7 +48,7 @@ EXCLUDE_WORDS = [
     "product manager",
 ]
 
-# 4. Words that make an "analyst" title finance- or data-flavoured.
+# 5. Words that make an "analyst" title finance- or data-flavoured.
 DOMAIN_WORDS = [
     "finance", "financial", "financing", "data", "business", "investment",
     "credit", "risk", "quantitative", "quant", "treasury", "pricing",
@@ -48,7 +56,7 @@ DOMAIN_WORDS = [
     "accounts payable", "accounts receivable", "ar", "reporting", "insights",
     "portfolio", "fund", "equity", "capital", "macro", "sector",
     "research", "fundamental", "trading", "banking", "deal", "economic",
-    "strategy", "forecasting", "budget", "payments",
+    "strategy", "forecasting", "budget", "payments", "audit",
 ]
 
 
@@ -60,6 +68,8 @@ def _has(title: str, phrase: str) -> bool:
 def in_role(title: str) -> bool:
     t = " ".join((title or "").lower().split())
     if not t:
+        return False
+    if any(_has(t, w) for w in SENIOR_WORDS):
         return False
     if any(_has(t, p) for p in STRONG_PHRASES):
         return True
