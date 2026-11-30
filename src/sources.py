@@ -5,8 +5,11 @@ across retail & consumer goods, logistics & food, banking & finance, and
 consulting -- the market for a Walton College (University of Arkansas)
 business analytics graduate.
 
-All current sources use Workday. Each was checked on 2026-11-30 with
-unauthenticated requests to its Workday job-board API that returned JSON.
+Most target employers use Workday; a second group uses Greenhouse, Lever or
+Ashby. Each was checked on 2026-11-30 with unauthenticated requests that
+returned JSON. Workday rate-limits GitHub Actions (HTTP 429), so on a given
+day some Workday sources fail; that is recorded and causes no removals. The
+non-Workday sources have worked from GitHub Actions on every run.
 
   name    short id used in file names (data/raw/<date>/<name>.json.gz)
   host    Workday host of the public job board
@@ -34,7 +37,9 @@ SOURCES = [
     # ---- Northwest Arkansas ----
     wd("walmart",      "Walmart",        "walmart.wd504.myworkdayjobs.com",   "WalmartExternal"),
     wd("tyson",        "Tyson Foods",    "tysonfoods.wd5.myworkdayjobs.com",  "TSN"),
-    wd("jbhunt",       "J.B. Hunt",      "jbhunt.wd501.myworkdayjobs.com",    "Careers"),
+    # J.B. Hunt's search does not work ("analyst" returns 0, "analytics" a tax VP),
+    # so its whole board is read (about 400 postings, below the 2,000 cap).
+    wd("jbhunt",       "J.B. Hunt",      "jbhunt.wd501.myworkdayjobs.com",    "Careers", search=""),
     wd("simmons",      "Simmons Bank",   "simmonsbank.wd5.myworkdayjobs.com", "SimmonsCareers"),
     wd("pg",           "P&G",            "pg.wd5.myworkdayjobs.com",          "1000"),
     wd("kraftheinz",   "Kraft Heinz",    "heinz.wd1.myworkdayjobs.com",       "KraftHeinz_Careers"),
@@ -57,6 +62,15 @@ SOURCES = [
     wd("rsm",          "RSM",            "rsm.wd1.myworkdayjobs.com",         "RSMCareers"),
     wd("protiviti",    "Protiviti",      "roberthalf.wd1.myworkdayjobs.com",  "ProtivitiNA"),
     wd("crowe",        "Crowe",          "crowe.wd12.myworkdayjobs.com",      "External_Careers"),
+    # ---- Regional employers on Greenhouse / Lever / Ashby (whole boards) ----
+    {"name": "pariveda",   "employer": "Pariveda",    "ats": "ashby",      "token": "pariveda"},    # Dallas consulting
+    {"name": "matchgroup", "employer": "Match Group", "ats": "lever",      "token": "matchgroup"},  # Dallas HQ
+    {"name": "tecovas",    "employer": "Tecovas",     "ats": "greenhouse", "token": "tecovas"},     # Austin, TX
+    {"name": "highradius", "employer": "HighRadius",  "ats": "greenhouse", "token": "highradius"},  # Houston, TX
+    {"name": "payit",      "employer": "PayIt",       "ats": "greenhouse", "token": "payit"},       # Kansas City
+    {"name": "crisp",      "employer": "Crisp",       "ats": "ashby",      "token": "crisp"},       # retail / CPG data
+    {"name": "spins",      "employer": "SPINS",       "ats": "greenhouse", "token": "spins"},       # retail / CPG data
+    {"name": "pattern",    "employer": "Pattern",     "ats": "lever",      "token": "pattern"},     # e-commerce for brands
 ]
 
 # Verified backups (2026-11-30), in the order we would swap them in.

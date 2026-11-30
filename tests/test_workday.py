@@ -159,9 +159,8 @@ def test_timeout_is_retried_then_fails():
         adapters.fetch_raw(NS, session=Down())
 
 
-def test_every_watched_source_is_workday_with_a_valid_endpoint():
-    for s in SOURCES:
-        assert s["ats"] == "workday"
+def test_every_workday_source_has_a_valid_endpoint():
+    for s in [x for x in SOURCES if x["ats"] == "workday"]:
         assert adapters.endpoint_urls(s)["jobs"] == f"https://{s['host']}/wday/cxs/{s['tenant']}/{s['site']}/jobs"
 
 
@@ -187,5 +186,7 @@ def test_run_deadline(monkeypatch):
         adapters.fetch_raw(NS, session=Board(5))
 
 
-def test_every_source_uses_the_search_term():
-    assert {s["search"] for s in SOURCES} == {"analyst"}
+def test_workday_sources_use_the_search_term_except_jbhunt():
+    terms = {s["name"]: s["search"] for s in SOURCES if s["ats"] == "workday"}
+    assert terms.pop("jbhunt") == ""
+    assert set(terms.values()) == {"analyst"}

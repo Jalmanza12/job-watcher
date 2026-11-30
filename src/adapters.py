@@ -8,8 +8,7 @@ Why two steps?
                               rest of the project never needs to know which ATS
                               a posting came from.
 
-Supported ATS: Workday (current watch list), plus Greenhouse, Ashby and Lever
-(used by the sources watched from 2026-11-26 to 2026-11-29, now retired).
+Supported ATS: Workday, Greenhouse, Ashby and Lever.
 
 Common posting shape (one dict per job):
   source, source_id, employer, title, location, department, posted_date, url
