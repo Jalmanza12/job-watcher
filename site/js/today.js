@@ -25,7 +25,7 @@
     ? `All ${ok} sources healthy` : `${status.sources.length - ok} source${status.sources.length - ok === 1 ? "" : "s"} failed`;
   if (ok !== status.sources.length) $("#health").classList.add("warn");
   $("#sources").replaceChildren(...status.sources.map(s =>
-    el("li", { class: s.ok ? "" : "down" }, el("span", { class: "name" }, s.name),
+    el("li", { class: s.ok ? "" : "down", title: s.name }, el("span", { class: "name" }, s.employer || s.name),
       s.ok ? el("span", { class: "ok" }, fmt(s.count)) : el("span", { class: "fail" }, "failed"))));
 
   // "Jobs for you": open, in my role, in my area (AR, TX, KS/KC) -- newest first.

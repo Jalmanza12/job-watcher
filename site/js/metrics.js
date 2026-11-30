@@ -141,7 +141,7 @@
     return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n || 10);
   }
 
-  // ---------- US location check (Browse "US only" filter) ----------
+  // ---------- US location check (Browse "Anywhere in the US" option) ----------
   // Boards write locations inconsistently ("SEA, NYC", "UT - Cottonwood Heights",
   // "Remote - USA"), so a location counts as US when ANY of these appear:
   // the country, a state name, a two-letter state code, or a major US city.

@@ -117,11 +117,13 @@ h2 { font-size: 1.12rem; margin: 0 0 10px; letter-spacing: -.01em; }
 .stat.violet { --tone: #7a5af5; }
 
 /* ---------- source status ---------- */
-.sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
 .sources li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px;
               background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; font-size: .9rem; }
-.sources li .name { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
-.sources li .name::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+.sources li .name { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; min-width: 0;
+                    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sources li > span:last-child { flex: none; }
+.sources li .name::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
 .sources li.down .name::before { background: var(--bad); }
 .ok { color: var(--text-2); font-weight: 600; font-variant-numeric: tabular-nums; }
 .fail { color: var(--bad); font-weight: 600; }

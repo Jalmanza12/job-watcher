@@ -69,7 +69,7 @@
     $("#s1-p").textContent =
       `Postings first seen on each day, leaving out first-run postings (those were already open when watching started). ` +
       `${fmt(totRole)} of the ${fmt(totAll)} new postings (${totAll ? pct(totRole / totAll) : "0%"}) are in my role ` +
-      `(financial and data analyst titles).`;
+      `(internship to mid-level finance, data and supply-chain analyst titles).`;
     chart("#c1", s.dates.map(shortDate),
       [bar("All postings", s.all, C.s1), bar("In my role", s.role, C.s2)], { valueTitle: "New postings" });
     table("#t1", ["Date", "All postings", "In my role"], s.dates.map((d, i) => [d, fmt(s.all[i]), fmt(s.role[i])]));
@@ -114,14 +114,16 @@
     const s = Metrics.daysOpen(rows);
     $("#s4-h").textContent = s.values.length
       ? `Removed postings stayed open a median of ${s.median} day${s.median === 1 ? "" : "s"}`
-      : `No days-open figure yet: ${say(trackedOpen + trackedRemoved, "posting")} first seen after day one are tracked and none has been removed`;
+      : (trackedOpen + trackedRemoved
+          ? `No days-open figure yet: none of the ${say(trackedOpen + trackedRemoved, "posting")} that appeared after day one has been removed`
+          : "No days-open figure yet: no posting has appeared since watching began");
     $("#s4-p").textContent =
       `For postings that were removed and are not first-run postings, days open = removed date − first-seen date. ` +
       `Based on ${say(s.values.length, "posting")}. First-run postings are left out because their true start date is unknown. ` +
       `This figure is short while the history is young: a posting can only show as many days open as the tool has been watching.`;
     kpi(4, s.values.length ? `${s.median} day${s.median === 1 ? "" : "s"}` : "—",
       s.values.length ? `median days open · ${say(s.values.length, "removed posting")}`
-                      : `median days open · ${say(trackedOpen + trackedRemoved, "posting")} tracked, none removed yet`);
+                      : `median days open · not enough history yet`);
     if (s.values.length) {
       const max = Math.max(...s.values);
       const bins = Array.from({ length: max + 1 }, (_, d) => d);
@@ -132,9 +134,12 @@
       table("#t4", ["Days open", "Postings"], bins.map((d, i) => [d, fmt(counts[i])]));
     } else {
       // Nothing to take a median of yet: show the postings being tracked toward it.
-      $("#s4-p").textContent += ` Right now ${say(trackedOpen + trackedRemoved, "posting")} first seen after day one ` +
-        `are being tracked (${fmt(trackedOpen)} still open); the median appears as soon as one of them is removed. ` +
-        `The chart shows those tracked postings by the day they were first seen.`;
+      $("#s4-p").textContent += (trackedOpen + trackedRemoved)
+        ? ` Right now ${say(trackedOpen + trackedRemoved, "posting")} that appeared after the first day are being ` +
+          `tracked (${fmt(trackedOpen)} still open); the median appears once one of them is removed. ` +
+          `The chart shows them by the day they were first seen.`
+        : ` No posting has appeared since watching began yet, so there is nothing to measure; the chart fills in ` +
+          `as new postings appear and are later removed.`;
       stacked("#c4", tracked.map(g => shortDate(g.first_seen)),
         [bar("Still open", tracked.map(g => g.open), C.s1), bar("Removed", tracked.map(g => g.removed), C.s2)],
         "Tracked postings");

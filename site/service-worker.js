@@ -7,7 +7,7 @@
  * the site opens offline even before every page has been visited.
  * Bump VERSION when the list of shell files changes.
  */
-const VERSION = "jw-v6";
+const VERSION = "jw-v7";
 const SHELL = [
   "./", "index.html", "browse.html", "market.html",
   "css/style.css", "js/metrics.js", "js/common.js", "js/today.js", "js/browse.js", "js/market.js",
