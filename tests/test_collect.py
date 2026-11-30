@@ -62,13 +62,19 @@ def test_empty_board_is_treated_as_failure(tmp_path):
     assert not (tmp_path / "2026-11-26" / "ramp.json.gz").exists()
 
 
-def test_same_day_rerun_replaces_raw_files_including_failures(tmp_path):
-    # Assignment: a second run on the same day replaces that day's raw files.
+def test_same_day_rerun_replaces_successes_and_keeps_earlier_file_on_failure(tmp_path):
     C.collect("2026-11-26", tmp_path, SRC, fake_fetch())
-    assert (tmp_path / "2026-11-26" / "ramp.json.gz").exists()
+    before = (tmp_path / "2026-11-26" / "ramp.json.gz").read_bytes()
     C.collect("2026-11-26", tmp_path, SRC, fake_fetch(fail={"ramp"}))
-    assert not (tmp_path / "2026-11-26" / "ramp.json.gz").exists()
-    assert (tmp_path / "2026-11-26" / "palantir.json.gz").exists()
+    assert (tmp_path / "2026-11-26" / "ramp.json.gz").read_bytes() == before   # kept
+
+
+def test_same_day_rerun_overwrites_on_success(tmp_path):
+    C.collect("2026-11-26", tmp_path, SRC, fake_fetch())
+    def changed(src, session=None):
+        return [{"id": "new", "text": "Data Analyst"}] if src["name"] == "palantir" else fake_fetch()(src)
+    C.collect("2026-11-26", tmp_path, SRC, changed)
+    assert C.read_gzip_json(tmp_path / "2026-11-26" / "palantir.json.gz") == [{"id": "new", "text": "Data Analyst"}]
 
 
 def test_failure_does_not_touch_other_days(tmp_path):

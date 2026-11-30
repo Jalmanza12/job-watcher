@@ -12,9 +12,11 @@ For each source, independently:
 builder uses to decide that S succeeded on D. So a failed source can never
 make its jobs look removed.
 
-Same-day re-runs REPLACE that day's raw files (assignment rule): a success
-overwrites the source's file, and a failure deletes any file an earlier run
-saved that day, so the day's raw folder always matches the latest run.
+Same-day re-runs replace that day's raw files with the new responses: a
+success overwrites the source's file. A failure writes nothing, so a file that
+an earlier run saved successfully the same day is kept: Workday rate-limits
+GitHub Actions at random, and deleting a good observation because a later run
+was blocked would throw real data away. The day still counts once.
 
 The result of every source, success or failure, is recorded in
 data/runs/<UTC_DATE>.json (replaced by a same-day re-run). The status step
@@ -103,7 +105,7 @@ def _collect_one(src: dict, run_date: str, raw_dir: Path, fetch, log) -> dict:
             return {"name": name, "ok": True, "count": count, "error": ""}
         except Exception as exc:  # one source failing must never stop the others
             msg = str(exc) if isinstance(exc, SourceError) else f"{exc.__class__.__name__}: {exc}"
-            path.unlink(missing_ok=True)  # a failed source has no raw file for the day
+            # No new file. An earlier successful file from today (if any) is kept.
             log.error("%-13s FAIL %s", name, msg)
             return {"name": name, "ok": False, "count": 0, "error": msg}
 
