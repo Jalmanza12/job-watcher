@@ -1,8 +1,10 @@
 """The title rule: is a posting "in my role"?
 
 My role: financial and data ANALYST work at internship, entry and mid level --
-corporate finance / FP&A, data / BI analytics, investing / markets, and
-accounting / tax / risk analysts. Engineers, scientists and managers are out.
+corporate finance / FP&A, data / BI analytics, investing / markets, accounting /
+tax / risk, and the retail & supply-chain analytics jobs at the heart of the
+Northwest Arkansas market (category, CPFR, supply chain, sales, merchandising).
+Engineers, scientists, IT systems analysts and managers are out.
 
 The rule reads only the job title (lower-cased, whole words), in this order:
 
@@ -34,6 +36,7 @@ STRONG_PHRASES = [
     "strategic finance",
     "quantitative analyst", "quant analyst",
     "investment analyst", "credit analyst",
+    "supply chain analyst", "category analyst", "pricing analyst",
 ]
 
 # 3. Jobs that are not analyst work, or are analyst work outside finance/data.
@@ -44,7 +47,7 @@ EXCLUDE_WORDS = [
     "compliance", "kyc", "kyb", "aml", "edd", "financial crimes",   # compliance ops
     "fraud", "scam", "complaints", "privacy",
     "account executive", "sales development", "recruiter", "talent",
-    "compensation", "hris", "procurement", "sourcing",
+    "compensation", "hris",
     "product manager",
 ]
 
@@ -57,6 +60,10 @@ DOMAIN_WORDS = [
     "portfolio", "fund", "equity", "capital", "macro", "sector",
     "research", "fundamental", "trading", "banking", "deal", "economic",
     "strategy", "forecasting", "budget", "payments", "audit",
+    # retail & supply-chain analytics (Walmart / supplier / logistics jobs)
+    "supply chain", "category", "cpfr", "sales", "merchandising", "ecommerce",
+    "e-commerce", "procurement", "sourcing", "inventory", "demand", "planning",
+    "replenishment", "marketing", "logistics", "transportation", "retail", "customer",
 ]
 
 

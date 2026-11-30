@@ -23,6 +23,12 @@ IN = [
     "Enterprise Risk Management Analyst",
     "AR Analyst",
     "business intelligence analyst",                       # case-insensitive
+    "Senior Analyst - Walmart CPFR",
+    "Senior Analyst, Category Advisory",
+    "Sr. Analyst - Supply Chain",
+    "Senior Sales Analyst – Walmart Poultry",
+    "Sr. Analyst, Ecommerce Sales and Customer Marketing",
+    "Senior Analyst, Procurement",
 ]
 
 OUT = [
@@ -49,6 +55,9 @@ OUT = [
     "Head of Data Analytics",
     "VP, Financial Planning & Analysis",
     "Staff Data Analyst",
+    "Senior Manager, Advanced Analytics",                  # manager-level retail analytics
+    "Systems Analyst - Commerce Trust",                    # IT systems analyst
+    "Talent Acquisition Analyst, External Workforce",
     "Database Administrator",         # 'data' must match a whole word only
     "",
 ]
