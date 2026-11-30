@@ -73,59 +73,43 @@ Live check of every source (calls the real APIs, saves nothing): `python -m src.
 
 ## Title rule (`in_role`)
 
-My role is **financial and data analyst work**: financial analyst, FP&A, strategic finance,
-data analyst, business intelligence, and investment / credit / quant / risk / accounting
-analysts. The rule lives in `src/roles.py` and reads only the job title, lower-cased, matching
-whole words, in this order:
+My role is **financial and data analyst work at internship, entry and mid level**, across four
+areas: corporate finance / FP&A, data / BI analytics, investing / markets, and accounting /
+tax / risk. Engineers, data scientists and manager-and-above jobs are not in my role.
 
-1. **Strong phrase → in.** `fp&a`, `fp & a`, `financial planning`, `financial analyst`,
+The rule lives in `src/roles.py` and reads **only the job title**, lower-cased, matching whole
+words, in this order:
+
+1. **Senior-level word → out.** `manager`, `mgr`, `lead`, `director`, `head`, `vp`,
+   `vice president`, `president`, `chief`, `principal`, `staff`, `executive director`.
+   ("Senior Analyst" and "Senior Associate" stay in: that is mid level.)
+2. **Strong phrase → in.** `fp&a`, `fp & a`, `financial planning`, `financial analyst`,
    `finance analyst`, `financial data analyst`, `data analyst`, `business intelligence`,
    `strategic finance`, `quantitative analyst`, `quant analyst`, `investment analyst`,
    `credit analyst`.
-2. **Exclude word → out.** `engineer`, `engineering`, `developer`, `scientist`, `security`,
+3. **Exclude word → out.** `engineer`, `engineering`, `developer`, `scientist`, `security`,
    `cyber`, `threat`, `systems analyst`, `it`, `network`, `site reliability`, `compliance`, `kyc`,
    `kyb`, `aml`, `edd`, `financial crimes`, `fraud`, `scam`, `complaints`, `privacy`,
    `account executive`, `sales development`, `recruiter`, `talent`, `compensation`, `hris`,
    `procurement`, `sourcing`, `product manager`.
-3. **`analytics` → in** (e.g. "Manager, Marketing Analytics").
-4. **`analyst` plus a finance/data word → in.** Words: finance, financial, financing, data,
+4. **`analytics` → in** (e.g. "Marketing Analytics Intern").
+5. **`analyst` plus a finance/data word → in.** Words: finance, financial, financing, data,
    business, investment, credit, risk, quantitative, quant, treasury, pricing, revenue,
    monetization, accounting, valuation, tax, cost, accounts payable, accounts receivable, ar,
    reporting, insights, portfolio, fund, equity, capital, macro, sector, research, fundamental,
-   trading, banking, deal, economic, strategy, forecasting, budget, payments.
-5. **Anything else → out.**
+   trading, banking, deal, economic, strategy, forecasting, budget, payments, audit.
+6. **Anything else → out.**
 
-Examples: "Senior Financial Analyst, FP&A" → in; "Fund Reporting Analyst" → in;
-"Security Analyst" → out; "Analytics Engineer" → out; "Senior Analyst" (no domain word) → out.
-On 2026-11-26 the rule marked 119 of 3,459 postings as in my role.
+Examples: "Senior Financial Analyst, FP&A" → in; "Fund Reporting Analyst" → in; "Investment
+Analyst MBA Intern" → in; "Strategic Finance Manager" → out (manager); "Security Analyst" →
+out; "Analytics Engineer" → out; "Senior Analyst" (no domain word) → out.
+On the 2026-11-30 data the rule marks 103 of 3,448 open postings as in my role.
 Because history is rebuilt from raw files, changing the rule re-classifies every day of history.
-## Raw data
 
-`python -m src.collect` runs once per day (GitHub Actions). It:
-
-1. takes the current **UTC** date,
-2. calls every source independently,
-3. on success saves the response, unchanged and gzip-compressed, to
-   `data/raw/<UTC_DATE>/<source>.json.gz` (Greenhouse files hold both of its responses as
-   `{"jobs": ..., "departments": ...}`),
-4. on failure (HTTP error, timeout, invalid JSON, unexpected shape, or 0 postings) saves
-   **no file** for that source, logs the error and continues with the next source,
-5. records the result of every source, success or failure (`ok`, `count`, `error`), in
-   `data/runs/<UTC_DATE>.json`.
-
-**A raw file existing is the definition of a successful source-day.** The history builder only
-makes removal decisions for a source on dates where its raw file exists, so a failed source is
-never mistaken for all of its jobs being removed.
-
-Same-day re-runs **replace** that day's raw files: a success overwrites the file, and a failure
-deletes any file an earlier run saved that day, so the day's folder always matches the latest
-run and each day counts once. Files are written atomically (temp file + rename)
-and gzip timestamps are zeroed, so identical responses give identical bytes.
-
-Testing options: `python -m src.collect --date 2026-11-26 --raw-dir /some/tmp/raw --runs-dir /some/tmp/runs`
-
-The collector always exits normally (even if every source fails) so the run still finishes and
-commits its record; a run where everything failed adds no raw files and so no successful date.
+**Location** is deliberately *not* part of `in_role` (the assignment asks for a title rule).
+I am looking for US jobs, so the Browse page has a **US only** filter, on by default, that keeps
+postings whose location names the US, a US state (name or code) or a major US city; a posting
+listing several places counts if any of them is in the US (`isUS` in `site/js/metrics.js`).
 
 ## History (`data/history.csv`)
 
@@ -213,7 +197,7 @@ navigation bar, one stylesheet and one set of fonts and colors, with a dark mode
 | Page | What it shows |
 |---|---|
 | **Today** (`index.html`) | Time of the last run; the status (✓ count / ✗ failed) of every source; days with a successful run, open, new today and removed today (from `status.json`); the lists of new and removed postings in the latest run, with links |
-| **Browse** (`browse.html`) | Open postings with: In my role (default) / All postings switch; employer, location and days-open filters; title search; sort by first-seen date (newest/oldest); an Apply link on every posting; a ☆/★ star that saves the posting to a shortlist in `localStorage` (survives reloads) and a "Shortlist only" view |
+| **Browse** (`browse.html`) | Open postings with: In my role (default) / All postings switch; US only filter (on by default); employer, location and days-open filters; title search; sort by first-seen date (newest/oldest); an Apply link on every posting; a ☆/★ star that saves the posting to a shortlist in `localStorage` (survives reloads) and a "Shortlist only" view |
 | **Market** (`market.html`) | Six findings, each with a heading that states the finding (computed live), an explanatory paragraph, a chart (Chart.js) and a data table |
 
 Market definitions (implemented in `site/js/metrics.js`):
@@ -272,6 +256,7 @@ the top).
 | `tests/test_history.py` | first_seen, last_seen, first_run, removal, reopening, failed-source days, late-starting sources, CSV format, reproducibility |
 | `tests/test_status.py` | status.json counts |
 | `tests/test_issue.py` | Issue text, create / update same day / close previous |
+| `tests/test_site_filters.py` | the Browse "US only" location check on real location strings |
 | `tests/test_market_numbers.py` | runs `site/js/metrics.js` in Node and checks every Market number against an independent Python calculation (synthetic multi-week history and the real `history.csv`) |
 
 ## Repository structure (so far)
@@ -320,4 +305,5 @@ the top).
 | `site/service-worker.js` | Offline support: network-first with a cached fallback |
 | `site/icons/*.png` | App icons |
 | `tests/test_market_numbers.py` | Market numbers (JavaScript) vs an independent Python calculation |
+| `tests/test_site_filters.py` | Browse "US only" location check |
 | `.gitattributes` | Marks raw `.json.gz` files as binary for git |
