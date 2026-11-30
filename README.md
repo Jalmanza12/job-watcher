@@ -28,46 +28,55 @@ analytics graduate**: employers in **Northwest Arkansas, Dallas / Texas and Kans
 across retail & consumer goods, logistics & food, banking & finance, and consulting & accounting.
 Every board was checked on 2026-11-30 with an unauthenticated request that returned JSON.
 
-| Region | Employer | ATS | Board (host / site) | Search term | Postings (2026-11-30) |
+| Region | Employer | ATS | Board (host / site) | Search term | Whole board (2026-11-30) |
 |---|---|---|---|---|---|
 | NW Arkansas | Walmart (incl. Sam's Club) | Workday | walmart.wd504 / WalmartExternal | `analyst` | 621 |
-| NW Arkansas | Tyson Foods | Workday | tysonfoods.wd5 / TSN | — | 694 |
-| NW Arkansas | J.B. Hunt | Workday | jbhunt.wd501 / Careers | — | 405 |
-| Arkansas | Simmons Bank | Workday | simmonsbank.wd5 / SimmonsCareers | — | 145 |
-| NWA supplier | P&G | Workday | pg.wd5 / 1000 | — | 869 |
-| NWA supplier | Kraft Heinz | Workday | heinz.wd1 / KraftHeinz_Careers | — | 949 |
-| NWA supplier | Mars | Workday | mars.wd3 / External | — | 994 |
-| NWA supplier | J.M. Smucker | Workday | smucker.wd5 / US_External_Careers | — | 121 |
-| Dallas | AT&T | Workday | att.wd1 / ATTGeneral | — | 1,027 |
-| Dallas | Toyota North America | Workday | toyota.wd503 / TMNA | — | 125 |
-| Dallas | McKesson | Workday | mckesson.wd3 / External_Careers | — | 690 |
-| Dallas | Kimberly-Clark | Workday | kimberlyclark.wd1 / GLOBAL | — | 135 |
-| Dallas | Capital One | Workday | capitalone.wd12 / Capital_One | — | 2,052 |
-| Dallas | Fidelity | Workday | fmr.wd1 / FidelityCareers | — | 846 |
+| NW Arkansas | Tyson Foods | Workday | tysonfoods.wd5 / TSN | `analyst` | 694 |
+| NW Arkansas | J.B. Hunt | Workday | jbhunt.wd501 / Careers | `analyst` | 405 |
+| Arkansas | Simmons Bank | Workday | simmonsbank.wd5 / SimmonsCareers | `analyst` | 145 |
+| NWA supplier | P&G | Workday | pg.wd5 / 1000 | `analyst` | 869 |
+| NWA supplier | Kraft Heinz | Workday | heinz.wd1 / KraftHeinz_Careers | `analyst` | 949 |
+| NWA supplier | Mars | Workday | mars.wd3 / External | `analyst` | 994 |
+| NWA supplier | J.M. Smucker | Workday | smucker.wd5 / US_External_Careers | `analyst` | 121 |
+| Dallas | AT&T | Workday | att.wd1 / ATTGeneral | `analyst` | 1,027 |
+| Dallas | Toyota North America | Workday | toyota.wd503 / TMNA | `analyst` | 125 |
+| Dallas | McKesson | Workday | mckesson.wd3 / External_Careers | `analyst` | 690 |
+| Dallas | Kimberly-Clark | Workday | kimberlyclark.wd1 / GLOBAL | `analyst` | 135 |
+| Dallas | Capital One | Workday | capitalone.wd12 / Capital_One | `analyst` | 2,052 |
+| Dallas | Fidelity | Workday | fmr.wd1 / FidelityCareers | `analyst` | 846 |
 | Kansas | T-Mobile | Workday | tmobile.wd1 / External | `analyst` | 84 |
-| Kansas City | Commerce Bank | Workday | commercebank.wd1 / CommerceJobs | — | 154 |
-| Kansas | Netsmart | Workday | ntst.wd1 / Careers | — | 64 |
-| Consulting | PwC (US experienced hires) | Workday | pwc.wd3 / US_Experienced_Careers | — | 616 |
-| Consulting | Baker Tilly | Workday | bakertilly.wd5 / BTCareers | — | 588 |
-| Consulting | RSM | Workday | rsm.wd1 / RSMCareers | — | 639 |
-| Consulting | Protiviti | Workday | roberthalf.wd1 / ProtivitiNA | — | 152 |
-| Consulting | Crowe | Workday | crowe.wd12 / External_Careers | — | 152 |
+| Kansas City | Commerce Bank | Workday | commercebank.wd1 / CommerceJobs | `analyst` | 154 |
+| Kansas | Netsmart | Workday | ntst.wd1 / Careers | `analyst` | 64 |
+| Consulting | PwC (US experienced hires) | Workday | pwc.wd3 / US_Experienced_Careers | `analyst` | 616 |
+| Consulting | Baker Tilly | Workday | bakertilly.wd5 / BTCareers | `analyst` | 588 |
+| Consulting | RSM | Workday | rsm.wd1 / RSMCareers | `analyst` | 639 |
+| Consulting | Protiviti | Workday | roberthalf.wd1 / ProtivitiNA | `analyst` | 152 |
+| Consulting | Crowe | Workday | crowe.wd12 / External_Careers | `analyst` | 152 |
 
 All hosts end in `.myworkdayjobs.com`. Backups (verified, not collected): Target
 (target.wd5 / targetcareers, search `analyst`) and Cboe (cboe.wd1 / External_Career_CBOE).
 
-**Search terms.** Workday never reports or pages through more than 2,000 results, and the Walmart
-and T-Mobile boards are far larger than that (each reports exactly 2,000; their store and retail
-jobs alone exceed 5,000). The complete board therefore cannot be read, so, as the assignment
-requires for boards over 5,000 postings, they are requested with the search term **`analyst`**,
-which returns a complete, page-able list (621 and 84 postings). All other boards are read in full.
+**Search term: `analyst` (every board).** Two reasons:
+
+1. Workday never reports or pages through more than 2,000 results, and the Walmart and T-Mobile
+   boards are far larger (each reports exactly 2,000; their store and retail jobs alone exceed
+   5,000). The complete board cannot be read, so, as the assignment requires for boards over
+   5,000 postings, they are requested with the search term `analyst` (621 and 84 postings).
+2. Workday rate-limits requests from GitHub Actions heavily: on 2026-11-30 a run that read every
+   board in full got HTTP 429 from 8 of 22 employers and ran out of time. Requesting `analyst`
+   cuts the number of requests by about 85% and still returns every posting that can be in my
+   role (the title rule only accepts analyst-type titles). So "all postings" on the site means
+   all postings each employer's board returns for `analyst`.
 
 **Endpoint method (Workday).** Each board is read with unauthenticated
 `POST https://<host>/wday/cxs/<tenant>/<site>/jobs` requests with the JSON body
 `{"limit": 20, "offset": N, "searchText": "<term or empty>", "appliedFacets": {}}`, page by page
-until every posting reported in `total` has been read. Requests pause 1 second between pages, at
-most two employers are read at the same time, and HTTP 429 / 5xx / timeouts are retried up to
-five times with back-off (Workday rate-limits per network address). If any page still fails, or
+until every posting reported in `total` has been read. Requests pause 1.5 seconds between pages
+(longer after a rate-limit answer), employers on the same Workday data center (`wd1`, `wd3`, …) are
+read one at a time, and HTTP 429 / 5xx / timeouts are retried up to three times with back-off.
+Each employer may take at most 4 minutes and the whole collection step at most 20 minutes; an
+employer still unfinished then fails for that run (no raw file, no removals), so a slow,
+rate-limited day can never stop the run from finishing and committing. If any page still fails, or
 fewer postings come back than `total` (allowing 1% drift while paging), the whole source fails for
 that run: a partial list would wrongly mark real jobs as removed. The raw file stores every page
 response unchanged plus the request settings and the UTC fetch time:

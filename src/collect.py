@@ -33,6 +33,9 @@ from pathlib import Path
 import requests
 
 from src import config
+import time
+
+from src import adapters
 from src.adapters import SourceError, fetch_raw, parse_postings
 from src.log import setup_logging
 from src.sources import SOURCES
@@ -63,6 +66,7 @@ PARALLEL = 6   # sources fetched at the same time, but never two on the same Wor
                # data center (wd1, wd3, wd5, ...): Workday rate-limits per data center,
                # so parallel requests to one data center get HTTP 429.
 _DC_LOCKS = defaultdict(threading.Lock)
+RUN_BUDGET = 20 * 60   # seconds for the whole collection step (the workflow allows 45 min)
 
 
 def data_center(src: dict) -> str:
@@ -77,6 +81,7 @@ def collect(run_date: str, raw_dir: Path, sources=None, fetch=None, log=None) ->
     sources = SOURCES if sources is None else sources
     fetch = fetch or fetch_raw
     log = log or setup_logging()
+    adapters.RUN_DEADLINE = time.monotonic() + RUN_BUDGET
     with ThreadPoolExecutor(max_workers=PARALLEL) as pool:
         return list(pool.map(lambda src: _collect_one(src, run_date, raw_dir, fetch, log), sources))
 

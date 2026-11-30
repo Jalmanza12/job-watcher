@@ -86,12 +86,24 @@ def _get_json(http, url: str):
 # Workday: one POST per page of 20 postings
 # --------------------------------------------------------------------------
 WORKDAY_PAGE = 20          # Workday's maximum page size
-WORKDAY_PAUSE = 1.0        # seconds between pages, to be polite and avoid HTTP 429
-WORKDAY_RETRIES = 5        # per page, for HTTP 429 / 5xx / timeouts
+WORKDAY_PAUSE = 1.5        # seconds between pages, to be polite and avoid HTTP 429
+WORKDAY_RETRIES = 3        # per page, for HTTP 429 / 5xx / timeouts
 WORKDAY_MAX_PAGES = 400    # safety stop (8,000 postings)
+WORKDAY_SOURCE_BUDGET = 240  # seconds one source may take before it counts as failed
+# Set by the collector: no source may continue past this time (time.monotonic()),
+# so a slow, rate-limited day can never stop the run from finishing and committing.
+RUN_DEADLINE = None
 
 
-def _post_json(http, url: str, body: dict, sleep=None, stats=None):
+def _check_time(started: float) -> None:
+    now = time.monotonic()
+    if now - started > WORKDAY_SOURCE_BUDGET:
+        raise SourceError(f"took longer than {WORKDAY_SOURCE_BUDGET} s (rate-limited)")
+    if RUN_DEADLINE is not None and now > RUN_DEADLINE:
+        raise SourceError("run time budget used up")
+
+
+def _post_json(http, url: str, body: dict, sleep=None, stats=None, started=None):
     """POST with retries on temporary errors. Raises SourceError when out of retries.
     `stats["throttled"]` counts HTTP 429 answers so the caller can slow down."""
     sleep = sleep or time.sleep
@@ -99,7 +111,9 @@ def _post_json(http, url: str, body: dict, sleep=None, stats=None):
     last, wait = "", 0
     for attempt in range(WORKDAY_RETRIES + 1):
         if attempt:
-            sleep(wait or 20 * attempt)            # back off: Retry-After, else 20 s, 40 s, 60 s ...
+            sleep(wait or 10 * attempt)            # back off: Retry-After, else 10 s, 20 s, 30 s
+            if started is not None:
+                _check_time(started)
         try:
             resp = http.post(url, json=body, timeout=REQUEST_TIMEOUT_SECONDS,
                              headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
@@ -111,7 +125,7 @@ def _post_json(http, url: str, body: dict, sleep=None, stats=None):
             if resp.status_code == 429:
                 stats["throttled"] = stats.get("throttled", 0) + 1
             retry_after = str(getattr(resp, "headers", {}).get("Retry-After", ""))
-            wait = min(int(retry_after), 120) if retry_after.isdigit() else 0
+            wait = min(int(retry_after), 60) if retry_after.isdigit() else 0
             continue
         if resp.status_code != 200:
             raise SourceError(f"HTTP {resp.status_code}")
@@ -130,9 +144,11 @@ def _fetch_workday(http, source: dict, sleep=None) -> dict:
     url = endpoint_urls(source)["jobs"]
     search = source.get("search", "")
     pages, total, offset, stats = [], None, 0, {"throttled": 0}
+    started = time.monotonic()
     while True:
+        _check_time(started)
         page = _post_json(http, url, {"limit": WORKDAY_PAGE, "offset": offset,
-                                      "searchText": search, "appliedFacets": {}}, sleep, stats)
+                                      "searchText": search, "appliedFacets": {}}, sleep, stats, started)
         if not isinstance(page, dict) or not isinstance(page.get("jobPostings"), list):
             raise SourceError("Workday response has no 'jobPostings' list")
         if total is None:

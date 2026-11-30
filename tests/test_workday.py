@@ -12,7 +12,7 @@ from src.adapters import SourceError, parse_postings
 from src.sources import SOURCES, wd
 
 FIX = Path(__file__).parent / "fixtures"
-NS = wd("netsmart", "Netsmart", "ntst.wd1.myworkdayjobs.com", "Careers")
+NS = wd("netsmart", "Netsmart", "ntst.wd1.myworkdayjobs.com", "Careers", search="")
 COMMON_KEYS = {"source", "source_id", "employer", "title", "location",
                "department", "posted_date", "url"}
 
@@ -171,4 +171,21 @@ def test_slows_down_after_rate_limit(monkeypatch):
     b = Board(45, fail_status=429, fail_times=1)
     adapters.fetch_raw(NS, session=b)
     # first wait is the retry back-off, then the page pauses are doubled
-    assert waits[0] == 20 and waits[1:] == [adapters.WORKDAY_PAUSE * 2] * 2
+    assert waits[0] == 10 and waits[1:] == [adapters.WORKDAY_PAUSE * 2] * 2
+
+
+def test_source_time_budget(monkeypatch):
+    clock = iter(range(0, 10_000, 100))                  # each call: 100 s later
+    monkeypatch.setattr(adapters.time, "monotonic", lambda: next(clock))
+    with pytest.raises(SourceError, match="longer than"):
+        adapters.fetch_raw(NS, session=Board(200))
+
+
+def test_run_deadline(monkeypatch):
+    monkeypatch.setattr(adapters, "RUN_DEADLINE", adapters.time.monotonic() - 1)
+    with pytest.raises(SourceError, match="budget used up"):
+        adapters.fetch_raw(NS, session=Board(5))
+
+
+def test_every_source_uses_the_search_term():
+    assert {s["search"] for s in SOURCES} == {"analyst"}

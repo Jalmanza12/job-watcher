@@ -12,20 +12,27 @@ unauthenticated requests to its Workday job-board API that returned JSON.
   host    Workday host of the public job board
   tenant  Workday tenant id
   site    Workday career-site id
-  search  search term sent with every request ("" = the whole board).
-          Used only where the board is larger than Workday will page through:
-          Workday reports at most 2,000 results, so the complete board cannot be
-          read and a search term is the only way to get a complete list.
+  search  search term sent with every request. Every board is requested with
+          "analyst":
+          - Walmart and T-Mobile are far larger than Workday will page through
+            (Workday reports at most 2,000 results; their boards exceed 5,000),
+            so a search term is the only way to get a complete list, as the
+            assignment requires for boards over 5,000 postings;
+          - Workday rate-limits GitHub Actions heavily (2026-11-30: 8 of 22 full
+            boards failed with HTTP 429). Searching "analyst" cuts the requests
+            about 85% and still returns every posting that could be in my role.
 """
+SEARCH = "analyst"
 
-def wd(name, employer, host, site, search="", tenant=None):
+
+def wd(name, employer, host, site, search=SEARCH, tenant=None):
     return {"name": name, "employer": employer, "ats": "workday", "host": host,
             "tenant": tenant or host.split(".")[0], "site": site, "search": search}
 
 
 SOURCES = [
     # ---- Northwest Arkansas ----
-    wd("walmart",      "Walmart",        "walmart.wd504.myworkdayjobs.com",   "WalmartExternal", search="analyst"),
+    wd("walmart",      "Walmart",        "walmart.wd504.myworkdayjobs.com",   "WalmartExternal"),
     wd("tyson",        "Tyson Foods",    "tysonfoods.wd5.myworkdayjobs.com",  "TSN"),
     wd("jbhunt",       "J.B. Hunt",      "jbhunt.wd501.myworkdayjobs.com",    "Careers"),
     wd("simmons",      "Simmons Bank",   "simmonsbank.wd5.myworkdayjobs.com", "SimmonsCareers"),
@@ -41,7 +48,7 @@ SOURCES = [
     wd("capitalone",   "Capital One",    "capitalone.wd12.myworkdayjobs.com", "Capital_One"),
     wd("fidelity",     "Fidelity",       "fmr.wd1.myworkdayjobs.com",         "FidelityCareers"),
     # ---- Kansas / Kansas City ----
-    wd("tmobile",      "T-Mobile",       "tmobile.wd1.myworkdayjobs.com",     "External", search="analyst"),
+    wd("tmobile",      "T-Mobile",       "tmobile.wd1.myworkdayjobs.com",     "External"),
     wd("commercebank", "Commerce Bank",  "commercebank.wd1.myworkdayjobs.com", "CommerceJobs"),
     wd("netsmart",     "Netsmart",       "ntst.wd1.myworkdayjobs.com",        "Careers"),
     # ---- Consulting & accounting ----
@@ -54,7 +61,7 @@ SOURCES = [
 
 # Verified backups (2026-11-30), in the order we would swap them in.
 BACKUP_SOURCES = [
-    wd("target", "Target", "target.wd5.myworkdayjobs.com", "targetcareers", search="analyst"),
+    wd("target", "Target", "target.wd5.myworkdayjobs.com", "targetcareers"),
     wd("cboe",   "Cboe",   "cboe.wd1.myworkdayjobs.com",   "External_Career_CBOE"),
 ]
 
