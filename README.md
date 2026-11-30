@@ -166,6 +166,40 @@ codes AR/TX/KS, and city names such as Bentonville, Dallas, Plano, Overland Park
 **Anywhere in the US** and **Anywhere** widen it. Postings listed only as "N Locations" name no
 place, so they appear only under *Anywhere*.
 
+## Raw data (`data/raw/<date>/<source>.json.gz`)
+
+`python -m src.collect` runs at the start of every pipeline run. It:
+
+1. takes the current **UTC** date,
+2. calls every source independently (several at once, but never two on the same Workday data
+   center),
+3. on success saves the response, unchanged and gzip-compressed, to
+   `data/raw/<UTC_DATE>/<source>.json.gz`:
+   - Workday: `{"fetched_at", "request", "total", "pages": [<every page response>]}`
+   - Greenhouse: `{"jobs": <jobs response>, "departments": <departments response>}`
+   - Ashby / Lever: the single response,
+4. on failure (HTTP error, rate limit, timeout, time budget, invalid JSON, unexpected shape, an
+   incomplete Workday read, or 0 postings) writes **no new file** for that source, logs the error
+   and continues with the next source,
+5. records the result of every source, success or failure (`ok`, `count`, `error`), in
+   `data/runs/<UTC_DATE>.json`.
+
+**A raw file existing is the definition of a successful source-day.** The history builder only
+makes removal decisions for a source on dates where its raw file exists, so a failed source is
+never mistaken for all of its jobs being removed.
+
+Same-day re-runs **replace** that day's raw files with their new responses: a success overwrites
+the file. A failure writes no file, so an earlier successful file from the same day is kept.
+Workday blocks GitHub Actions at random (one run gets Capital One, the next does not), and
+deleting a good observation because a later run was blocked would throw real data away. Each day
+still counts once and its Issue is updated, not duplicated. Files are written atomically (temp
+file + rename) and gzip timestamps are zeroed, so identical responses give identical bytes.
+
+The collector always exits normally (even if every source fails), so the run still finishes and
+commits its record.
+
+Testing options: `python -m src.collect --date 2026-11-26 --raw-dir /some/tmp/raw --runs-dir /some/tmp/runs`
+
 ## History (`data/history.csv`)
 
 **Command that builds the history file from the raw files:**
@@ -318,7 +352,7 @@ the top).
 | `tests/test_site_filters.py` | the Browse "My area" and "US" location checks on real location strings |
 | `tests/test_market_numbers.py` | runs `site/js/metrics.js` in Node and checks every Market number against an independent Python calculation (synthetic multi-week history and the real `history.csv`) |
 
-## Repository structure (so far)
+## Repository structure
 
 | Path | Purpose |
 |---|---|
