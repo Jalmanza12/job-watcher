@@ -5,7 +5,8 @@
 
 > Status: **pipeline, Issues and website are live.**
 
-A daily pipeline that watches the public job boards of 16 finance/fintech employers,
+A daily pipeline that watches the public job boards of 22 employers in Northwest Arkansas,
+Dallas / Texas and Kansas / Kansas City,
 saves the raw JSON each day, rebuilds a reproducible posting history, opens a GitHub
 Issue listing new and removed postings, and publishes a dashboard on GitHub Pages.
 
@@ -22,60 +23,86 @@ pytest
 
 ## Employers
 
-All boards were checked on 2026-11-26 with an unauthenticated request that returned
-HTTP 200 and JSON. None returns more than 5,000 postings, so no search term is used.
+The watch list targets the job market for a **Walton College (University of Arkansas) business
+analytics graduate**: employers in **Northwest Arkansas, Dallas / Texas and Kansas / Kansas City**,
+across retail & consumer goods, logistics & food, banking & finance, and consulting & accounting.
+Every board was checked on 2026-11-30 with an unauthenticated request that returned JSON.
 
-| Employer | ATS | Board token | Postings (2026-11-26) |
-|---|---|---|---|
-| Robinhood | Greenhouse | robinhood | 162 |
-| Stripe | Greenhouse | stripe | 768 |
-| Affirm | Greenhouse | affirm | 216 |
-| SoFi | Greenhouse | sofi | 58 |
-| Chime | Greenhouse | chime | 77 |
-| Brex | Greenhouse | brex | 270 |
-| Coinbase | Greenhouse | coinbase | 256 |
-| Toast | Greenhouse | toast | 300 |
-| Carta | Greenhouse | carta | 81 |
-| Block | Greenhouse | block | 183 |
-| Jane Street | Greenhouse | janestreet | 219 |
-| Point72 | Greenhouse | point72 | 200 |
-| Ramp | Ashby | ramp | 183 |
-| Plaid | Ashby | plaid | 144 |
-| Wealthsimple | Ashby | wealthsimple | 37 |
-| Palantir | Lever | palantir | 305 |
+| Region | Employer | ATS | Board (host / site) | Search term | Postings (2026-11-30) |
+|---|---|---|---|---|---|
+| NW Arkansas | Walmart (incl. Sam's Club) | Workday | walmart.wd504 / WalmartExternal | `analyst` | 621 |
+| NW Arkansas | Tyson Foods | Workday | tysonfoods.wd5 / TSN | — | 694 |
+| NW Arkansas | J.B. Hunt | Workday | jbhunt.wd501 / Careers | — | 405 |
+| Arkansas | Simmons Bank | Workday | simmonsbank.wd5 / SimmonsCareers | — | 145 |
+| NWA supplier | P&G | Workday | pg.wd5 / 1000 | — | 869 |
+| NWA supplier | Kraft Heinz | Workday | heinz.wd1 / KraftHeinz_Careers | — | 949 |
+| NWA supplier | Mars | Workday | mars.wd3 / External | — | 994 |
+| NWA supplier | J.M. Smucker | Workday | smucker.wd5 / US_External_Careers | — | 121 |
+| Dallas | AT&T | Workday | att.wd1 / ATTGeneral | — | 1,027 |
+| Dallas | Toyota North America | Workday | toyota.wd503 / TMNA | — | 125 |
+| Dallas | McKesson | Workday | mckesson.wd3 / External_Careers | — | 690 |
+| Dallas | Kimberly-Clark | Workday | kimberlyclark.wd1 / GLOBAL | — | 135 |
+| Dallas | Capital One | Workday | capitalone.wd12 / Capital_One | — | 2,052 |
+| Dallas | Fidelity | Workday | fmr.wd1 / FidelityCareers | — | 846 |
+| Kansas | T-Mobile | Workday | tmobile.wd1 / External | `analyst` | 84 |
+| Kansas City | Commerce Bank | Workday | commercebank.wd1 / CommerceJobs | — | 154 |
+| Kansas | Netsmart | Workday | ntst.wd1 / Careers | — | 64 |
+| Consulting | PwC (US experienced hires) | Workday | pwc.wd3 / US_Experienced_Careers | — | 616 |
+| Consulting | Baker Tilly | Workday | bakertilly.wd5 / BTCareers | — | 588 |
+| Consulting | RSM | Workday | rsm.wd1 / RSMCareers | — | 639 |
+| Consulting | Protiviti | Workday | roberthalf.wd1 / ProtivitiNA | — | 152 |
+| Consulting | Crowe | Workday | crowe.wd12 / External_Careers | — | 152 |
 
-Endpoints:
-- Greenhouse: two requests, both saved in the raw file as `{"jobs": ..., "departments": ...}`
-  - `GET https://boards-api.greenhouse.io/v1/boards/<token>/jobs` — the complete list of open postings
-  - `GET https://boards-api.greenhouse.io/v1/boards/<token>/departments` — only used to look up department names.
-    It cannot be used alone: it silently omits jobs with no department (found for Point72 on 2026-11-26).
-- Ashby: `GET https://api.ashbyhq.com/posting-api/job-board/<token>`
-- Lever: `GET https://api.lever.co/v0/postings/<token>?mode=json`
+All hosts end in `.myworkdayjobs.com`. Backups (verified, not collected): Target
+(target.wd5 / targetcareers, search `analyst`) and Cboe (cboe.wd1 / External_Career_CBOE).
 
-### How each ATS maps to the common columns
+**Search terms.** Workday never reports or pages through more than 2,000 results, and the Walmart
+and T-Mobile boards are far larger than that (each reports exactly 2,000; their store and retail
+jobs alone exceed 5,000). The complete board therefore cannot be read, so, as the assignment
+requires for boards over 5,000 postings, they are requested with the search term **`analyst`**,
+which returns a complete, page-able list (621 and 84 postings). All other boards are read in full.
 
-| Common column | Greenhouse | Ashby | Lever |
-|---|---|---|---|
-| `source_id` | `id` | `id` | `id` |
-| `title` | `title` | `title` | `text` |
-| `location` | `location.name` | `location` | `categories.location` |
-| `department` | name of the department listing the job (blank if none) | `department` | `categories.department`, else `categories.team` |
-| `posted_date` | `first_published` → UTC date | `publishedAt` → UTC date | `createdAt` (milliseconds) → UTC date |
-| `url` | `absolute_url` | `jobUrl` | `hostedUrl` |
+**Endpoint method (Workday).** Each board is read with unauthenticated
+`POST https://<host>/wday/cxs/<tenant>/<site>/jobs` requests with the JSON body
+`{"limit": 20, "offset": N, "searchText": "<term or empty>", "appliedFacets": {}}`, page by page
+until every posting reported in `total` has been read. Requests pause 1 second between pages, at
+most two employers are read at the same time, and HTTP 429 / 5xx / timeouts are retried up to
+five times with back-off (Workday rate-limits per network address). If any page still fails, or
+fewer postings come back than `total` (allowing 1% drift while paging), the whole source fails for
+that run: a partial list would wrongly mark real jobs as removed. The raw file stores every page
+response unchanged plus the request settings and the UTC fetch time:
+`{"fetched_at", "request", "total", "pages": [...]}`.
 
-Parsing rules: whitespace in text is trimmed and collapsed; missing fields become blank;
-postings with no id or no title are skipped; Ashby jobs with `isListed: false` are skipped;
-duplicate ids within one response are kept once. Any HTTP error, timeout, invalid JSON or
-unexpected response shape makes the whole source fail for that run (it never counts as
-"all jobs removed").
+| Common column | Workday field |
+|---|---|
+| `source_id` | requisition id at the end of `externalPath` (e.g. `R-2445668`) |
+| `title` | `title` |
+| `location` | `locationsText` (multi-location postings read e.g. "2 Locations") |
+| `department` | not provided by the list → empty |
+| `posted_date` | from `postedOn`: "Posted Today / Yesterday / N Days Ago" counted back from the fetch date; "30+ Days Ago" is not exact → empty |
+| `url` | `https://<host>/<site>` + `externalPath` |
+
+Not usable (checked 2026-11-30): Harvest Group (Workable board with 0 open jobs), Accenture
+(Workday caps at 2,000 even with search terms), Charles Schwab (HTTP 401), Garmin, Evergy, Koch,
+Spirit AeroSystems, Black & Veatch, Arvest, ArcBest, Southwest, KPMG (no public JSON job board found).
+
+**Retired sources.** From 2026-11-26 to 2026-11-29 the tool watched 16 fintech employers on
+Greenhouse (Robinhood, Stripe, Affirm, SoFi, Chime, Brex, Coinbase, Toast, Carta, Block, Jane Street,
+Point72), Ashby (Ramp, Plaid, Wealthsimple) and Lever (Palantir). They were replaced on 2026-11-30 to
+focus on my target region. Their raw files remain in `data/raw/` (they record that the pipeline
+ran on those dates and count toward `days_with_success`), and the Greenhouse/Ashby/Lever adapters
+remain so they can still be read, but the history builder only uses raw files of the **current**
+watch list. Otherwise their postings could never be marked removed and would stay "open" forever.
 
 Live check of every source (calls the real APIs, saves nothing): `python -m src.check_sources`
 
 ## Title rule (`in_role`)
 
-My role is **financial and data analyst work at internship, entry and mid level**, across four
-areas: corporate finance / FP&A, data / BI analytics, investing / markets, and accounting /
-tax / risk. Engineers, data scientists and manager-and-above jobs are not in my role.
+My role is **financial and data analyst work at internship, entry and mid level**: corporate
+finance / FP&A, data / BI analytics, investing / markets, accounting / tax / risk, and the retail &
+supply-chain analytics jobs at the heart of the Northwest Arkansas market (category, CPFR, supply
+chain, sales, merchandising). Engineers, data scientists, IT systems analysts and
+manager-and-above jobs are not in my role.
 
 The rule lives in `src/roles.py` and reads **only the job title**, lower-cased, matching whole
 words, in this order:
@@ -86,30 +113,34 @@ words, in this order:
 2. **Strong phrase → in.** `fp&a`, `fp & a`, `financial planning`, `financial analyst`,
    `finance analyst`, `financial data analyst`, `data analyst`, `business intelligence`,
    `strategic finance`, `quantitative analyst`, `quant analyst`, `investment analyst`,
-   `credit analyst`.
+   `credit analyst`, `supply chain analyst`, `category analyst`, `pricing analyst`.
 3. **Exclude word → out.** `engineer`, `engineering`, `developer`, `scientist`, `security`,
    `cyber`, `threat`, `systems analyst`, `it`, `network`, `site reliability`, `compliance`, `kyc`,
    `kyb`, `aml`, `edd`, `financial crimes`, `fraud`, `scam`, `complaints`, `privacy`,
    `account executive`, `sales development`, `recruiter`, `talent`, `compensation`, `hris`,
-   `procurement`, `sourcing`, `product manager`.
+   `product manager`.
 4. **`analytics` → in** (e.g. "Marketing Analytics Intern").
 5. **`analyst` plus a finance/data word → in.** Words: finance, financial, financing, data,
    business, investment, credit, risk, quantitative, quant, treasury, pricing, revenue,
    monetization, accounting, valuation, tax, cost, accounts payable, accounts receivable, ar,
    reporting, insights, portfolio, fund, equity, capital, macro, sector, research, fundamental,
-   trading, banking, deal, economic, strategy, forecasting, budget, payments, audit.
+   trading, banking, deal, economic, strategy, forecasting, budget, payments, audit, supply chain,
+   category, cpfr, sales, merchandising, ecommerce, e-commerce, procurement, sourcing, inventory,
+   demand, planning, replenishment, marketing, logistics, transportation, retail, customer.
 6. **Anything else → out.**
 
-Examples: "Senior Financial Analyst, FP&A" → in; "Fund Reporting Analyst" → in; "Investment
-Analyst MBA Intern" → in; "Strategic Finance Manager" → out (manager); "Security Analyst" →
-out; "Analytics Engineer" → out; "Senior Analyst" (no domain word) → out.
-On the 2026-11-30 data the rule marks 103 of 3,448 open postings as in my role.
+Examples: "Senior Financial Analyst, FP&A" → in; "Senior Analyst - Walmart CPFR" → in;
+"Sr Analyst Finance - Corporate" (Tyson) → in; "Senior Data Analyst" (Walmart) → in;
+"Senior Manager, Advanced Analytics" → out (manager); "Systems Analyst" → out (IT);
+"Analytics Engineer" → out; "Senior Analyst" (no domain word) → out.
 Because history is rebuilt from raw files, changing the rule re-classifies every day of history.
 
 **Location** is deliberately *not* part of `in_role` (the assignment asks for a title rule).
-I am looking for US jobs, so the Browse page has a **US only** filter, on by default, that keeps
-postings whose location names the US, a US state (name or code) or a major US city; a posting
-listing several places counts if any of them is in the US (`isUS` in `site/js/metrics.js`).
+Instead the site has a **Where** filter (`isMyArea` / `isUS` in `site/js/metrics.js`). Its default,
+**My area**, keeps postings in Arkansas, Texas, Kansas or the Kansas City area (state names, the
+codes AR/TX/KS, and city names such as Bentonville, Dallas, Plano, Overland Park, Wichita);
+**Anywhere in the US** and **Anywhere** widen it. Postings listed only as "N Locations" name no
+place, so they appear only under *Anywhere*.
 
 ## History (`data/history.csv`)
 
@@ -119,8 +150,8 @@ listing several places counts if any of them is in the US (`isUS` in `site/js/me
 python -m src.history
 ```
 
-`src/history.py` never reads the existing `history.csv`. It replays every raw file, oldest date
-first, so deleting `history.csv` and running the command again produces the identical file.
+`src/history.py` never reads the existing `history.csv`. It replays every raw file of the
+current watch list (see *Retired sources*), oldest date first, so deleting `history.csv` and running the command again produces the identical file.
 
 For each date, for each source **that has a raw file on that date**:
 
@@ -197,8 +228,8 @@ follows the device setting. Postings show a company initial badge, location and 
 
 | Page | What it shows |
 |---|---|
-| **Today** (`index.html`) | "Jobs for you": the newest open in-role US postings with a link to Browse; time of the last run; the status (✓ count / ✗ failed) of every source; days with a successful run, open, new today and removed today (from `status.json`); the lists of new and removed postings in the latest run, with links, and an All postings / My jobs (US) switch |
-| **Browse** (`browse.html`) | Open postings with: In my role (default) / All postings switch; US only filter (on by default); employer, location and days-open filters; title search; sort by first-seen date (newest/oldest); an Apply link on every posting; a ☆/★ star that saves the posting to a shortlist in `localStorage` (survives reloads) and a "Shortlist only" view |
+| **Today** (`index.html`) | "Jobs for you": the newest open in-role postings in my area with a link to Browse; time of the last run; the status (✓ count / ✗ failed) of every source; days with a successful run, open, new today and removed today (from `status.json`); the lists of new and removed postings in the latest run, with links, and an All postings / My jobs (my area) switch |
+| **Browse** (`browse.html`) | Open postings with: In my role (default) / All postings switch; Where filter (My area by default, US, Anywhere); employer, location and days-open filters; title search; sort by first-seen date (newest/oldest); an Apply link on every posting; a ☆/★ star that saves the posting to a shortlist in `localStorage` (survives reloads) and a "Shortlist only" view |
 | **Market** (`market.html`) | Six findings, each with a heading that states the finding (computed live), an explanatory paragraph, a chart (Chart.js) and a data table |
 
 Market definitions (implemented in `site/js/metrics.js`):
@@ -251,13 +282,16 @@ the top).
 | Test file | Covers |
 |---|---|
 | `tests/test_config.py` | watch list (≥ 15 sources, unique names) and the fixed file paths |
-| `tests/test_adapters.py` | conversion of each ATS (Greenhouse, Ashby, Lever) to the common columns; HTTP errors, timeouts, bad JSON, unexpected shapes, missing fields |
+| `tests/test_workday.py` | Workday conversion, relative posted dates, paging, retries, incomplete reads |
+| `tests/conftest.py` | Test setup: lets the history tests use two retired sources' formats |
+| `tests/test_workday.py` | conversion of the Workday source format (used by every current source) to the common columns; relative posted dates; paging, retries, rate limits and incomplete reads |
+| `tests/test_adapters.py` | conversion of each retired-source ATS (Greenhouse, Ashby, Lever) to the common columns; HTTP errors, timeouts, bad JSON, unexpected shapes, missing fields |
 | `tests/test_collect.py` | raw files for successes only, failures don't stop the run, empty boards, same-day re-runs |
 | `tests/test_roles.py` | the title rule, with real titles in and out of role |
 | `tests/test_history.py` | first_seen, last_seen, first_run, removal, reopening, failed-source days, late-starting sources, CSV format, reproducibility |
 | `tests/test_status.py` | status.json counts |
 | `tests/test_issue.py` | Issue text, create / update same day / close previous |
-| `tests/test_site_filters.py` | the Browse "US only" location check on real location strings |
+| `tests/test_site_filters.py` | the Browse "My area" and "US" location checks on real location strings |
 | `tests/test_market_numbers.py` | runs `site/js/metrics.js` in Node and checks every Market number against an independent Python calculation (synthetic multi-week history and the real `history.csv`) |
 
 ## Repository structure (so far)
@@ -268,22 +302,24 @@ the top).
 | `.gitignore` | Keeps the virtual environment, caches and the built `_site/` out of git |
 | `src/__init__.py` | Marks `src/` as a Python package so modules run as `python -m src.<name>` |
 | `src/config.py` | Fixed file paths, HTTP settings, history column order |
-| `src/sources.py` | The 16 watched employers plus verified backups |
+| `src/sources.py` | The 22 watched employers, verified backups, and the retired sources |
 | `src/log.py` | Shared UTC console logging |
-| `src/adapters.py` | Fetches each board's JSON and converts it to the common posting columns |
+| `src/adapters.py` | Fetches each board's JSON (Workday paging; Greenhouse/Ashby/Lever for retired sources) and converts it to the common columns |
 | `src/collect.py` | Daily collection: saves raw files for successful sources, records failures |
 | `src/roles.py` | The title rule that sets `in_role` |
 | `src/history.py` | Rebuilds `data/history.csv` from the raw files only |
 | `src/status.py` | Writes `data/status.json` for the latest run |
 | `src/issue.py` | Opens/updates the daily Issue and closes the previous one |
 | `src/check_sources.py` | Live smoke test: prints job counts and missing-field counts per source |
+| `tests/test_workday.py` | Workday conversion, relative posted dates, paging, retries, incomplete reads |
+| `tests/conftest.py` | Test setup: lets the history tests use two retired sources' formats |
 | `tests/test_adapters.py` | Conversion and error-handling tests for every ATS (no network) |
 | `tests/test_collect.py` | Collector tests: failures, empty boards, same-day re-runs |
 | `tests/test_roles.py` | Title rule examples (in and out of role) |
 | `tests/test_history.py` | first_seen, last_seen, removal, reopening, failed sources, reproducibility |
 | `tests/test_status.py` | status.json counts |
 | `tests/test_issue.py` | Issue text and create/update/close logic (fake GitHub) |
-| `tests/fixtures/*.json` | Trimmed real responses from 2026-11-26 used by the tests |
+| `tests/fixtures/*.json` | Trimmed real responses used by the tests (Workday 2026-11-30; Greenhouse/Ashby/Lever 2026-11-26) |
 | `tests/test_config.py` | Checks the watch list and fixed paths |
 | `pytest.ini` | pytest settings (test folder, import path) |
 | `requirements.txt` | Pinned Python dependencies |
@@ -311,5 +347,5 @@ the top).
 | `site/fonts/inter-latin-wght-normal.woff2` | Inter font (variable weight), kept in the repo so the site looks the same offline |
 | `site/fonts/LICENSE-OFL.txt` | Inter's SIL Open Font License |
 | `tests/test_market_numbers.py` | Market numbers (JavaScript) vs an independent Python calculation |
-| `tests/test_site_filters.py` | Browse "US only" location check |
+| `tests/test_site_filters.py` | Browse "My area" / "US" location checks |
 | `.gitattributes` | Marks raw `.json.gz` files as binary for git |
