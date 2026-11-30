@@ -2,7 +2,9 @@
 from src import config
 from src.sources import SOURCES, BACKUP_SOURCES
 
-SUPPORTED_ATS = {"greenhouse", "ashby", "lever"}
+from src.sources import RETIRED_SOURCES, ACTIVE_NAMES
+
+SUPPORTED_ATS = {"greenhouse", "ashby", "lever", "workday"}
 
 
 def test_at_least_15_sources():
@@ -10,14 +12,18 @@ def test_at_least_15_sources():
 
 
 def test_source_names_are_unique():
-    names = [s["name"] for s in SOURCES + BACKUP_SOURCES]
+    names = [s["name"] for s in SOURCES + BACKUP_SOURCES + RETIRED_SOURCES]
     assert len(names) == len(set(names))
 
 
 def test_every_source_has_required_keys_and_known_ats():
-    for s in SOURCES + BACKUP_SOURCES:
-        assert set(s) == {"name", "employer", "ats", "token"}
+    for s in SOURCES + BACKUP_SOURCES + RETIRED_SOURCES:
         assert s["ats"] in SUPPORTED_ATS
+        if s["ats"] == "workday":
+            assert set(s) == {"name", "employer", "ats", "host", "tenant", "site", "search"}
+            assert s["host"].endswith(".myworkdayjobs.com")
+        else:
+            assert set(s) == {"name", "employer", "ats", "token"}
         assert s["name"].isalnum() and s["name"].islower()  # safe file names
 
 
@@ -34,3 +40,8 @@ def test_history_columns_match_assignment():
         "department", "posted_date", "url", "in_role", "first_run",
         "first_seen", "last_seen", "status", "removed_date",
     ]
+
+
+def test_retired_sources_are_not_active():
+    assert ACTIVE_NAMES == {s["name"] for s in SOURCES}
+    assert not ACTIVE_NAMES & {s["name"] for s in RETIRED_SOURCES}

@@ -184,3 +184,11 @@ def test_rebuild_is_identical_and_ignores_existing_history(tmp_path):
 
 def test_empty_raw_dir_gives_header_only(tmp_path):
     assert to_csv(build_rows(tmp_path / "nothing")).strip() == ",".join(HISTORY_COLUMNS)
+
+
+# ---------------- retired sources ----------------
+def test_retired_source_raw_files_are_ignored(tmp_path):
+    day(tmp_path, "2026-11-26", lever("a"), ashby("x"))
+    day(tmp_path, "2026-11-27", None, ashby("x"))      # palantir no longer collected
+    h = {r["posting_id"]: r for r in build_rows(tmp_path, active={"ramp"})}
+    assert set(h) == {"ramp:x"}                         # palantir:a is not frozen as open

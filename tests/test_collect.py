@@ -107,3 +107,9 @@ def test_main_still_finishes_when_every_source_fails(tmp_path, monkeypatch):
     assert run_main(tmp_path) == 0
     data = json.loads((tmp_path / "runs" / "2026-11-26.json").read_text())
     assert not any(s["ok"] for s in data["sources"])
+
+
+def test_data_center_grouping():
+    assert C.data_center({"name": "mars", "host": "mars.wd3.myworkdayjobs.com"}) == "wd3"
+    assert C.data_center({"name": "pwc", "host": "pwc.wd3.myworkdayjobs.com"}) == "wd3"
+    assert C.data_center({"name": "ramp", "ats": "ashby"}) == "ramp"

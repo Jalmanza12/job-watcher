@@ -22,6 +22,9 @@ reads the latest one.
 """
 import argparse
 import gzip
+import threading
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from datetime import datetime, timezone
@@ -56,16 +59,32 @@ def read_gzip_json(path: Path):
     return json.loads(gzip.decompress(path.read_bytes()).decode("utf-8"))
 
 
+PARALLEL = 6   # sources fetched at the same time, but never two on the same Workday
+               # data center (wd1, wd3, wd5, ...): Workday rate-limits per data center,
+               # so parallel requests to one data center get HTTP 429.
+_DC_LOCKS = defaultdict(threading.Lock)
+
+
+def data_center(src: dict) -> str:
+    """'mars.wd3.myworkdayjobs.com' -> 'wd3'; non-Workday sources each get their own key."""
+    host = src.get("host", "")
+    return host.split(".")[1] if host.endswith(".myworkdayjobs.com") else src["name"]
+
+
 def collect(run_date: str, raw_dir: Path, sources=None, fetch=None, log=None) -> list[dict]:
-    """Call every source once. Returns one result dict per source."""
+    """Call every source once (several in parallel). Returns one result per source,
+    in watch-list order."""
     sources = SOURCES if sources is None else sources
     fetch = fetch or fetch_raw
     log = log or setup_logging()
-    session = requests.Session()
-    results = []
-    for src in sources:
-        name = src["name"]
-        path = raw_dir / run_date / f"{name}.json.gz"
+    with ThreadPoolExecutor(max_workers=PARALLEL) as pool:
+        return list(pool.map(lambda src: _collect_one(src, run_date, raw_dir, fetch, log), sources))
+
+
+def _collect_one(src: dict, run_date: str, raw_dir: Path, fetch, log) -> dict:
+    name = src["name"]
+    path = raw_dir / run_date / f"{name}.json.gz"
+    with _DC_LOCKS[data_center(src)], requests.Session() as session:
         try:
             raw = fetch(src, session=session)
             count = len(parse_postings(src, raw))
@@ -75,14 +94,13 @@ def collect(run_date: str, raw_dir: Path, sources=None, fetch=None, log=None) ->
                 # treat it as a failure instead of recording mass removals.
                 raise SourceError("response contained 0 postings")
             write_gzip_json(path, raw)
-            results.append({"name": name, "ok": True, "count": count, "error": ""})
             log.info("%-13s ok   %4d postings", name, count)
+            return {"name": name, "ok": True, "count": count, "error": ""}
         except Exception as exc:  # one source failing must never stop the others
             msg = str(exc) if isinstance(exc, SourceError) else f"{exc.__class__.__name__}: {exc}"
             path.unlink(missing_ok=True)  # a failed source has no raw file for the day
-            results.append({"name": name, "ok": False, "count": 0, "error": msg})
             log.error("%-13s FAIL %s", name, msg)
-    return results
+            return {"name": name, "ok": False, "count": 0, "error": msg}
 
 
 def main(argv=None) -> int:

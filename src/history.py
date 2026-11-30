@@ -18,6 +18,10 @@ For each date D (oldest first), for each source S that has a raw file on D:
   * every OPEN posting of S that S no longer lists on D
                                   -> status = removed, removed_date = D
 A source with NO raw file on D (it failed) is skipped for D: no removals.
+
+Only raw files of sources on the CURRENT watch list (src/sources.py SOURCES)
+are used. Raw files of retired sources stay in data/raw/ but are skipped, so a
+dropped employer's postings do not stay "open" forever.
 """
 import argparse
 import csv
@@ -29,7 +33,7 @@ from src.adapters import parse_postings
 from src.collect import read_gzip_json
 from src.log import setup_logging
 from src.roles import in_role
-from src.sources import source_by_name
+from src.sources import ACTIVE_NAMES, source_by_name
 
 
 def raw_files_by_date(raw_dir: Path) -> dict[str, dict[str, Path]]:
@@ -44,14 +48,17 @@ def raw_files_by_date(raw_dir: Path) -> dict[str, dict[str, Path]]:
     return out
 
 
-def build_rows(raw_dir: Path) -> list[dict]:
-    """Replay all raw files and return history rows sorted by posting_id."""
+def build_rows(raw_dir: Path, active=None) -> list[dict]:
+    """Replay all raw files of the active sources; return rows sorted by posting_id."""
+    active = ACTIVE_NAMES if active is None else active
     by_date = raw_files_by_date(raw_dir)
     rows: dict[str, dict] = {}             # posting_id -> row
     first_date: dict[str, str] = {}       # source -> date of its first raw file
 
     for date in sorted(by_date):
         for name, path in sorted(by_date[date].items()):
+            if name not in active:
+                continue                       # retired source: not part of the history
             source = source_by_name(name)
             first_date.setdefault(name, date)
             listed = set()

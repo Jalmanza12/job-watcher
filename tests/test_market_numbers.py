@@ -128,6 +128,8 @@ def test_metrics_agree_on_real_history():
     last = status["run_time"][:10]
     text = path.read_text(encoding="utf-8")
     rows = list(csv.DictReader(io.StringIO(text)))
+    if not rows:
+        pytest.skip("history.csv has no rows yet")
     js = run_js(text, last)
     assert js == python_metrics(rows, last)
     assert js["newOn"] == status["new_today"] and js["removedOn"] == status["removed_today"]
