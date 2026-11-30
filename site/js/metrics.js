@@ -179,7 +179,22 @@
     return re.afterComma.test(loc) || re.prefix.test(loc);
   }
 
-  const api = { isUS, parseCSV, daysBetween, addDays, runDate, allDates, median, newOn, removedOn,
+  // ---------- "My area" check: Arkansas, Texas, Kansas and Kansas City ----------
+  // State names, the codes AR/TX/KS written as separate capital-letter tokens
+  // ("Bentonville, AR", "USA - AR - Bentonville", "US-TX-Irving", "Irving TX USA"),
+  // and city names that are not shared with other states.
+  const AREA_WORDS = ["arkansas", "texas", "kansas", "kansas city", "bentonville", "little rock",
+    "fort smith", "dallas", "fort worth", "houston", "san antonio", "irving", "plano", "frisco",
+    "westlake, tx", "overland park", "olathe", "lenexa", "wichita", "topeka"];
+  const AREA_RE = new RegExp("(?<![a-z])(" + AREA_WORDS.join("|") + ")(?![a-z])");
+  const AREA_CODES = /(?<![A-Za-z])(AR|TX|KS)(?![A-Za-z])/;
+  function isMyArea(location) {
+    const loc = location || "";
+    if (AREA_RE.test(loc.toLowerCase())) return true;
+    return AREA_CODES.test(loc) && !/argentina/i.test(loc);
+  }
+
+  const api = { isUS, isMyArea, parseCSV, daysBetween, addDays, runDate, allDates, median, newOn, removedOn,
                 newPerDay, removedPerDay, openByEmployer, daysOpen, removedWithin7, topLocations,
                 trackedByFirstSeen };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

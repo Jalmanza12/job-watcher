@@ -29,3 +29,21 @@ def test_is_us():
     out = subprocess.run([NODE, "-e", js, str(ROOT / "site/js/metrics.js"), json.dumps(CASES)],
                          capture_output=True, text=True, check=True)
     assert json.loads(out.stdout) == CASES
+
+
+AREA = {
+    "Bentonville, AR": True, "USA-AR-Rogers": True, "(USA) TX DALLAS 11571 HOME OFFICE": True,
+    "Irving TX USA - 6555 North State Highway 161": True, "USA KS Overland Park 7285 West 132nd St": True,
+    "MO - Kansas City Downtown/Plaza - Kansas City": True, "Corporate - Springdale, Arkansas": True,
+    "Lowell, AR - JB Hunt Corporate B & C": True, "Plano, Texas": True, "Kansas City, MO": True,
+    "New York, NY": False, "MO - Springfield Area - Springfield": False, "Oklahoma - Tulsa": False,
+    "Remote US": False, "2 Locations": False, "Buenos Aires, AR, Argentina": False, "": False,
+}
+
+
+def test_is_my_area():
+    js = ("const M=require(process.argv[1]); const c=JSON.parse(process.argv[2]);"
+          "console.log(JSON.stringify(Object.fromEntries(Object.keys(c).map(k=>[k,M.isMyArea(k)]))))")
+    out = subprocess.run([NODE, "-e", js, str(ROOT / "site/js/metrics.js"), json.dumps(AREA)],
+                         capture_output=True, text=True, check=True)
+    assert json.loads(out.stdout) == AREA

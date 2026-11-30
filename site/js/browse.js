@@ -38,13 +38,14 @@
     const emp = $("#employer").value, loc = $("#location").value, days = $("#days").value;
     const [lo, hi] = days ? days.split("-").map(x => (x === "" ? Infinity : +x)) : [0, Infinity];
     const starredOnly = $("#starred-only").checked;
-    const usOnly = $("#us-only").checked;
+    const where = $("#where").value;
+    const placeOk = r => where === "all" || (where === "us" ? Metrics.isUS(r.location) : Metrics.isMyArea(r.location));
     const list = open.filter(r =>
       (!state.mine || r.in_role === "true") &&
       (!q || r.title.toLowerCase().includes(q)) &&
       (!emp || r.employer === emp) &&
       (!loc || (r.location || "Not listed") === loc) &&
-      (!usOnly || Metrics.isUS(r.location)) &&
+      placeOk(r) &&
       (!days || (r.daysOpen >= lo && r.daysOpen <= hi)) &&
       (!starredOnly || stars.has(r.posting_id)));
     const dir = $("#sort").value === "old" ? 1 : -1;
@@ -74,7 +75,7 @@
     const list = filtered();
     $("#result-count").textContent =
       `${fmt(list.length)} open posting${list.length === 1 ? "" : "s"}` +
-      (state.mine ? " in my role" : "") + ($("#us-only").checked ? " in the US" : "") +
+      (state.mine ? " in my role" : "") + ({ area: " in my area", us: " in the US", all: "" })[$("#where").value] +
       ` (of ${fmt(open.length)} open in total)`;
     $("#star-count").textContent = stars.size;
     const slice = list.slice(0, state.shown);
@@ -104,7 +105,7 @@
   function rerender() { state.shown = PAGE; render(); }
   $("#role-mine").addEventListener("click", () => setRole(true));
   $("#role-all").addEventListener("click", () => setRole(false));
-  for (const id of ["#search", "#employer", "#location", "#days", "#sort", "#us-only", "#starred-only"]) {
+  for (const id of ["#search", "#employer", "#location", "#days", "#sort", "#where", "#starred-only"]) {
     $(id).addEventListener(id === "#search" ? "input" : "change", rerender);
   }
   $("#more").addEventListener("click", () => { state.shown += PAGE; render(); });

@@ -33,6 +33,13 @@
           </div>
         </div>
         <label>Search titles <input type="search" id="search" placeholder="e.g. FP&A, credit, data"></label>
+        <label>Where
+          <select id="where">
+            <option value="area">My area (AR · TX · KS/KC)</option>
+            <option value="us">Anywhere in the US</option>
+            <option value="all">Anywhere</option>
+          </select>
+        </label>
         <label>Employer <select id="employer"><option value="">All employers</option></select></label>
         <label>Location <select id="location"><option value="">All locations</option></select></label>
         <label>Days open
@@ -50,7 +57,7 @@
             <option value="old">Oldest first</option>
           </select>
         </label>
-        <label class="check"><input type="checkbox" id="us-only" checked> US only</label>
+
         <label class="check"><input type="checkbox" id="starred-only"> ★ Shortlist only (<span id="star-count">0</span>)</label>
       </div>
     </section>
@@ -64,7 +71,7 @@
       <p style="text-align:center"><button type="button" id="more" hidden>Show more</button></p>
     </section>
   </main>
-  <footer>“US only” keeps postings whose location names the US, a US state or a major US city (multi-location postings count if any location is in the US). “Days open” = days between the posting's first-seen date and the last run. Postings first seen on a source's first day were already open before watching started.</footer>
+  <footer>“My area” keeps postings located in Arkansas, Texas, Kansas or the Kansas City area; “Anywhere in the US” keeps postings whose location names the US, a US state or a major US city. Postings listed as “N Locations” do not name a place, so they only appear under “Anywhere”. “Days open” = days between the posting's first-seen date and the last run. Postings first seen on a source's first day were already open before watching started.</footer>
 
   <script src="js/metrics.js"></script>
   <script src="js/common.js"></script>

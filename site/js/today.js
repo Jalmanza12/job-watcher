@@ -20,6 +20,7 @@
   // Source status
   const ok = status.sources.filter(s => s.ok).length;
   $("#source-summary").textContent = `${ok} of ${status.sources.length} OK`;
+  $("#emp-count").textContent = status.sources.length;
   $("#health-text").textContent = ok === status.sources.length
     ? `All ${ok} sources healthy` : `${status.sources.length - ok} source${status.sources.length - ok === 1 ? "" : "s"} failed`;
   if (ok !== status.sources.length) $("#health").classList.add("warn");
@@ -27,8 +28,8 @@
     el("li", { class: s.ok ? "" : "down" }, el("span", { class: "name" }, s.name),
       s.ok ? el("span", { class: "ok" }, fmt(s.count)) : el("span", { class: "fail" }, "failed"))));
 
-  // "Jobs for you": open, in my role, in the US -- newest first.
-  const mineFilter = r => r.in_role === "true" && Metrics.isUS(r.location);
+  // "Jobs for you": open, in my role, in my area (AR, TX, KS/KC) -- newest first.
+  const mineFilter = r => r.in_role === "true" && Metrics.isMyArea(r.location);
   const mine = rows.filter(r => r.status === "open" && mineFilter(r)).sort((a, b) =>
     b.first_seen.localeCompare(a.first_seen) || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title));
   const SHOW = 10;
@@ -56,7 +57,7 @@
       const items = onlyMine ? all.filter(mineFilter) : all;
       $(countSel).textContent = onlyMine ? `(${fmt(items.length)} of ${fmt(all.length)})` : `(${fmt(items.length)})`;
       $(listSel).replaceChildren(...(items.length ? items.map(App.postingItem)
-        : [el("li", { class: "empty" }, onlyMine ? emptyText.replace(".", " in my role in the US.") : emptyText)]));
+        : [el("li", { class: "empty" }, onlyMine ? emptyText.replace(".", " in my role in my area.") : emptyText)]));
     }
     $("#chg-all").setAttribute("aria-pressed", !onlyMine);
     $("#chg-mine").setAttribute("aria-pressed", onlyMine);
