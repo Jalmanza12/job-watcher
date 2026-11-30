@@ -1,0 +1,38 @@
+# Temporary diagnostic: is Workday blocking or only rate-limiting GitHub Actions?
+# One request per board, 5 s apart, then a second round after a 3-minute pause.
+name: Workday diagnostic
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Probe
+        run: |
+          python - <<'PY'
+          import time, requests
+          from src.sources import SOURCES
+          from src.adapters import endpoint_urls
+          from src.config import USER_AGENT
+          wd = [s for s in SOURCES if s["ats"] == "workday"]
+          for rnd in (1, 2):
+              codes = {}
+              for s in wd:
+                  r = requests.post(endpoint_urls(s)["jobs"], timeout=30,
+                      json={"limit": 20, "offset": 0, "searchText": s["search"], "appliedFacets": {}},
+                      headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+                  codes[s["name"]] = (r.status_code, r.headers.get("Retry-After"))
+                  time.sleep(5)
+              ok = sum(c == 200 for c, _ in codes.values())
+              print(f"ROUND {rnd}: {ok}/{len(wd)} returned 200")
+              for n, (c, ra) in codes.items():
+                  print(f"  {n:<14} {c} retry-after={ra}")
+              if rnd == 1:
+                  time.sleep(180)
+          PY
