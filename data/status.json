@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-11-29T15:37:05Z",
+  "run_time": "2026-11-30T00:17:30Z",
   "first_run_date": "2026-11-26",
-  "days_with_success": 4,
-  "open": 3451,
+  "days_with_success": 5,
+  "open": 3448,
   "new_today": 1,
-  "removed_today": 6,
+  "removed_today": 4,
   "sources": [
     {
       "name": "robinhood",
@@ -54,7 +54,7 @@
     {
       "name": "block",
       "ok": true,
-      "count": 183
+      "count": 184
     },
     {
       "name": "janestreet",
@@ -84,7 +84,7 @@
     {
       "name": "palantir",
       "ok": true,
-      "count": 305
+      "count": 301
     }
   ]
 }
