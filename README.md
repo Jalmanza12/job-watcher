@@ -192,7 +192,8 @@ Live site: **https://jalmanza12.github.io/job-watcher/**
 The site is plain HTML, CSS and JavaScript (no build framework). Every page fetches
 `data/status.json` and `data/history.csv` in the browser and does all calculations there
 (`site/js/metrics.js`), so nothing on the site is hard-coded. All three pages share one
-navigation bar, one stylesheet and one set of fonts and colors, with a dark mode.
+navigation bar, one stylesheet and one set of fonts (Inter) and colors, with a dark mode that
+follows the device setting. Postings show a company initial badge, location and date tags, and an Apply button.
 
 | Page | What it shows |
 |---|---|
@@ -307,6 +308,8 @@ the top).
 | `site/manifest.webmanifest` | Web app manifest (installable PWA) |
 | `site/service-worker.js` | Offline support: network-first with a cached fallback |
 | `site/icons/*.png` | App icons |
+| `site/fonts/inter-latin-wght-normal.woff2` | Inter font (variable weight), kept in the repo so the site looks the same offline |
+| `site/fonts/LICENSE-OFL.txt` | Inter's SIL Open Font License |
 | `tests/test_market_numbers.py` | Market numbers (JavaScript) vs an independent Python calculation |
 | `tests/test_site_filters.py` | Browse "US only" location check |
 | `.gitattributes` | Marks raw `.json.gz` files as binary for git |
