@@ -1,0 +1,67 @@
+# Same pipeline as daily.yml, but on the self-hosted runner on my Mac.
+# Why: Workday blocks GitHub-hosted runners (HTTP 429 from ~20 of 22 boards,
+# 2026-11-30), but answers from a home connection. A launchd agent on the Mac
+# starts this workflow (8:30, 12:30, 17:30 local and after wake), so a job is
+# only queued while the Mac is awake; the GitHub-hosted daily.yml keeps running
+# as the backup that guarantees a run every day.
+name: Mac pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:                # shared with daily.yml: never two writers at once
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: [self-hosted, mac-workday]
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python (the Mac's own Python 3, in a virtual environment)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      - name: Collect raw job data
+        run: .venv/bin/python -m src.collect
+
+      - name: Build history from raw files
+        run: .venv/bin/python -m src.history
+
+      - name: Write status file
+        run: .venv/bin/python -m src.status
+
+      - name: Open or update today's Issue, close the previous one
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .venv/bin/python -m src.issue
+
+      - name: Commit and push generated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "data: mac run $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  deploy-site:
+    needs: run
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
