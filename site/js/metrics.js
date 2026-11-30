@@ -128,7 +128,45 @@
     return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n || 10);
   }
 
-  const api = { parseCSV, daysBetween, addDays, runDate, allDates, median, newOn, removedOn,
+  // ---------- US location check (Browse "US only" filter) ----------
+  // Boards write locations inconsistently ("SEA, NYC", "UT - Cottonwood Heights",
+  // "Remote - USA"), so a location counts as US when ANY of these appear:
+  // the country, a state name, a two-letter state code, or a major US city.
+  const US_WORDS = ["united states", "usa", "u.s.", "us", "us-remote", "america",
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut",
+    "delaware", "florida", "georgia", "hawaii", "idaho", "illinois", "indiana", "iowa",
+    "kansas", "kentucky", "louisiana", "maine", "maryland", "massachusetts", "michigan",
+    "minnesota", "mississippi", "missouri", "montana", "nebraska", "nevada", "new hampshire",
+    "new jersey", "new mexico", "new york", "north carolina", "north dakota", "ohio",
+    "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina", "south dakota",
+    "tennessee", "texas", "utah", "vermont", "virginia", "washington", "west virginia",
+    "wisconsin", "wyoming", "d.c.",
+    "nyc", "sf", "sea", "chi", "san francisco", "seattle", "chicago", "boston", "atlanta",
+    "austin", "denver", "los angeles", "miami", "palo alto", "menlo park", "stamford",
+    "bay area", "salt lake", "west palm beach", "jacksonville", "dallas", "houston",
+    "philadelphia", "phoenix", "charlotte", "pittsburgh", "san jose", "san diego", "brooklyn",
+    "dc", "fort worth", "raleigh", "san francsico"];
+  const STATES = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC";
+  // ", NY" / "(NY)" anywhere, or "UT - City" / "FL-City" at the start of a part.
+  //  - IN is left out of the "XX-City" form: boards use it for India ("IN-Bengaluru").
+  //  - "CA" is ignored when the location also names a Canadian place
+  //    ("CA-Toronto", "Toronto, CA"): there it means Canada, not California.
+  const CANADA_RE = /(canada|toronto|vancouver|montreal|ontario|quebec|calgary|edmonton|ottawa|waterloo|british columbia|alberta)/i;
+  const codeRegexes = codes => ({
+    afterComma: new RegExp("[,(]\\s*(" + codes.join("|") + ")(?![A-Za-z])"),
+    prefix: new RegExp("(^|[;/|]\\s*)(" + codes.filter(c => c !== "IN").join("|") + ")\\s*-"),
+  });
+  const ALL_CODES = codeRegexes(STATES.split(" "));
+  const NO_CA_CODES = codeRegexes(STATES.split(" ").filter(c => c !== "CA"));
+  const US_RE = new RegExp("(?<![a-z0-9])(" + US_WORDS.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![a-z0-9])");
+  function isUS(location) {
+    const loc = location || "";
+    if (US_RE.test(loc.toLowerCase())) return true;
+    const re = CANADA_RE.test(loc) ? NO_CA_CODES : ALL_CODES;
+    return re.afterComma.test(loc) || re.prefix.test(loc);
+  }
+
+  const api = { isUS, parseCSV, daysBetween, addDays, runDate, allDates, median, newOn, removedOn,
                 newPerDay, removedPerDay, openByEmployer, daysOpen, removedWithin7, topLocations };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Metrics = api;
