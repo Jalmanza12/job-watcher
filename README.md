@@ -246,6 +246,7 @@ in_role, first_run, first_seen, last_seen, status, removed_date`.
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `.github/workflows/daily.yml` | four times a day (00:17, 06:17, 12:17, 18:17 UTC) + manual "Run workflow" | checkout → Python 3.12 → install → collect → build history → write status → open/update Issue → commit & push `data/` |
+| `.github/workflows/mac.yml` | started by my Mac (see below) + manual | the same pipeline on a self-hosted runner on my Mac, which Workday does not block |
 | `.github/workflows/tests.yml` | every push and pull request | runs `pytest -v` |
 
 The daily workflow uses the built-in `GITHUB_TOKEN` (no stored credentials) with
@@ -257,6 +258,29 @@ several runs still counts once.
 
 GitHub may start scheduled runs late, and it pauses scheduled workflows in a repository with no
 activity for 60 days; re-enable it from the Actions tab if that ever happens.
+
+### Mac runner (self-hosted) for the Workday employers
+
+Workday blocks GitHub-hosted runners: on 2026-11-30 a diagnostic sent single requests 5 seconds
+apart from GitHub Actions and 18–20 of the 22 Workday boards answered HTTP 429, while the same
+boards answered from a home connection. So the pipeline also runs as a GitHub Actions workflow on a
+**self-hosted runner on my Mac** (`.github/workflows/mac.yml`, runner label `mac-workday`):
+
+- The runner (`~/actions-runner`, outside the repo) runs as a login service and only takes jobs
+  labelled `mac-workday`.
+- `scripts/mac_trigger.sh`, scheduled by the launchd job `scripts/com.jobwatcher.trigger.plist`
+  at 8:30, 12:30 and 17:30 local time (and after the Mac wakes), starts `mac.yml` with
+  `gh workflow run`, so a job is only queued while the Mac is awake. It skips if a Mac run
+  started in the last 3 hours.
+- `mac.yml` and `daily.yml` share one concurrency group, so they never write data at the same time.
+- `daily.yml` keeps running on GitHub's own runners as the backup that guarantees a run every day
+  even if the Mac is off. Results are merged per day: a source that fails in a later run keeps the
+  day's earlier successful raw file and record (`"kept": true` in `data/runs/<date>.json`).
+- Security: a public repository with a self-hosted runner could let someone's pull request run code
+  on the Mac, so the repository requires approval before workflows from any outside contributor run
+  (never approve one), and no workflow runs on `pull_request` on the self-hosted runner.
+
+First Mac run (2026-11-30): 27 of 30 sources succeeded, versus 13 of 30 on GitHub's runners.
 
 ## GitHub Issues
 
@@ -388,6 +412,9 @@ the top).
 | `.github/workflows/daily.yml` | Daily pipeline workflow |
 | `.github/workflows/tests.yml` | Runs the tests on every push |
 | `.github/workflows/pages.yml` | Builds and deploys the site to GitHub Pages |
+| `.github/workflows/mac.yml` | The pipeline on the self-hosted runner on my Mac (reaches Workday) |
+| `scripts/mac_trigger.sh` | Starts the Mac pipeline via `gh workflow run` (skips if one ran in the last 3 h) |
+| `scripts/com.jobwatcher.trigger.plist` | launchd job that runs the trigger at 8:30, 12:30, 17:30 and after wake |
 | `src/build_site.py` | Assembles `_site/` (site files + data files) for GitHub Pages |
 | `site/index.html` | Today page |
 | `site/browse.html` | Browse page |
