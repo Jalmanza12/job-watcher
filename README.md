@@ -196,7 +196,7 @@ navigation bar, one stylesheet and one set of fonts and colors, with a dark mode
 
 | Page | What it shows |
 |---|---|
-| **Today** (`index.html`) | Time of the last run; the status (✓ count / ✗ failed) of every source; days with a successful run, open, new today and removed today (from `status.json`); the lists of new and removed postings in the latest run, with links |
+| **Today** (`index.html`) | "Jobs for you": the newest open in-role US postings with a link to Browse; time of the last run; the status (✓ count / ✗ failed) of every source; days with a successful run, open, new today and removed today (from `status.json`); the lists of new and removed postings in the latest run, with links, and an All postings / My jobs (US) switch |
 | **Browse** (`browse.html`) | Open postings with: In my role (default) / All postings switch; US only filter (on by default); employer, location and days-open filters; title search; sort by first-seen date (newest/oldest); an Apply link on every posting; a ☆/★ star that saves the posting to a shortlist in `localStorage` (survives reloads) and a "Shortlist only" view |
 | **Market** (`market.html`) | Six findings, each with a heading that states the finding (computed live), an explanatory paragraph, a chart (Chart.js) and a data table |
 

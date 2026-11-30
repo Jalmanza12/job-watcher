@@ -30,10 +30,24 @@
     </section>
 
     <section class="card">
+      <h2>Jobs for you <span class="meta" id="mine-summary"></span></h2>
+      <p class="meta" style="margin:0 0 8px">Open postings in my role (internship to mid-level finance and data analyst titles) located in the US, newest first.</p>
+      <ul class="postings" id="mine-list" style="max-height:none"></ul>
+      <p style="margin:10px 0 0"><a href="browse.html" id="mine-more">See all of them on Browse →</a></p>
+    </section>
+
+    <section class="card">
       <h2>Source status <span class="meta" id="source-summary"></span></h2>
       <ul class="sources" id="sources"></ul>
     </section>
 
+    <div style="display:flex;align-items:center;gap:12px;margin:0 0 10px;flex-wrap:wrap">
+      <span class="meta">Latest run's changes:</span>
+      <div class="toggle" role="group" aria-label="Which changes to list">
+        <button type="button" id="chg-all" aria-pressed="true">All postings</button>
+        <button type="button" id="chg-mine" aria-pressed="false">My jobs (US)</button>
+      </div>
+    </div>
     <div class="two-col">
       <section class="card">
         <h2>New postings <span class="meta" id="new-count"></span></h2>

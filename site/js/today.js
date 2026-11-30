@@ -24,16 +24,42 @@
     el("li", {}, el("span", {}, s.name),
       s.ok ? el("span", { class: "ok" }, "✓ " + fmt(s.count)) : el("span", { class: "fail" }, "✗ failed"))));
 
+  // "Jobs for you": open, in my role, in the US -- newest first.
+  const mineFilter = r => r.in_role === "true" && Metrics.isUS(r.location);
+  const mine = rows.filter(r => r.status === "open" && mineFilter(r)).sort((a, b) =>
+    b.first_seen.localeCompare(a.first_seen) || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title));
+  const SHOW = 10;
+  $("#mine-summary").textContent = `(${fmt(mine.length)} open)`;
+  $("#mine-list").replaceChildren(...(mine.length
+    ? mine.slice(0, SHOW).map(r => {
+        const li = App.postingItem(r);
+        li.querySelector(".badge")?.remove();   // every job here is in my role
+        li.append(el("span", { class: "meta" }, "first seen " + r.first_seen));
+        return li;
+      })
+    : [el("li", { class: "empty" }, "No open postings match right now.")]));
+  $("#mine-more").textContent = mine.length > SHOW ? `See all ${fmt(mine.length)} on Browse →` : "Open Browse →";
+
   // New / removed lists, computed from history.csv (in-role first).
   const order = (a, b) => (b.in_role === "true") - (a.in_role === "true") ||
     a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title);
-  const lists = [
-    ["#new-list", "#new-count", Metrics.newOn(rows, day).sort(order), "No new postings in the latest run."],
-    ["#removed-list", "#removed-count", Metrics.removedOn(rows, day).sort(order), "No postings were removed in the latest run."],
-  ];
-  for (const [listSel, countSel, items, emptyText] of lists) {
-    $(countSel).textContent = `(${fmt(items.length)})`;
-    $(listSel).replaceChildren(...(items.length ? items.map(App.postingItem)
-      : [el("li", { class: "empty" }, emptyText)]));
+  const newAll = Metrics.newOn(rows, day).sort(order);
+  const removedAll = Metrics.removedOn(rows, day).sort(order);
+  function renderChanges(onlyMine) {
+    const lists = [
+      ["#new-list", "#new-count", newAll, "No new postings in the latest run."],
+      ["#removed-list", "#removed-count", removedAll, "No postings were removed in the latest run."],
+    ];
+    for (const [listSel, countSel, all, emptyText] of lists) {
+      const items = onlyMine ? all.filter(mineFilter) : all;
+      $(countSel).textContent = onlyMine ? `(${fmt(items.length)} of ${fmt(all.length)})` : `(${fmt(items.length)})`;
+      $(listSel).replaceChildren(...(items.length ? items.map(App.postingItem)
+        : [el("li", { class: "empty" }, onlyMine ? emptyText.replace(".", " in my role in the US.") : emptyText)]));
+    }
+    $("#chg-all").setAttribute("aria-pressed", !onlyMine);
+    $("#chg-mine").setAttribute("aria-pressed", onlyMine);
   }
+  $("#chg-all").addEventListener("click", () => renderChanges(false));
+  $("#chg-mine").addEventListener("click", () => renderChanges(true));
+  renderChanges(false);
 })();
