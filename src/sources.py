@@ -47,7 +47,7 @@ SOURCES = [
     wd("smucker",      "J.M. Smucker",   "smucker.wd5.myworkdayjobs.com",     "US_External_Careers"),
     # ---- Dallas / Texas ----
     wd("att",          "AT&T",           "att.wd1.myworkdayjobs.com",         "ATTGeneral"),
-    wd("toyota",       "Toyota North America", "toyota.wd503.myworkdayjobs.com", "TMNA"),
+    wd("toyota",       "Toyota",         "toyota.wd503.myworkdayjobs.com",    "TMNA"),
     wd("mckesson",     "McKesson",       "mckesson.wd3.myworkdayjobs.com",    "External_Careers"),
     wd("kimberlyclark", "Kimberly-Clark", "kimberlyclark.wd1.myworkdayjobs.com", "GLOBAL"),
     wd("capitalone",   "Capital One",    "capitalone.wd12.myworkdayjobs.com", "Capital_One"),

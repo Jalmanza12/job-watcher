@@ -39,7 +39,7 @@ Every board was checked on 2026-11-30 with an unauthenticated request that retur
 | NWA supplier | Mars | Workday | mars.wd3 / External | `analyst` | 994 |
 | NWA supplier | J.M. Smucker | Workday | smucker.wd5 / US_External_Careers | `analyst` | 121 |
 | Dallas | AT&T | Workday | att.wd1 / ATTGeneral | `analyst` | 1,027 |
-| Dallas | Toyota North America | Workday | toyota.wd503 / TMNA | `analyst` | 125 |
+| Dallas | Toyota (North America HQ, Plano) | Workday | toyota.wd503 / TMNA | `analyst` | 125 |
 | Dallas | McKesson | Workday | mckesson.wd3 / External_Careers | `analyst` | 690 |
 | Dallas | Kimberly-Clark | Workday | kimberlyclark.wd1 / GLOBAL | `analyst` | 135 |
 | Dallas | Capital One | Workday | capitalone.wd12 / Capital_One | `analyst` | 2,052 |
@@ -240,7 +240,7 @@ in_role, first_run, first_seen, last_seen, status, removed_date`.
 | `open` | postings with status open | `history.csv` |
 | `new_today` | first seen on the latest run date, excluding first-run postings | `history.csv` |
 | `removed_today` | removed on the latest run date | `history.csv` |
-| `sources` | `name`, `ok`, `count` for every source in the latest run | latest run record |
+| `sources` | `name`, `ok`, `count` for every source in the latest run (plus `employer`, the display name the website shows) | latest run record |
 ## GitHub Actions
 
 | Workflow | Trigger | What it does |

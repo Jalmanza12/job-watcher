@@ -10,6 +10,7 @@ Keys (assignment-specified):
   new_today          first_seen == latest run date, first_run == false
   removed_today      removed_date == latest run date
   sources            [{name, ok, count}] for every source in the latest run
+                     (plus "employer", the display name, for the website)
 """
 import argparse
 import csv
@@ -20,6 +21,7 @@ from src import config
 from src.collect import RUNS_DIR
 from src.history import raw_files_by_date
 from src.log import setup_logging
+from src.sources import source_by_name
 
 
 def latest_run(runs_dir: Path) -> dict:
@@ -27,6 +29,13 @@ def latest_run(runs_dir: Path) -> dict:
     if not files:
         raise SystemExit(f"no run records in {runs_dir}; run python -m src.collect first")
     return json.loads(files[-1].read_text())
+
+
+def _employer(name: str) -> str:
+    try:
+        return source_by_name(name)["employer"]
+    except KeyError:
+        return name
 
 
 def build_status(raw_dir: Path, history_path: Path, runs_dir: Path) -> dict:
@@ -42,7 +51,8 @@ def build_status(raw_dir: Path, history_path: Path, runs_dir: Path) -> dict:
         "open": sum(r["status"] == "open" for r in rows),
         "new_today": sum(r["first_seen"] == day and r["first_run"] == "false" for r in rows),
         "removed_today": sum(r["removed_date"] == day for r in rows),
-        "sources": [{"name": s["name"], "ok": s["ok"], "count": s["count"]} for s in run["sources"]],
+        "sources": [{"name": s["name"], "ok": s["ok"], "count": s["count"],
+                     "employer": _employer(s["name"])} for s in run["sources"]],
     }
 
 

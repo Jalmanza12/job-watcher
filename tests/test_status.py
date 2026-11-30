@@ -36,7 +36,7 @@ def test_status_counts(tmp_path):
         "open": 4,               # a b d e
         "new_today": 2,          # d e
         "removed_today": 1,      # c
-        "sources": [{"name": "palantir", "ok": True, "count": 2}],
+        "sources": [{"name": "palantir", "ok": True, "count": 2, "employer": "Palantir"}],
     }
 
 
@@ -48,6 +48,6 @@ def test_first_day_new_today_excludes_first_run(tmp_path):
 def test_failed_latest_run_reports_not_ok_and_no_changes(tmp_path):
     failed = [{"name": "palantir", "ok": False, "count": 0, "error": "HTTP 503"}]
     s = setup(tmp_path, {"2026-11-26": ["a", "b"], "2026-11-27": None}, "2026-11-27", failed)
-    assert s["sources"] == [{"name": "palantir", "ok": False, "count": 0}]
+    assert s["sources"] == [{"name": "palantir", "ok": False, "count": 0, "employer": "Palantir"}]
     assert (s["open"], s["new_today"], s["removed_today"]) == (2, 0, 0)
     assert s["days_with_success"] == 1   # 11-27 has no raw file
