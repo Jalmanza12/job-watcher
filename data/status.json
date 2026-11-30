@@ -1,45 +1,45 @@
 {
-  "run_time": "2026-11-30T19:10:53Z",
+  "run_time": "2026-11-30T23:30:18Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 5,
-  "open": 3282,
+  "open": 3264,
   "new_today": 0,
   "removed_today": 0,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 605,
+      "count": 609,
       "employer": "Walmart"
     },
     {
       "name": "tyson",
       "ok": true,
-      "count": 18,
+      "count": 17,
       "employer": "Tyson Foods"
     },
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 405,
+      "count": 407,
       "employer": "J.B. Hunt"
     },
     {
       "name": "simmons",
       "ok": true,
-      "count": 11,
+      "count": 8,
       "employer": "Simmons Bank"
     },
     {
       "name": "pg",
       "ok": true,
-      "count": 383,
+      "count": 381,
       "employer": "P&G"
     },
     {
       "name": "kraftheinz",
       "ok": true,
-      "count": 473,
+      "count": 467,
       "employer": "Kraft Heinz"
     },
     {
@@ -51,19 +51,19 @@
     {
       "name": "smucker",
       "ok": true,
-      "count": 23,
+      "count": 21,
       "employer": "J.M. Smucker"
     },
     {
       "name": "att",
       "ok": true,
-      "count": 158,
+      "count": 163,
       "employer": "AT&T"
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 72,
+      "count": 77,
       "employer": "Toyota"
     },
     {
@@ -81,25 +81,25 @@
     {
       "name": "capitalone",
       "ok": true,
-      "count": 367,
+      "count": 354,
       "employer": "Capital One"
     },
     {
       "name": "fidelity",
       "ok": true,
-      "count": 126,
+      "count": 127,
       "employer": "Fidelity"
     },
     {
       "name": "tmobile",
       "ok": true,
-      "count": 82,
+      "count": 76,
       "employer": "T-Mobile"
     },
     {
       "name": "commercebank",
       "ok": true,
-      "count": 44,
+      "count": 43,
       "employer": "Commerce Bank"
     },
     {
@@ -117,7 +117,7 @@
     {
       "name": "bakertilly",
       "ok": true,
-      "count": 33,
+      "count": 32,
       "employer": "Baker Tilly"
     },
     {
@@ -129,7 +129,7 @@
     {
       "name": "protiviti",
       "ok": true,
-      "count": 33,
+      "count": 35,
       "employer": "Protiviti"
     },
     {
@@ -153,7 +153,7 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 61,
+      "count": 59,
       "employer": "Tecovas"
     },
     {
