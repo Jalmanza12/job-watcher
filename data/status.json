@@ -1,8 +1,8 @@
 {
-  "run_time": "2026-11-30T16:16:06Z",
+  "run_time": "2026-11-30T19:10:53Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 5,
-  "open": 3276,
+  "open": 3282,
   "new_today": 0,
   "removed_today": 0,
   "sources": [
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 67,
+      "count": 72,
       "employer": "Toyota"
     },
     {
@@ -153,7 +153,7 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 60,
+      "count": 61,
       "employer": "Tecovas"
     },
     {
