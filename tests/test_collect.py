@@ -119,3 +119,16 @@ def test_data_center_grouping():
     assert C.data_center({"name": "mars", "host": "mars.wd3.myworkdayjobs.com"}) == "wd3"
     assert C.data_center({"name": "pwc", "host": "pwc.wd3.myworkdayjobs.com"}) == "wd3"
     assert C.data_center({"name": "ramp", "ats": "ashby"}) == "ramp"
+
+
+def test_same_day_record_keeps_earlier_success(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "SOURCES", SRC)
+    monkeypatch.setattr(C, "fetch_raw", fake_fetch())
+    run_main(tmp_path)                                   # morning: all ok
+    monkeypatch.setattr(C, "fetch_raw", fake_fetch(fail={"ramp", "palantir"}))
+    (tmp_path / "raw" / "2026-11-26" / "palantir.json.gz").unlink()   # no earlier file for palantir
+    run_main(tmp_path)                                   # afternoon: ramp + palantir fail
+    rec = {s["name"]: s for s in json.loads((tmp_path / "runs" / "2026-11-26.json").read_text())["sources"]}
+    assert rec["ramp"]["ok"] is True and rec["ramp"]["kept"] is True      # earlier file + result kept
+    assert rec["palantir"]["ok"] is False                                 # nothing to keep
+    assert rec["robinhood"]["ok"] is True and "kept" not in rec["robinhood"]

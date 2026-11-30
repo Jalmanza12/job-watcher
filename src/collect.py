@@ -19,8 +19,10 @@ GitHub Actions at random, and deleting a good observation because a later run
 was blocked would throw real data away. The day still counts once.
 
 The result of every source, success or failure, is recorded in
-data/runs/<UTC_DATE>.json (replaced by a same-day re-run). The status step
-reads the latest one.
+data/runs/<UTC_DATE>.json. A same-day re-run updates that record: a source
+that fails now but already succeeded earlier today keeps its earlier result
+(its earlier raw file is kept too), marked "kept": true, so the record always
+describes the raw files the day really has. The status step reads it.
 """
 import argparse
 import gzip
@@ -110,6 +112,20 @@ def _collect_one(src: dict, run_date: str, raw_dir: Path, fetch, log) -> dict:
             return {"name": name, "ok": False, "count": 0, "error": msg}
 
 
+def merge_day_record(previous: list[dict], new: list[dict], raw_day: Path) -> list[dict]:
+    """Combine today's earlier record with this run's results (see module docstring)."""
+    before = {r["name"]: r for r in previous}
+    merged = []
+    for r in new:
+        old = before.get(r["name"])
+        if (not r["ok"] and old and old["ok"]
+                and (raw_day / f"{r['name']}.json.gz").exists()):
+            merged.append(dict(old, kept=True))
+        else:
+            merged.append(r)
+    return merged
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Collect raw job-board responses.")
     ap.add_argument("--date", default=None, help="UTC date YYYY-MM-DD (default: today)")
@@ -126,6 +142,9 @@ def main(argv=None) -> int:
 
     run_file = Path(args.runs_dir) / f"{run_date}.json"
     run_file.parent.mkdir(parents=True, exist_ok=True)
+    if run_file.exists():
+        previous = json.loads(run_file.read_text()).get("sources", [])
+        results = merge_day_record(previous, results, Path(args.raw_dir) / run_date)
     run_file.write_text(json.dumps(
         {"run_date": run_date, "run_time": run_time, "sources": results}, indent=2) + "\n")
 
