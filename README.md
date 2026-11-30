@@ -5,7 +5,7 @@
 
 > Status: **pipeline, Issues and website are live.**
 
-A daily pipeline that watches the public job boards of 22 employers in Northwest Arkansas,
+A daily pipeline that watches the public job boards of 30 employers in Northwest Arkansas,
 Dallas / Texas and Kansas / Kansas City,
 saves the raw JSON each day, rebuilds a reproducible posting history, opens a GitHub
 Issue listing new and removed postings, and publishes a dashboard on GitHub Pages.
@@ -32,7 +32,7 @@ Every board was checked on 2026-11-30 with an unauthenticated request that retur
 |---|---|---|---|---|---|
 | NW Arkansas | Walmart (incl. Sam's Club) | Workday | walmart.wd504 / WalmartExternal | `analyst` | 621 |
 | NW Arkansas | Tyson Foods | Workday | tysonfoods.wd5 / TSN | `analyst` | 694 |
-| NW Arkansas | J.B. Hunt | Workday | jbhunt.wd501 / Careers | `analyst` | 405 |
+| NW Arkansas | J.B. Hunt | Workday | jbhunt.wd501 / Careers | — (search broken; whole board) | 405 |
 | Arkansas | Simmons Bank | Workday | simmonsbank.wd5 / SimmonsCareers | `analyst` | 145 |
 | NWA supplier | P&G | Workday | pg.wd5 / 1000 | `analyst` | 869 |
 | NWA supplier | Kraft Heinz | Workday | heinz.wd1 / KraftHeinz_Careers | `analyst` | 949 |
@@ -52,8 +52,23 @@ Every board was checked on 2026-11-30 with an unauthenticated request that retur
 | Consulting | RSM | Workday | rsm.wd1 / RSMCareers | `analyst` | 639 |
 | Consulting | Protiviti | Workday | roberthalf.wd1 / ProtivitiNA | `analyst` | 152 |
 | Consulting | Crowe | Workday | crowe.wd12 / External_Careers | `analyst` | 152 |
+| Dallas | Pariveda (consulting) | Ashby | api.ashbyhq.com … /pariveda | — | 24 |
+| Dallas | Match Group | Lever | api.lever.co … /matchgroup | — | 73 |
+| Texas | Tecovas (Austin) | Greenhouse | boards-api.greenhouse.io … /tecovas | — | 60 |
+| Texas | HighRadius (Houston) | Greenhouse | boards-api.greenhouse.io … /highradius | — | 61 |
+| Kansas City | PayIt | Greenhouse | boards-api.greenhouse.io … /payit | — | 7 |
+| Retail / CPG data | Crisp | Ashby | api.ashbyhq.com … /crisp | — | 27 |
+| Retail / CPG data | SPINS | Greenhouse | boards-api.greenhouse.io … /spins | — | 10 |
+| E-commerce for brands | Pattern | Lever | api.lever.co … /pattern | — | 87 |
 
-All hosts end in `.myworkdayjobs.com`. Backups (verified, not collected): Target
+Workday hosts end in `.myworkdayjobs.com`. The Greenhouse, Lever and Ashby boards use the
+endpoints described under *Retired sources* below and are read in full (no search term).
+
+**Reliability.** Workday rate-limits requests from GitHub Actions (HTTP 429) as a policy: on
+2026-11-30 only 6 of 22 Workday employers got through from GitHub, while 19 of 22 did from a home
+connection. The pipeline does not try to get around that. Each day, every Workday employer that
+answers is collected, and the others are recorded as failed (`ok: false`, no raw file, no
+removals). The 8 Greenhouse / Lever / Ashby employers have succeeded on every GitHub run. Backups (verified, not collected): Target
 (target.wd5 / targetcareers, search `analyst`) and Cboe (cboe.wd1 / External_Career_CBOE).
 
 **Search term: `analyst` (every board).** Two reasons:
@@ -294,7 +309,7 @@ the top).
 | `tests/test_workday.py` | Workday conversion, relative posted dates, paging, retries, incomplete reads |
 | `tests/conftest.py` | Test setup: lets the history tests use two retired sources' formats |
 | `tests/test_workday.py` | conversion of the Workday source format (used by every current source) to the common columns; relative posted dates; paging, retries, rate limits and incomplete reads |
-| `tests/test_adapters.py` | conversion of each retired-source ATS (Greenhouse, Ashby, Lever) to the common columns; HTTP errors, timeouts, bad JSON, unexpected shapes, missing fields |
+| `tests/test_adapters.py` | conversion of each Greenhouse, Ashby and Lever source to the common columns; HTTP errors, timeouts, bad JSON, unexpected shapes, missing fields |
 | `tests/test_collect.py` | raw files for successes only, failures don't stop the run, empty boards, same-day re-runs |
 | `tests/test_roles.py` | the title rule, with real titles in and out of role |
 | `tests/test_history.py` | first_seen, last_seen, first_run, removal, reopening, failed-source days, late-starting sources, CSV format, reproducibility |
@@ -311,7 +326,7 @@ the top).
 | `.gitignore` | Keeps the virtual environment, caches and the built `_site/` out of git |
 | `src/__init__.py` | Marks `src/` as a Python package so modules run as `python -m src.<name>` |
 | `src/config.py` | Fixed file paths, HTTP settings, history column order |
-| `src/sources.py` | The 22 watched employers, verified backups, and the retired sources |
+| `src/sources.py` | The 30 watched employers, verified backups, and the retired sources |
 | `src/log.py` | Shared UTC console logging |
 | `src/adapters.py` | Fetches each board's JSON (Workday paging; Greenhouse/Ashby/Lever for retired sources) and converts it to the common columns |
 | `src/collect.py` | Daily collection: saves raw files for successful sources, records failures |
