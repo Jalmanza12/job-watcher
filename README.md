@@ -263,6 +263,9 @@ the top).
 
 | Path | Purpose |
 |---|---|
+| `README.md` | This file: how the project works and what every file does |
+| `.gitignore` | Keeps the virtual environment, caches and the built `_site/` out of git |
+| `src/__init__.py` | Marks `src/` as a Python package so modules run as `python -m src.<name>` |
 | `src/config.py` | Fixed file paths, HTTP settings, history column order |
 | `src/sources.py` | The 16 watched employers plus verified backups |
 | `src/log.py` | Shared UTC console logging |
