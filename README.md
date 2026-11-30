@@ -172,13 +172,15 @@ in_role, first_run, first_seen, last_seen, status, removed_date`.
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `.github/workflows/daily.yml` | every day 06:17 UTC, backup run 18:17 UTC, + manual "Run workflow" | checkout → Python 3.12 → install → collect → build history → write status → open/update Issue → commit & push `data/` |
+| `.github/workflows/daily.yml` | four times a day (00:17, 06:17, 12:17, 18:17 UTC) + manual "Run workflow" | checkout → Python 3.12 → install → collect → build history → write status → open/update Issue → commit & push `data/` |
 | `.github/workflows/tests.yml` | every push and pull request | runs `pytest -v` |
 
 The daily workflow uses the built-in `GITHUB_TOKEN` (no stored credentials) with
 `contents: write` and `issues: write` permissions. A `concurrency` group stops two runs from
-writing data at once. The backup run guards against a delayed or skipped schedule; because a
-same-day run replaces that day's files, a day with two runs still counts once.
+writing data at once. GitHub frequently starts scheduled runs hours late (6–10 hours were observed in the first
+week), so the workflow is scheduled four times a day to make sure every UTC date gets a run.
+Because a same-day run replaces that day's raw files and updates that day's Issue, a date with
+several runs still counts once.
 
 GitHub may start scheduled runs late, and it pauses scheduled workflows in a repository with no
 activity for 60 days; re-enable it from the Actions tab if that ever happens.
