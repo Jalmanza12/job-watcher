@@ -8,6 +8,9 @@ Why two steps?
                               rest of the project never needs to know which ATS
                               a posting came from.
 
+Supported ATS: Workday (current watch list), plus Greenhouse, Ashby and Lever
+(used by the sources watched from 2026-11-26 to 2026-11-29, now retired).
+
 Common posting shape (one dict per job):
   source, source_id, employer, title, location, department, posted_date, url
 posted_date is a UTC date string YYYY-MM-DD, or "" when the board gives none.
@@ -16,7 +19,9 @@ Any problem that means "we did not get a trustworthy list of jobs" raises
 SourceError. The pipeline catches it per source, so one broken board never
 stops the others (and is never mistaken for "all its jobs were removed").
 """
-from datetime import datetime, timezone
+import re
+import time
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -39,8 +44,8 @@ def endpoint_urls(source: dict) -> dict:
     /departments alone is NOT enough: verified 2026-11-26, it silently omits
     jobs that have no department (Point72 job 6732930002).
     """
-    token = source["token"]
     ats = source["ats"]
+    token = source.get("token", "")
     if ats == "greenhouse":
         base = f"https://boards-api.greenhouse.io/v1/boards/{token}"
         return {"jobs": f"{base}/jobs", "departments": f"{base}/departments"}
@@ -48,6 +53,8 @@ def endpoint_urls(source: dict) -> dict:
         return {"jobs": f"https://api.ashbyhq.com/posting-api/job-board/{token}"}
     if ats == "lever":
         return {"jobs": f"https://api.lever.co/v0/postings/{token}?mode=json"}
+    if ats == "workday":
+        return {"jobs": f"https://{source['host']}/wday/cxs/{source['tenant']}/{source['site']}/jobs"}
     raise SourceError(f"unsupported ATS: {ats}")
 
 
@@ -75,16 +82,92 @@ def _get_json(http, url: str):
     return data
 
 
+# --------------------------------------------------------------------------
+# Workday: one POST per page of 20 postings
+# --------------------------------------------------------------------------
+WORKDAY_PAGE = 20          # Workday's maximum page size
+WORKDAY_PAUSE = 1.0        # seconds between pages, to be polite and avoid HTTP 429
+WORKDAY_RETRIES = 5        # per page, for HTTP 429 / 5xx / timeouts
+WORKDAY_MAX_PAGES = 400    # safety stop (8,000 postings)
+
+
+def _post_json(http, url: str, body: dict, sleep=None, stats=None):
+    """POST with retries on temporary errors. Raises SourceError when out of retries.
+    `stats["throttled"]` counts HTTP 429 answers so the caller can slow down."""
+    sleep = sleep or time.sleep
+    stats = stats if stats is not None else {}
+    last, wait = "", 0
+    for attempt in range(WORKDAY_RETRIES + 1):
+        if attempt:
+            sleep(wait or 20 * attempt)            # back off: Retry-After, else 20 s, 40 s, 60 s ...
+        try:
+            resp = http.post(url, json=body, timeout=REQUEST_TIMEOUT_SECONDS,
+                             headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        except requests.RequestException as exc:
+            last = f"request failed: {exc.__class__.__name__}"
+            continue
+        if resp.status_code == 429 or resp.status_code >= 500:
+            last = f"HTTP {resp.status_code}"
+            if resp.status_code == 429:
+                stats["throttled"] = stats.get("throttled", 0) + 1
+            retry_after = str(getattr(resp, "headers", {}).get("Retry-After", ""))
+            wait = min(int(retry_after), 120) if retry_after.isdigit() else 0
+            continue
+        if resp.status_code != 200:
+            raise SourceError(f"HTTP {resp.status_code}")
+        try:
+            return resp.json()
+        except ValueError as exc:
+            raise SourceError("response was not valid JSON") from exc
+    raise SourceError(f"{last} (after {WORKDAY_RETRIES} retries)")
+
+
+def _fetch_workday(http, source: dict, sleep=None) -> dict:
+    """Page through the whole board. The raw data keeps every page response
+    unchanged, plus the request settings and the UTC fetch time (needed to turn
+    "Posted 3 Days Ago" into a date when the history is rebuilt)."""
+    sleep = sleep or time.sleep
+    url = endpoint_urls(source)["jobs"]
+    search = source.get("search", "")
+    pages, total, offset, stats = [], None, 0, {"throttled": 0}
+    while True:
+        page = _post_json(http, url, {"limit": WORKDAY_PAGE, "offset": offset,
+                                      "searchText": search, "appliedFacets": {}}, sleep, stats)
+        if not isinstance(page, dict) or not isinstance(page.get("jobPostings"), list):
+            raise SourceError("Workday response has no 'jobPostings' list")
+        if total is None:
+            total = page.get("total")
+            if not isinstance(total, int):
+                raise SourceError("Workday response has no 'total'")
+        pages.append(page)
+        offset += WORKDAY_PAGE
+        if not page["jobPostings"] or offset >= total:
+            break
+        if len(pages) >= WORKDAY_MAX_PAGES:
+            raise SourceError(f"more than {WORKDAY_MAX_PAGES} pages")
+        # Once Workday has said "too many requests", keep going more slowly.
+        sleep(WORKDAY_PAUSE * (1 + min(stats["throttled"], 4)))
+    return {
+        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "request": {"url": url, "searchText": search, "limit": WORKDAY_PAGE},
+        "total": total,
+        "pages": pages,
+    }
+
+
 def fetch_raw(source: dict, session=None):
     """Download one board's JSON. Raises SourceError on any failure.
 
     Ashby/Lever: the single response, unchanged.
     Greenhouse:  {"jobs": <jobs response>, "departments": <departments response>}
                  -- both responses unchanged, stored side by side.
+    Workday:     {"fetched_at", "request", "total", "pages": [<page responses>]}
     """
     http = session or requests
     urls = endpoint_urls(source)
-    if source["ats"] == "greenhouse":
+    if source["ats"] == "workday":
+        data = _fetch_workday(http, source)
+    elif source["ats"] == "greenhouse":
         data = {name: _get_json(http, url) for name, url in urls.items()}
     else:
         data = _get_json(http, urls["jobs"])
@@ -229,7 +312,53 @@ def parse_lever(source: dict, raw) -> list[dict]:
     return postings
 
 
-PARSERS = {"greenhouse": parse_greenhouse, "ashby": parse_ashby, "lever": parse_lever}
+_POSTED_RE = re.compile(r"posted\s+(today|yesterday|(\d+)\s+days?\s+ago)", re.I)
+
+
+def _workday_posted_date(text, fetched_day: str) -> str:
+    """'Posted Today' / 'Posted Yesterday' / 'Posted 5 Days Ago' -> a UTC date
+    counted back from the day the page was fetched. 'Posted 30+ Days Ago' is not
+    an exact date, so it is left empty."""
+    m = _POSTED_RE.search(text or "")
+    if not m or "+" in (text or "") or not fetched_day:
+        return ""
+    word = m.group(1).lower()
+    days = 0 if word == "today" else 1 if word == "yesterday" else int(m.group(2))
+    return (datetime.strptime(fetched_day, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+
+
+def parse_workday(source: dict, raw) -> list[dict]:
+    if not isinstance(raw, dict) or not isinstance(raw.get("pages"), list) or not raw["pages"]:
+        raise SourceError("Workday raw data has no 'pages'")
+    fetched_day = str(raw.get("fetched_at", ""))[:10]
+    base = f"https://{source['host']}/{source['site']}"
+    postings, seen = [], set()
+    for page in raw["pages"]:
+        if not isinstance(page, dict) or not isinstance(page.get("jobPostings"), list):
+            raise SourceError("Workday page has no 'jobPostings' list")
+        for job in page["jobPostings"]:
+            if not isinstance(job, dict):
+                continue
+            path = _text(job.get("externalPath"))
+            # The requisition id ends the path: /job/Bentonville-AR/Analyst_R-2445668
+            m = re.search(r"_([A-Za-z0-9-]+)$", path)
+            sid = m.group(1) if m else path
+            p = _posting(source, sid, job.get("title"), job.get("locationsText"), "",
+                         _workday_posted_date(job.get("postedOn"), fetched_day),
+                         base + path if path else "")
+            # Postings can shift between pages while we read them: keep each once.
+            if _keep(p) and sid not in seen:
+                seen.add(sid)
+                postings.append(p)
+    total = raw.get("total")
+    # A short read would make real jobs look removed, so it counts as a failure.
+    if isinstance(total, int) and len(postings) < total - max(3, total // 100):
+        raise SourceError(f"incomplete Workday read: {len(postings)} of {total} postings")
+    return postings
+
+
+PARSERS = {"greenhouse": parse_greenhouse, "ashby": parse_ashby, "lever": parse_lever,
+           "workday": parse_workday}
 
 
 def parse_postings(source: dict, raw) -> list[dict]:
