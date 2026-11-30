@@ -1,25 +1,25 @@
 {
-  "run_time": "2026-11-30T03:05:24Z",
+  "run_time": "2026-11-30T15:43:51Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 5,
-  "open": 512,
+  "open": 1461,
   "new_today": 0,
   "removed_today": 0,
   "sources": [
     {
       "name": "walmart",
-      "ok": false,
-      "count": 0
+      "ok": true,
+      "count": 606
     },
     {
       "name": "tyson",
-      "ok": true,
-      "count": 18
+      "ok": false,
+      "count": 0
     },
     {
       "name": "jbhunt",
-      "ok": false,
-      "count": 0
+      "ok": true,
+      "count": 407
     },
     {
       "name": "simmons",
@@ -54,7 +54,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 76
+      "count": 67
     },
     {
       "name": "mckesson",
@@ -68,8 +68,8 @@
     },
     {
       "name": "capitalone",
-      "ok": true,
-      "count": 365
+      "ok": false,
+      "count": 0
     },
     {
       "name": "fidelity",
@@ -89,7 +89,7 @@
     {
       "name": "netsmart",
       "ok": true,
-      "count": 20
+      "count": 21
     },
     {
       "name": "pwc",
@@ -113,8 +113,48 @@
     },
     {
       "name": "crowe",
+      "ok": false,
+      "count": 0
+    },
+    {
+      "name": "pariveda",
       "ok": true,
-      "count": 22
+      "count": 24
+    },
+    {
+      "name": "matchgroup",
+      "ok": true,
+      "count": 73
+    },
+    {
+      "name": "tecovas",
+      "ok": true,
+      "count": 60
+    },
+    {
+      "name": "highradius",
+      "ok": true,
+      "count": 61
+    },
+    {
+      "name": "payit",
+      "ok": true,
+      "count": 7
+    },
+    {
+      "name": "crisp",
+      "ok": true,
+      "count": 27
+    },
+    {
+      "name": "spins",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "pattern",
+      "ok": true,
+      "count": 87
     }
   ]
 }
