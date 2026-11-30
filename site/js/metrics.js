@@ -122,6 +122,19 @@
              share: eligible.length ? quick.length / eligible.length : null };
   }
 
+  // Progress toward sections 4 and 5 while the history is young:
+  // non-first-run postings grouped by first-seen date, split open / removed,
+  // with the date each group becomes eligible for section 5 (first_seen + 7).
+  function trackedByFirstSeen(rows) {
+    const fresh = rows.filter(r => !isTrue(r.first_run));
+    const dates = [...new Set(fresh.map(r => r.first_seen))].sort();
+    return dates.map(d => {
+      const g = fresh.filter(r => r.first_seen === d);
+      const removed = g.filter(r => r.status === "removed").length;
+      return { first_seen: d, open: g.length - removed, removed, eligibleFrom: addDays(d, 7) };
+    });
+  }
+
   // 6. Top locations among open postings (blank location shown as "Not listed").
   function topLocations(rows, n) {
     const m = countBy(rows.filter(isOpen), r => r.location || "Not listed");
@@ -167,7 +180,8 @@
   }
 
   const api = { isUS, parseCSV, daysBetween, addDays, runDate, allDates, median, newOn, removedOn,
-                newPerDay, removedPerDay, openByEmployer, daysOpen, removedWithin7, topLocations };
+                newPerDay, removedPerDay, openByEmployer, daysOpen, removedWithin7, topLocations,
+                trackedByFirstSeen };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Metrics = api;
 })(this);

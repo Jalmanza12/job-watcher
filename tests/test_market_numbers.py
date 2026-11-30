@@ -31,6 +31,7 @@ console.log(JSON.stringify({
   openByEmployer: M.openByEmployer(rows), daysOpenMedian: d.median, daysOpenCount: d.values.length,
   within7: M.removedWithin7(rows, last), topLocations: M.topLocations(rows, 10),
   newOn: M.newOn(rows, last).length, removedOn: M.removedOn(rows, last).length,
+  tracked: M.trackedByFirstSeen(rows),
 }));
 """
 
@@ -77,6 +78,11 @@ def python_metrics(rows, last):
         "topLocations": rank(by_loc)[:10],
         "newOn": sum(r["first_seen"] == last and r["first_run"] == "false" for r in rows),
         "removedOn": sum(r["removed_date"] == last for r in rows),
+        "tracked": [{"first_seen": x,
+                     "open": sum(r["first_seen"] == x and r["status"] == "open" for r in fresh),
+                     "removed": sum(r["first_seen"] == x and r["status"] == "removed" for r in fresh),
+                     "eligibleFrom": (d(x) + timedelta(7)).isoformat()}
+                    for x in sorted({r["first_seen"] for r in fresh})],
     }
 
 

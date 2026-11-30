@@ -40,6 +40,14 @@
       },
     });
   }
+  function stacked(id, labels, datasets, valueTitle) {
+    const c = chart(id, labels, datasets, { valueTitle });
+    c.options.scales.x.stacked = true; c.options.scales.y.stacked = true; c.update();
+    return c;
+  }
+  const tracked = Metrics.trackedByFirstSeen(rows);
+  const trackedOpen = tracked.reduce((a, g) => a + g.open, 0);
+  const trackedRemoved = tracked.reduce((a, g) => a + g.removed, 0);
   function table(id, head, body) {
     $(id).replaceChildren(el("table", {},
       el("thead", {}, el("tr", {}, ...head.map(h => el("th", {}, h)))),
@@ -103,18 +111,29 @@
     const s = Metrics.daysOpen(rows);
     $("#s4-h").textContent = s.values.length
       ? `Removed postings stayed open a median of ${s.median} day${s.median === 1 ? "" : "s"}`
-      : "No days-open figure yet: no posting first seen after day one has been removed";
+      : `No days-open figure yet: ${say(trackedOpen + trackedRemoved, "posting")} first seen after day one are tracked and none has been removed`;
     $("#s4-p").textContent =
       `For postings that were removed and are not first-run postings, days open = removed date − first-seen date. ` +
       `Based on ${say(s.values.length, "posting")}. First-run postings are left out because their true start date is unknown. ` +
       `This figure is short while the history is young: a posting can only show as many days open as the tool has been watching.`;
-    const max = s.values.length ? Math.max(...s.values) : 0;
-    const bins = Array.from({ length: max + 1 }, (_, d) => d);
-    const counts = bins.map(d => s.values.filter(v => v === d).length);
-    chart("#c4", bins.map(String), [bar("Removed postings", counts, C.s1)], { valueTitle: "Postings" });
-    $("#c4").closest(".chart-box").insertAdjacentElement("afterend",
-      el("p", { class: "meta", style: "margin:4px 0 0" }, "x-axis: days open"));
-    table("#t4", ["Days open", "Postings"], bins.map((d, i) => [d, fmt(counts[i])]));
+    if (s.values.length) {
+      const max = Math.max(...s.values);
+      const bins = Array.from({ length: max + 1 }, (_, d) => d);
+      const counts = bins.map(d => s.values.filter(v => v === d).length);
+      chart("#c4", bins.map(String), [bar("Removed postings", counts, C.s1)], { valueTitle: "Postings" });
+      $("#c4").closest(".chart-box").insertAdjacentElement("afterend",
+        el("p", { class: "meta", style: "margin:4px 0 0" }, "x-axis: days open"));
+      table("#t4", ["Days open", "Postings"], bins.map((d, i) => [d, fmt(counts[i])]));
+    } else {
+      // Nothing to take a median of yet: show the postings being tracked toward it.
+      $("#s4-p").textContent += ` Right now ${say(trackedOpen + trackedRemoved, "posting")} first seen after day one ` +
+        `are being tracked (${fmt(trackedOpen)} still open); the median appears as soon as one of them is removed. ` +
+        `The chart shows those tracked postings by the day they were first seen.`;
+      stacked("#c4", tracked.map(g => shortDate(g.first_seen)),
+        [bar("Still open", tracked.map(g => g.open), C.s1), bar("Removed", tracked.map(g => g.removed), C.s2)],
+        "Tracked postings");
+      table("#t4", ["First seen", "Still open", "Removed"], tracked.map(g => [g.first_seen, fmt(g.open), fmt(g.removed)]));
+    }
   }
 
   // ---------- 5. Share removed within 7 days ----------
@@ -122,17 +141,36 @@
     const s = Metrics.removedWithin7(rows, lastRun);
     $("#s5-h").textContent = s.eligible
       ? `${pct(s.share)} of tracked postings were removed within seven days`
-      : `No share yet: no post-day-one posting is at least seven days old`;
+      : (tracked.length
+          ? `No share yet: the first ${say(tracked[0].open + tracked[0].removed, "tracked posting")} start counting on ${shortDate(tracked[0].eligibleFrom)}`
+          : "No share yet: no posting first seen after day one exists");
     $("#s5-p").textContent =
       `Among postings that are not first-run postings and were first seen on or before ${s.cutoff} ` +
       `(at least seven days before the last run, ${lastRun}), the share whose removed date − first-seen date is ` +
       `seven days or less. ${say(s.eligible, "posting")} qualify; ${fmt(s.quick)} of them were removed within seven days.` +
       (s.eligible ? "" : " The first postings to qualify will be those first seen on the second day of watching, seven days after it.");
-    chart("#c5", ["Removed within 7 days", "Still open or removed later"],
-      [bar("Postings", [s.quick, s.eligible - s.quick], C.s1)], { valueTitle: "Postings" });
+    if (s.eligible) {
+      chart("#c5", ["Removed within 7 days", "Still open or removed later"],
+        [bar("Postings", [s.quick, s.eligible - s.quick], C.s1)], { valueTitle: "Postings" });
+    } else {
+      // No posting is old enough yet: show each group of tracked postings and when it qualifies.
+      const first = tracked[0];
+      $("#s5-p").textContent = `Among postings that are not first-run postings and were first seen on or before ${s.cutoff} ` +
+        `(at least seven days before the last run, ${lastRun}), the share whose removed date − first-seen date is seven days ` +
+        `or less. No posting qualifies yet. ` + (first
+          ? `${say(trackedOpen + trackedRemoved, "posting")} first seen after day one are waiting; the first group ` +
+            `(first seen ${first.first_seen}) is counted from the run on ${first.eligibleFrom}. The chart shows each group ` +
+            `by first-seen date, labelled with the date it starts to count.`
+          : `No posting first seen after day one exists yet.`);
+      stacked("#c5", tracked.map(g => `${shortDate(g.first_seen)} → counts ${shortDate(g.eligibleFrom)}`),
+        [bar("Still open", tracked.map(g => g.open), C.s1), bar("Removed", tracked.map(g => g.removed), C.s2)],
+        "Postings waiting");
+    }
     table("#t5", ["Group", "Postings"], [["Removed within 7 days", fmt(s.quick)],
       ["Still open or removed later", fmt(s.eligible - s.quick)], ["Eligible total", fmt(s.eligible)],
-      ["Share", s.share === null ? "–" : pct(s.share)]]);
+      ["Share", s.share === null ? "–" : pct(s.share)]]
+      .concat(s.eligible ? [] : tracked.map(g => [`Waiting: first seen ${g.first_seen} (counts from ${g.eligibleFrom})`,
+        fmt(g.open + g.removed)])));
   }
 
   // ---------- 6. Top locations ----------
