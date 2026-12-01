@@ -1,0 +1,186 @@
+{
+  "run_date": "2026-12-01",
+  "run_time": "2026-12-01T14:30:23Z",
+  "sources": [
+    {
+      "name": "walmart",
+      "ok": true,
+      "count": 609,
+      "error": ""
+    },
+    {
+      "name": "tyson",
+      "ok": true,
+      "count": 18,
+      "error": ""
+    },
+    {
+      "name": "jbhunt",
+      "ok": true,
+      "count": 405,
+      "error": ""
+    },
+    {
+      "name": "simmons",
+      "ok": true,
+      "count": 8,
+      "error": ""
+    },
+    {
+      "name": "pg",
+      "ok": true,
+      "count": 382,
+      "error": ""
+    },
+    {
+      "name": "kraftheinz",
+      "ok": true,
+      "count": 467,
+      "error": ""
+    },
+    {
+      "name": "mars",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "smucker",
+      "ok": true,
+      "count": 21,
+      "error": ""
+    },
+    {
+      "name": "att",
+      "ok": true,
+      "count": 163,
+      "error": ""
+    },
+    {
+      "name": "toyota",
+      "ok": true,
+      "count": 73,
+      "error": ""
+    },
+    {
+      "name": "mckesson",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "kimberlyclark",
+      "ok": true,
+      "count": 16,
+      "error": ""
+    },
+    {
+      "name": "capitalone",
+      "ok": true,
+      "count": 356,
+      "error": ""
+    },
+    {
+      "name": "fidelity",
+      "ok": true,
+      "count": 124,
+      "error": ""
+    },
+    {
+      "name": "tmobile",
+      "ok": true,
+      "count": 75,
+      "error": ""
+    },
+    {
+      "name": "commercebank",
+      "ok": true,
+      "count": 43,
+      "error": ""
+    },
+    {
+      "name": "netsmart",
+      "ok": true,
+      "count": 21,
+      "error": ""
+    },
+    {
+      "name": "pwc",
+      "ok": true,
+      "count": 7,
+      "error": ""
+    },
+    {
+      "name": "bakertilly",
+      "ok": true,
+      "count": 33,
+      "error": ""
+    },
+    {
+      "name": "rsm",
+      "ok": true,
+      "count": 41,
+      "error": ""
+    },
+    {
+      "name": "protiviti",
+      "ok": true,
+      "count": 35,
+      "error": ""
+    },
+    {
+      "name": "crowe",
+      "ok": true,
+      "count": 21,
+      "error": ""
+    },
+    {
+      "name": "pariveda",
+      "ok": true,
+      "count": 24,
+      "error": ""
+    },
+    {
+      "name": "matchgroup",
+      "ok": true,
+      "count": 75,
+      "error": ""
+    },
+    {
+      "name": "tecovas",
+      "ok": true,
+      "count": 57,
+      "error": ""
+    },
+    {
+      "name": "highradius",
+      "ok": true,
+      "count": 61,
+      "error": ""
+    },
+    {
+      "name": "payit",
+      "ok": true,
+      "count": 7,
+      "error": ""
+    },
+    {
+      "name": "crisp",
+      "ok": true,
+      "count": 28,
+      "error": ""
+    },
+    {
+      "name": "spins",
+      "ok": true,
+      "count": 10,
+      "error": ""
+    },
+    {
+      "name": "pattern",
+      "ok": true,
+      "count": 87,
+      "error": ""
+    }
+  ]
+}

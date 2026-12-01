@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-11-30T23:30:18Z",
+  "run_time": "2026-12-01T14:30:23Z",
   "first_run_date": "2026-11-26",
-  "days_with_success": 5,
-  "open": 3264,
-  "new_today": 0,
-  "removed_today": 0,
+  "days_with_success": 6,
+  "open": 3267,
+  "new_today": 25,
+  "removed_today": 29,
   "sources": [
     {
       "name": "walmart",
@@ -15,13 +15,13 @@
     {
       "name": "tyson",
       "ok": true,
-      "count": 17,
+      "count": 18,
       "employer": "Tyson Foods"
     },
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 407,
+      "count": 405,
       "employer": "J.B. Hunt"
     },
     {
@@ -33,7 +33,7 @@
     {
       "name": "pg",
       "ok": true,
-      "count": 381,
+      "count": 382,
       "employer": "P&G"
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 77,
+      "count": 73,
       "employer": "Toyota"
     },
     {
@@ -75,25 +75,25 @@
     {
       "name": "kimberlyclark",
       "ok": true,
-      "count": 17,
+      "count": 16,
       "employer": "Kimberly-Clark"
     },
     {
       "name": "capitalone",
       "ok": true,
-      "count": 354,
+      "count": 356,
       "employer": "Capital One"
     },
     {
       "name": "fidelity",
       "ok": true,
-      "count": 127,
+      "count": 124,
       "employer": "Fidelity"
     },
     {
       "name": "tmobile",
       "ok": true,
-      "count": 76,
+      "count": 75,
       "employer": "T-Mobile"
     },
     {
@@ -110,14 +110,14 @@
     },
     {
       "name": "pwc",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 7,
       "employer": "PwC"
     },
     {
       "name": "bakertilly",
       "ok": true,
-      "count": 32,
+      "count": 33,
       "employer": "Baker Tilly"
     },
     {
@@ -135,7 +135,7 @@
     {
       "name": "crowe",
       "ok": true,
-      "count": 20,
+      "count": 21,
       "employer": "Crowe"
     },
     {
@@ -147,13 +147,13 @@
     {
       "name": "matchgroup",
       "ok": true,
-      "count": 73,
+      "count": 75,
       "employer": "Match Group"
     },
     {
       "name": "tecovas",
       "ok": true,
-      "count": 59,
+      "count": 57,
       "employer": "Tecovas"
     },
     {
@@ -171,7 +171,7 @@
     {
       "name": "crisp",
       "ok": true,
-      "count": 27,
+      "count": 28,
       "employer": "Crisp"
     },
     {
