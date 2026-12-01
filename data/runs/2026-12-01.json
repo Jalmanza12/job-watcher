@@ -1,13 +1,12 @@
 {
   "run_date": "2026-12-01",
-  "run_time": "2026-12-01T16:04:02Z",
+  "run_time": "2026-12-01T18:30:31Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 609,
-      "error": "",
-      "kept": true
+      "count": 618,
+      "error": ""
     },
     {
       "name": "tyson",
@@ -18,9 +17,8 @@
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 405,
-      "error": "",
-      "kept": true
+      "count": 406,
+      "error": ""
     },
     {
       "name": "simmons",
@@ -31,9 +29,8 @@
     {
       "name": "pg",
       "ok": true,
-      "count": 382,
-      "error": "",
-      "kept": true
+      "count": 384,
+      "error": ""
     },
     {
       "name": "kraftheinz",
@@ -44,9 +41,9 @@
     },
     {
       "name": "mars",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 56,
+      "error": ""
     },
     {
       "name": "smucker",
@@ -57,14 +54,13 @@
     {
       "name": "att",
       "ok": true,
-      "count": 163,
-      "error": "",
-      "kept": true
+      "count": 173,
+      "error": ""
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 76,
+      "count": 77,
       "error": ""
     },
     {
@@ -77,22 +73,19 @@
       "name": "kimberlyclark",
       "ok": true,
       "count": 16,
-      "error": "",
-      "kept": true
+      "error": ""
     },
     {
       "name": "capitalone",
       "ok": true,
-      "count": 356,
-      "error": "",
-      "kept": true
+      "count": 357,
+      "error": ""
     },
     {
       "name": "fidelity",
       "ok": true,
       "count": 124,
-      "error": "",
-      "kept": true
+      "error": ""
     },
     {
       "name": "tmobile",
@@ -103,21 +96,21 @@
     {
       "name": "commercebank",
       "ok": true,
-      "count": 42,
+      "count": 43,
       "error": ""
     },
     {
       "name": "netsmart",
       "ok": true,
       "count": 21,
-      "error": "",
-      "kept": true
+      "error": ""
     },
     {
       "name": "pwc",
       "ok": true,
       "count": 7,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "bakertilly",
@@ -129,15 +122,13 @@
       "name": "rsm",
       "ok": true,
       "count": 41,
-      "error": "",
-      "kept": true
+      "error": ""
     },
     {
       "name": "protiviti",
       "ok": true,
       "count": 35,
-      "error": "",
-      "kept": true
+      "error": ""
     },
     {
       "name": "crowe",
@@ -160,7 +151,7 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 56,
+      "count": 49,
       "error": ""
     },
     {
@@ -184,13 +175,13 @@
     {
       "name": "spins",
       "ok": true,
-      "count": 9,
+      "count": 10,
       "error": ""
     },
     {
       "name": "pattern",
       "ok": true,
-      "count": 87,
+      "count": 86,
       "error": ""
     }
   ]
