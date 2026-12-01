@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-01T14:30:23Z",
+  "run_time": "2026-12-01T16:04:02Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 6,
-  "open": 3267,
-  "new_today": 25,
-  "removed_today": 29,
+  "open": 3263,
+  "new_today": 30,
+  "removed_today": 38,
   "sources": [
     {
       "name": "walmart",
@@ -51,7 +51,7 @@
     {
       "name": "smucker",
       "ok": true,
-      "count": 21,
+      "count": 20,
       "employer": "J.M. Smucker"
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 73,
+      "count": 76,
       "employer": "Toyota"
     },
     {
@@ -99,7 +99,7 @@
     {
       "name": "commercebank",
       "ok": true,
-      "count": 43,
+      "count": 42,
       "employer": "Commerce Bank"
     },
     {
@@ -135,7 +135,7 @@
     {
       "name": "crowe",
       "ok": true,
-      "count": 21,
+      "count": 20,
       "employer": "Crowe"
     },
     {
@@ -153,7 +153,7 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 57,
+      "count": 56,
       "employer": "Tecovas"
     },
     {
@@ -171,13 +171,13 @@
     {
       "name": "crisp",
       "ok": true,
-      "count": 28,
+      "count": 26,
       "employer": "Crisp"
     },
     {
       "name": "spins",
       "ok": true,
-      "count": 10,
+      "count": 9,
       "employer": "SPINS"
     },
     {

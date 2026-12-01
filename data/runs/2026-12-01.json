@@ -1,12 +1,13 @@
 {
   "run_date": "2026-12-01",
-  "run_time": "2026-12-01T14:30:23Z",
+  "run_time": "2026-12-01T16:04:02Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
       "count": 609,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "tyson",
@@ -18,7 +19,8 @@
       "name": "jbhunt",
       "ok": true,
       "count": 405,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "simmons",
@@ -30,13 +32,15 @@
       "name": "pg",
       "ok": true,
       "count": 382,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "kraftheinz",
       "ok": true,
       "count": 467,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "mars",
@@ -47,19 +51,20 @@
     {
       "name": "smucker",
       "ok": true,
-      "count": 21,
+      "count": 20,
       "error": ""
     },
     {
       "name": "att",
       "ok": true,
       "count": 163,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 73,
+      "count": 76,
       "error": ""
     },
     {
@@ -72,19 +77,22 @@
       "name": "kimberlyclark",
       "ok": true,
       "count": 16,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "capitalone",
       "ok": true,
       "count": 356,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "fidelity",
       "ok": true,
       "count": 124,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "tmobile",
@@ -95,14 +103,15 @@
     {
       "name": "commercebank",
       "ok": true,
-      "count": 43,
+      "count": 42,
       "error": ""
     },
     {
       "name": "netsmart",
       "ok": true,
       "count": 21,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "pwc",
@@ -120,18 +129,20 @@
       "name": "rsm",
       "ok": true,
       "count": 41,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "protiviti",
       "ok": true,
       "count": 35,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "crowe",
       "ok": true,
-      "count": 21,
+      "count": 20,
       "error": ""
     },
     {
@@ -149,7 +160,7 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 57,
+      "count": 56,
       "error": ""
     },
     {
@@ -167,13 +178,13 @@
     {
       "name": "crisp",
       "ok": true,
-      "count": 28,
+      "count": 26,
       "error": ""
     },
     {
       "name": "spins",
       "ok": true,
-      "count": 10,
+      "count": 9,
       "error": ""
     },
     {
