@@ -1,24 +1,24 @@
 {
   "run_date": "2026-12-02",
-  "run_time": "2026-12-02T15:07:52Z",
+  "run_time": "2026-12-02T18:30:26Z",
   "sources": [
     {
       "name": "walmart",
-      "ok": false,
-      "count": 0,
-      "error": "took longer than 240 s (rate-limited)"
+      "ok": true,
+      "count": 615,
+      "error": ""
     },
     {
       "name": "tyson",
       "ok": true,
-      "count": 18,
+      "count": 19,
       "error": ""
     },
     {
       "name": "jbhunt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 403,
+      "error": ""
     },
     {
       "name": "simmons",
@@ -28,9 +28,9 @@
     },
     {
       "name": "pg",
-      "ok": false,
-      "count": 0,
-      "error": "took longer than 240 s (rate-limited)"
+      "ok": true,
+      "count": 376,
+      "error": ""
     },
     {
       "name": "kraftheinz",
@@ -53,13 +53,13 @@
     {
       "name": "att",
       "ok": true,
-      "count": 177,
+      "count": 176,
       "error": ""
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 71,
+      "count": 74,
       "error": ""
     },
     {
@@ -83,19 +83,19 @@
     {
       "name": "fidelity",
       "ok": true,
-      "count": 126,
+      "count": 121,
       "error": ""
     },
     {
       "name": "tmobile",
       "ok": true,
-      "count": 78,
+      "count": 79,
       "error": ""
     },
     {
       "name": "commercebank",
       "ok": true,
-      "count": 43,
+      "count": 44,
       "error": ""
     },
     {
@@ -107,7 +107,7 @@
     {
       "name": "pwc",
       "ok": true,
-      "count": 8,
+      "count": 9,
       "error": ""
     },
     {
@@ -118,14 +118,14 @@
     },
     {
       "name": "rsm",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 43,
+      "error": ""
     },
     {
       "name": "protiviti",
       "ok": true,
-      "count": 34,
+      "count": 35,
       "error": ""
     },
     {
@@ -137,13 +137,13 @@
     {
       "name": "pariveda",
       "ok": true,
-      "count": 24,
+      "count": 25,
       "error": ""
     },
     {
       "name": "matchgroup",
       "ok": true,
-      "count": 76,
+      "count": 75,
       "error": ""
     },
     {
@@ -179,7 +179,7 @@
     {
       "name": "pattern",
       "ok": true,
-      "count": 86,
+      "count": 88,
       "error": ""
     }
   ]
