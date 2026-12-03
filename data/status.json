@@ -1,27 +1,27 @@
 {
-  "run_time": "2026-12-02T18:30:26Z",
+  "run_time": "2026-12-03T18:30:25Z",
   "first_run_date": "2026-11-26",
-  "days_with_success": 7,
-  "open": 3330,
-  "new_today": 99,
-  "removed_today": 107,
+  "days_with_success": 8,
+  "open": 3334,
+  "new_today": 83,
+  "removed_today": 81,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 615,
+      "count": 607,
       "employer": "Walmart"
     },
     {
       "name": "tyson",
       "ok": true,
-      "count": 19,
+      "count": 17,
       "employer": "Tyson Foods"
     },
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 403,
+      "count": 408,
       "employer": "J.B. Hunt"
     },
     {
@@ -33,13 +33,13 @@
     {
       "name": "pg",
       "ok": true,
-      "count": 376,
+      "count": 381,
       "employer": "P&G"
     },
     {
       "name": "kraftheinz",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 477,
       "employer": "Kraft Heinz"
     },
     {
@@ -51,7 +51,7 @@
     {
       "name": "smucker",
       "ok": true,
-      "count": 20,
+      "count": 18,
       "employer": "J.M. Smucker"
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 74,
+      "count": 76,
       "employer": "Toyota"
     },
     {
@@ -87,13 +87,13 @@
     {
       "name": "fidelity",
       "ok": true,
-      "count": 121,
+      "count": 125,
       "employer": "Fidelity"
     },
     {
       "name": "tmobile",
       "ok": true,
-      "count": 79,
+      "count": 82,
       "employer": "T-Mobile"
     },
     {
@@ -110,8 +110,8 @@
     },
     {
       "name": "pwc",
-      "ok": true,
-      "count": 9,
+      "ok": false,
+      "count": 0,
       "employer": "PwC"
     },
     {
@@ -123,13 +123,13 @@
     {
       "name": "rsm",
       "ok": true,
-      "count": 43,
+      "count": 40,
       "employer": "RSM"
     },
     {
       "name": "protiviti",
       "ok": true,
-      "count": 35,
+      "count": 36,
       "employer": "Protiviti"
     },
     {
@@ -147,13 +147,13 @@
     {
       "name": "matchgroup",
       "ok": true,
-      "count": 75,
+      "count": 73,
       "employer": "Match Group"
     },
     {
       "name": "tecovas",
       "ok": true,
-      "count": 47,
+      "count": 38,
       "employer": "Tecovas"
     },
     {
