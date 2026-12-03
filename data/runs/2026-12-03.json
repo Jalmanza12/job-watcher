@@ -1,42 +1,47 @@
 {
   "run_date": "2026-12-03",
-  "run_time": "2026-12-03T18:30:25Z",
+  "run_time": "2026-12-03T19:31:03Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 607,
+      "count": 604,
       "error": ""
     },
     {
       "name": "tyson",
       "ok": true,
       "count": 17,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "jbhunt",
       "ok": true,
       "count": 408,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "simmons",
       "ok": true,
       "count": 7,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "pg",
       "ok": true,
       "count": 381,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "kraftheinz",
       "ok": true,
       "count": 477,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "mars",
@@ -48,18 +53,20 @@
       "name": "smucker",
       "ok": true,
       "count": 18,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "att",
       "ok": true,
       "count": 176,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 76,
+      "count": 77,
       "error": ""
     },
     {
@@ -72,37 +79,42 @@
       "name": "kimberlyclark",
       "ok": true,
       "count": 14,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "capitalone",
       "ok": false,
       "count": 0,
-      "error": "took longer than 240 s (rate-limited)"
+      "error": "HTTP 429 (after 3 retries)"
     },
     {
       "name": "fidelity",
       "ok": true,
       "count": 125,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "tmobile",
       "ok": true,
       "count": 82,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "commercebank",
       "ok": true,
       "count": 44,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "netsmart",
       "ok": true,
       "count": 20,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "pwc",
@@ -114,19 +126,22 @@
       "name": "bakertilly",
       "ok": true,
       "count": 33,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "rsm",
       "ok": true,
       "count": 40,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "protiviti",
       "ok": true,
       "count": 36,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "crowe",
@@ -155,7 +170,7 @@
     {
       "name": "highradius",
       "ok": true,
-      "count": 64,
+      "count": 65,
       "error": ""
     },
     {

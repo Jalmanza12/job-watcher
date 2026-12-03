@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-03T18:30:25Z",
+  "run_time": "2026-12-03T19:31:03Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 8,
-  "open": 3334,
-  "new_today": 83,
-  "removed_today": 81,
+  "open": 3333,
+  "new_today": 88,
+  "removed_today": 87,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 607,
+      "count": 604,
       "employer": "Walmart"
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 76,
+      "count": 77,
       "employer": "Toyota"
     },
     {
@@ -159,7 +159,7 @@
     {
       "name": "highradius",
       "ok": true,
-      "count": 64,
+      "count": 65,
       "employer": "HighRadius"
     },
     {
