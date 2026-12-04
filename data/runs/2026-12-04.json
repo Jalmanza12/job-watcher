@@ -1,0 +1,186 @@
+{
+  "run_date": "2026-12-04",
+  "run_time": "2026-12-04T13:26:48Z",
+  "sources": [
+    {
+      "name": "walmart",
+      "ok": true,
+      "count": 594,
+      "error": ""
+    },
+    {
+      "name": "tyson",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "jbhunt",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "simmons",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "pg",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "kraftheinz",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "mars",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "smucker",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "att",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "toyota",
+      "ok": true,
+      "count": 74,
+      "error": ""
+    },
+    {
+      "name": "mckesson",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "kimberlyclark",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "capitalone",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "fidelity",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "tmobile",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "commercebank",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "netsmart",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "pwc",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "bakertilly",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "rsm",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "protiviti",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "crowe",
+      "ok": false,
+      "count": 0,
+      "error": "HTTP 429 (after 3 retries)"
+    },
+    {
+      "name": "pariveda",
+      "ok": true,
+      "count": 24,
+      "error": ""
+    },
+    {
+      "name": "matchgroup",
+      "ok": true,
+      "count": 73,
+      "error": ""
+    },
+    {
+      "name": "tecovas",
+      "ok": true,
+      "count": 42,
+      "error": ""
+    },
+    {
+      "name": "highradius",
+      "ok": true,
+      "count": 66,
+      "error": ""
+    },
+    {
+      "name": "payit",
+      "ok": true,
+      "count": 7,
+      "error": ""
+    },
+    {
+      "name": "crisp",
+      "ok": true,
+      "count": 25,
+      "error": ""
+    },
+    {
+      "name": "spins",
+      "ok": true,
+      "count": 10,
+      "error": ""
+    },
+    {
+      "name": "pattern",
+      "ok": true,
+      "count": 87,
+      "error": ""
+    }
+  ]
+}
