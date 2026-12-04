@@ -1,45 +1,45 @@
 {
-  "run_time": "2026-12-04T13:26:48Z",
+  "run_time": "2026-12-04T23:30:51Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 9,
-  "open": 3316,
-  "new_today": 1,
-  "removed_today": 25,
+  "open": 3338,
+  "new_today": 85,
+  "removed_today": 94,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 594,
+      "count": 606,
       "employer": "Walmart"
     },
     {
       "name": "tyson",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 17,
       "employer": "Tyson Foods"
     },
     {
       "name": "jbhunt",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 407,
       "employer": "J.B. Hunt"
     },
     {
       "name": "simmons",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 6,
       "employer": "Simmons Bank"
     },
     {
       "name": "pg",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 380,
       "employer": "P&G"
     },
     {
       "name": "kraftheinz",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 481,
       "employer": "Kraft Heinz"
     },
     {
@@ -50,20 +50,20 @@
     },
     {
       "name": "smucker",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 15,
       "employer": "J.M. Smucker"
     },
     {
       "name": "att",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 177,
       "employer": "AT&T"
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 74,
+      "count": 75,
       "employer": "Toyota"
     },
     {
@@ -74,38 +74,38 @@
     },
     {
       "name": "kimberlyclark",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 16,
       "employer": "Kimberly-Clark"
     },
     {
       "name": "capitalone",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 348,
       "employer": "Capital One"
     },
     {
       "name": "fidelity",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 125,
       "employer": "Fidelity"
     },
     {
       "name": "tmobile",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 89,
       "employer": "T-Mobile"
     },
     {
       "name": "commercebank",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 44,
       "employer": "Commerce Bank"
     },
     {
       "name": "netsmart",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 19,
       "employer": "Netsmart"
     },
     {
@@ -116,44 +116,44 @@
     },
     {
       "name": "bakertilly",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 34,
       "employer": "Baker Tilly"
     },
     {
       "name": "rsm",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 41,
       "employer": "RSM"
     },
     {
       "name": "protiviti",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 35,
       "employer": "Protiviti"
     },
     {
       "name": "crowe",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 20,
       "employer": "Crowe"
     },
     {
       "name": "pariveda",
       "ok": true,
-      "count": 24,
+      "count": 23,
       "employer": "Pariveda"
     },
     {
       "name": "matchgroup",
       "ok": true,
-      "count": 73,
+      "count": 74,
       "employer": "Match Group"
     },
     {
       "name": "tecovas",
       "ok": true,
-      "count": 42,
+      "count": 44,
       "employer": "Tecovas"
     },
     {
@@ -183,7 +183,7 @@
     {
       "name": "pattern",
       "ok": true,
-      "count": 87,
+      "count": 88,
       "employer": "Pattern"
     }
   ]

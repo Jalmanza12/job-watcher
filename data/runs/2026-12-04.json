@@ -1,42 +1,42 @@
 {
   "run_date": "2026-12-04",
-  "run_time": "2026-12-04T13:26:48Z",
+  "run_time": "2026-12-04T23:30:51Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 594,
+      "count": 606,
       "error": ""
     },
     {
       "name": "tyson",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 17,
+      "error": ""
     },
     {
       "name": "jbhunt",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 407,
+      "error": ""
     },
     {
       "name": "simmons",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 6,
+      "error": ""
     },
     {
       "name": "pg",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 380,
+      "error": ""
     },
     {
       "name": "kraftheinz",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 481,
+      "error": ""
     },
     {
       "name": "mars",
@@ -46,20 +46,20 @@
     },
     {
       "name": "smucker",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 15,
+      "error": ""
     },
     {
       "name": "att",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 177,
+      "error": ""
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 74,
+      "count": 75,
       "error": ""
     },
     {
@@ -70,39 +70,39 @@
     },
     {
       "name": "kimberlyclark",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 16,
+      "error": ""
     },
     {
       "name": "capitalone",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 348,
+      "error": ""
     },
     {
       "name": "fidelity",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 125,
+      "error": ""
     },
     {
       "name": "tmobile",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 89,
+      "error": ""
     },
     {
       "name": "commercebank",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 44,
+      "error": ""
     },
     {
       "name": "netsmart",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 19,
+      "error": ""
     },
     {
       "name": "pwc",
@@ -112,44 +112,44 @@
     },
     {
       "name": "bakertilly",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 34,
+      "error": ""
     },
     {
       "name": "rsm",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 41,
+      "error": ""
     },
     {
       "name": "protiviti",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 35,
+      "error": ""
     },
     {
       "name": "crowe",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 20,
+      "error": ""
     },
     {
       "name": "pariveda",
       "ok": true,
-      "count": 24,
+      "count": 23,
       "error": ""
     },
     {
       "name": "matchgroup",
       "ok": true,
-      "count": 73,
+      "count": 74,
       "error": ""
     },
     {
       "name": "tecovas",
       "ok": true,
-      "count": 42,
+      "count": 44,
       "error": ""
     },
     {
@@ -179,7 +179,7 @@
     {
       "name": "pattern",
       "ok": true,
-      "count": 87,
+      "count": 88,
       "error": ""
     }
   ]
