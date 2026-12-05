@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-04T23:30:51Z",
+  "run_time": "2026-12-05T00:58:07Z",
   "first_run_date": "2026-11-26",
-  "days_with_success": 9,
-  "open": 3338,
-  "new_today": 85,
-  "removed_today": 94,
+  "days_with_success": 10,
+  "open": 3340,
+  "new_today": 2,
+  "removed_today": 0,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 606,
+      "count": 608,
       "employer": "Walmart"
     },
     {
@@ -32,14 +32,14 @@
     },
     {
       "name": "pg",
-      "ok": true,
-      "count": 380,
+      "ok": false,
+      "count": 0,
       "employer": "P&G"
     },
     {
       "name": "kraftheinz",
-      "ok": true,
-      "count": 481,
+      "ok": false,
+      "count": 0,
       "employer": "Kraft Heinz"
     },
     {
@@ -56,8 +56,8 @@
     },
     {
       "name": "att",
-      "ok": true,
-      "count": 177,
+      "ok": false,
+      "count": 0,
       "employer": "AT&T"
     },
     {
@@ -80,8 +80,8 @@
     },
     {
       "name": "capitalone",
-      "ok": true,
-      "count": 348,
+      "ok": false,
+      "count": 0,
       "employer": "Capital One"
     },
     {
@@ -92,14 +92,14 @@
     },
     {
       "name": "tmobile",
-      "ok": true,
-      "count": 89,
+      "ok": false,
+      "count": 0,
       "employer": "T-Mobile"
     },
     {
       "name": "commercebank",
-      "ok": true,
-      "count": 44,
+      "ok": false,
+      "count": 0,
       "employer": "Commerce Bank"
     },
     {
