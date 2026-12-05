@@ -1,11 +1,11 @@
 {
   "run_date": "2026-12-05",
-  "run_time": "2026-12-05T00:58:07Z",
+  "run_time": "2026-12-05T15:37:05Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 608,
+      "count": 601,
       "error": ""
     },
     {
@@ -17,13 +17,13 @@
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 407,
+      "count": 405,
       "error": ""
     },
     {
       "name": "simmons",
       "ok": true,
-      "count": 6,
+      "count": 7,
       "error": ""
     },
     {
@@ -48,18 +48,19 @@
       "name": "smucker",
       "ok": true,
       "count": 15,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "att",
       "ok": false,
       "count": 0,
-      "error": "took longer than 240 s (rate-limited)"
+      "error": "HTTP 429 (after 3 retries)"
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 75,
+      "count": 67,
       "error": ""
     },
     {
@@ -72,25 +73,27 @@
       "name": "kimberlyclark",
       "ok": true,
       "count": 16,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "capitalone",
-      "ok": false,
-      "count": 0,
-      "error": "took longer than 240 s (rate-limited)"
+      "ok": true,
+      "count": 351,
+      "error": ""
     },
     {
       "name": "fidelity",
       "ok": true,
       "count": 125,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "tmobile",
       "ok": false,
       "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "error": "took longer than 240 s (rate-limited)"
     },
     {
       "name": "commercebank",
@@ -114,7 +117,8 @@
       "name": "bakertilly",
       "ok": true,
       "count": 34,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "rsm",

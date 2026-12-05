@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-05T00:58:07Z",
+  "run_time": "2026-12-05T15:37:05Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 10,
-  "open": 3340,
-  "new_today": 2,
-  "removed_today": 0,
+  "open": 3327,
+  "new_today": 6,
+  "removed_today": 17,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 608,
+      "count": 601,
       "employer": "Walmart"
     },
     {
@@ -21,13 +21,13 @@
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 407,
+      "count": 405,
       "employer": "J.B. Hunt"
     },
     {
       "name": "simmons",
       "ok": true,
-      "count": 6,
+      "count": 7,
       "employer": "Simmons Bank"
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 75,
+      "count": 67,
       "employer": "Toyota"
     },
     {
@@ -80,8 +80,8 @@
     },
     {
       "name": "capitalone",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 351,
       "employer": "Capital One"
     },
     {
