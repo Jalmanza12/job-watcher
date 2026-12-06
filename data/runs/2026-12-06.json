@@ -1,13 +1,12 @@
 {
   "run_date": "2026-12-06",
-  "run_time": "2026-12-06T07:30:12Z",
+  "run_time": "2026-12-06T14:33:00Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 604,
-      "error": "",
-      "kept": true
+      "count": 601,
+      "error": ""
     },
     {
       "name": "tyson",
@@ -35,9 +34,9 @@
     },
     {
       "name": "kraftheinz",
-      "ok": false,
-      "count": 0,
-      "error": "took longer than 240 s (rate-limited)"
+      "ok": true,
+      "count": 482,
+      "error": ""
     },
     {
       "name": "mars",
@@ -53,9 +52,9 @@
     },
     {
       "name": "att",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 168,
+      "error": ""
     },
     {
       "name": "toyota",
@@ -83,9 +82,9 @@
     },
     {
       "name": "fidelity",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 125,
+      "error": ""
     },
     {
       "name": "tmobile",
@@ -95,22 +94,21 @@
     },
     {
       "name": "commercebank",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 44,
+      "error": ""
     },
     {
       "name": "netsmart",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 19,
+      "error": ""
     },
     {
       "name": "pwc",
       "ok": true,
       "count": 9,
-      "error": "",
-      "kept": true
+      "error": ""
     },
     {
       "name": "bakertilly",
