@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-06T00:02:23Z",
+  "run_time": "2026-12-06T07:30:12Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 11,
   "open": 3328,
-  "new_today": 0,
-  "removed_today": 2,
+  "new_today": 3,
+  "removed_today": 5,
   "sources": [
     {
       "name": "walmart",
@@ -32,8 +32,8 @@
     },
     {
       "name": "pg",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 381,
       "employer": "P&G"
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 67,
+      "count": 66,
       "employer": "Toyota"
     },
     {
@@ -92,8 +92,8 @@
     },
     {
       "name": "tmobile",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 89,
       "employer": "T-Mobile"
     },
     {
@@ -122,14 +122,14 @@
     },
     {
       "name": "rsm",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 41,
       "employer": "RSM"
     },
     {
       "name": "protiviti",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 35,
       "employer": "Protiviti"
     },
     {

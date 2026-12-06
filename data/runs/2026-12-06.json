@@ -1,12 +1,13 @@
 {
   "run_date": "2026-12-06",
-  "run_time": "2026-12-06T00:02:23Z",
+  "run_time": "2026-12-06T07:30:12Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
       "count": 604,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "tyson",
@@ -28,15 +29,15 @@
     },
     {
       "name": "pg",
-      "ok": false,
-      "count": 0,
-      "error": "took longer than 240 s (rate-limited)"
+      "ok": true,
+      "count": 381,
+      "error": ""
     },
     {
       "name": "kraftheinz",
       "ok": false,
       "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "error": "took longer than 240 s (rate-limited)"
     },
     {
       "name": "mars",
@@ -59,7 +60,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 67,
+      "count": 66,
       "error": ""
     },
     {
@@ -88,9 +89,9 @@
     },
     {
       "name": "tmobile",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 89,
+      "error": ""
     },
     {
       "name": "commercebank",
@@ -108,7 +109,8 @@
       "name": "pwc",
       "ok": true,
       "count": 9,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "bakertilly",
@@ -118,15 +120,15 @@
     },
     {
       "name": "rsm",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 41,
+      "error": ""
     },
     {
       "name": "protiviti",
-      "ok": false,
-      "count": 0,
-      "error": "HTTP 429 (after 3 retries)"
+      "ok": true,
+      "count": 35,
+      "error": ""
     },
     {
       "name": "crowe",
