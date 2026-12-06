@@ -1,11 +1,11 @@
 {
   "run_date": "2026-12-06",
-  "run_time": "2026-12-06T14:33:00Z",
+  "run_time": "2026-12-06T18:39:30Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 601,
+      "count": 604,
       "error": ""
     },
     {
@@ -17,7 +17,7 @@
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 405,
+      "count": 406,
       "error": ""
     },
     {
@@ -35,7 +35,7 @@
     {
       "name": "kraftheinz",
       "ok": true,
-      "count": 482,
+      "count": 481,
       "error": ""
     },
     {
@@ -53,7 +53,7 @@
     {
       "name": "att",
       "ok": true,
-      "count": 168,
+      "count": 169,
       "error": ""
     },
     {
@@ -108,7 +108,8 @@
       "name": "pwc",
       "ok": true,
       "count": 9,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "bakertilly",
@@ -149,7 +150,7 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 44,
+      "count": 43,
       "error": ""
     },
     {

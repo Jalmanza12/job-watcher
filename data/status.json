@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-06T14:33:00Z",
+  "run_time": "2026-12-06T18:39:30Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 11,
-  "open": 3317,
-  "new_today": 5,
-  "removed_today": 16,
+  "open": 3320,
+  "new_today": 8,
+  "removed_today": 18,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 601,
+      "count": 604,
       "employer": "Walmart"
     },
     {
@@ -21,7 +21,7 @@
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 405,
+      "count": 406,
       "employer": "J.B. Hunt"
     },
     {
@@ -39,7 +39,7 @@
     {
       "name": "kraftheinz",
       "ok": true,
-      "count": 482,
+      "count": 481,
       "employer": "Kraft Heinz"
     },
     {
@@ -57,7 +57,7 @@
     {
       "name": "att",
       "ok": true,
-      "count": 168,
+      "count": 169,
       "employer": "AT&T"
     },
     {
@@ -153,7 +153,7 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 44,
+      "count": 43,
       "employer": "Tecovas"
     },
     {
