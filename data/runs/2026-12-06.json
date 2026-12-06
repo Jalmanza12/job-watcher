@@ -1,6 +1,6 @@
 {
   "run_date": "2026-12-06",
-  "run_time": "2026-12-06T18:39:30Z",
+  "run_time": "2026-12-06T20:29:47Z",
   "sources": [
     {
       "name": "walmart",
@@ -12,7 +12,8 @@
       "name": "tyson",
       "ok": true,
       "count": 17,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "jbhunt",
@@ -24,19 +25,22 @@
       "name": "simmons",
       "ok": true,
       "count": 7,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "pg",
       "ok": true,
       "count": 381,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "kraftheinz",
       "ok": true,
       "count": 481,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "mars",
@@ -54,7 +58,8 @@
       "name": "att",
       "ok": true,
       "count": 169,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "toyota",
@@ -72,7 +77,8 @@
       "name": "kimberlyclark",
       "ok": true,
       "count": 16,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "capitalone",
@@ -84,25 +90,29 @@
       "name": "fidelity",
       "ok": true,
       "count": 125,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "tmobile",
       "ok": true,
       "count": 89,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "commercebank",
       "ok": true,
       "count": 44,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "netsmart",
       "ok": true,
       "count": 19,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "pwc",
@@ -121,13 +131,15 @@
       "name": "rsm",
       "ok": true,
       "count": 41,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "protiviti",
       "ok": true,
       "count": 35,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "crowe",
