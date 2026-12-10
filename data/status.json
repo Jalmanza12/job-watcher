@@ -1,69 +1,69 @@
 {
-  "run_time": "2026-12-07T08:08:07Z",
+  "run_time": "2026-12-10T03:43:48Z",
   "first_run_date": "2026-11-26",
-  "days_with_success": 12,
-  "open": 3319,
-  "new_today": 2,
-  "removed_today": 3,
+  "days_with_success": 13,
+  "open": 3386,
+  "new_today": 353,
+  "removed_today": 301,
   "sources": [
     {
       "name": "walmart",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 622,
       "employer": "Walmart"
     },
     {
       "name": "tyson",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 18,
       "employer": "Tyson Foods"
     },
     {
       "name": "jbhunt",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 403,
       "employer": "J.B. Hunt"
     },
     {
       "name": "simmons",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 9,
       "employer": "Simmons Bank"
     },
     {
       "name": "pg",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 383,
       "employer": "P&G"
     },
     {
       "name": "kraftheinz",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 487,
       "employer": "Kraft Heinz"
     },
     {
       "name": "mars",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 49,
       "employer": "Mars"
     },
     {
       "name": "smucker",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 16,
       "employer": "J.M. Smucker"
     },
     {
       "name": "att",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 180,
       "employer": "AT&T"
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 66,
+      "count": 73,
       "employer": "Toyota"
     },
     {
@@ -74,38 +74,38 @@
     },
     {
       "name": "kimberlyclark",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 20,
       "employer": "Kimberly-Clark"
     },
     {
       "name": "capitalone",
       "ok": true,
-      "count": 351,
+      "count": 357,
       "employer": "Capital One"
     },
     {
       "name": "fidelity",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 130,
       "employer": "Fidelity"
     },
     {
       "name": "tmobile",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 95,
       "employer": "T-Mobile"
     },
     {
       "name": "commercebank",
       "ok": true,
-      "count": 44,
+      "count": 48,
       "employer": "Commerce Bank"
     },
     {
       "name": "netsmart",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 18,
       "employer": "Netsmart"
     },
     {
@@ -116,32 +116,32 @@
     },
     {
       "name": "bakertilly",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 42,
       "employer": "Baker Tilly"
     },
     {
       "name": "rsm",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 44,
       "employer": "RSM"
     },
     {
       "name": "protiviti",
-      "ok": false,
-      "count": 0,
+      "ok": true,
+      "count": 29,
       "employer": "Protiviti"
     },
     {
       "name": "crowe",
       "ok": true,
-      "count": 20,
+      "count": 21,
       "employer": "Crowe"
     },
     {
       "name": "pariveda",
       "ok": true,
-      "count": 23,
+      "count": 18,
       "employer": "Pariveda"
     },
     {
@@ -153,25 +153,25 @@
     {
       "name": "tecovas",
       "ok": true,
-      "count": 42,
+      "count": 44,
       "employer": "Tecovas"
     },
     {
       "name": "highradius",
       "ok": true,
-      "count": 66,
+      "count": 67,
       "employer": "HighRadius"
     },
     {
       "name": "payit",
       "ok": true,
-      "count": 7,
+      "count": 6,
       "employer": "PayIt"
     },
     {
       "name": "crisp",
       "ok": true,
-      "count": 25,
+      "count": 23,
       "employer": "Crisp"
     },
     {
@@ -183,7 +183,7 @@
     {
       "name": "pattern",
       "ok": true,
-      "count": 87,
+      "count": 91,
       "employer": "Pattern"
     }
   ]
