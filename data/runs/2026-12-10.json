@@ -1,11 +1,11 @@
 {
   "run_date": "2026-12-10",
-  "run_time": "2026-12-10T03:43:48Z",
+  "run_time": "2026-12-10T18:54:27Z",
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 622,
+      "count": 614,
       "error": ""
     },
     {
@@ -17,13 +17,13 @@
     {
       "name": "jbhunt",
       "ok": true,
-      "count": 403,
+      "count": 399,
       "error": ""
     },
     {
       "name": "simmons",
       "ok": true,
-      "count": 9,
+      "count": 8,
       "error": ""
     },
     {
@@ -35,14 +35,15 @@
     {
       "name": "kraftheinz",
       "ok": true,
-      "count": 487,
+      "count": 493,
       "error": ""
     },
     {
       "name": "mars",
       "ok": true,
       "count": 49,
-      "error": ""
+      "error": "",
+      "kept": true
     },
     {
       "name": "smucker",
@@ -53,13 +54,13 @@
     {
       "name": "att",
       "ok": true,
-      "count": 180,
+      "count": 176,
       "error": ""
     },
     {
       "name": "toyota",
       "ok": true,
-      "count": 73,
+      "count": 67,
       "error": ""
     },
     {
@@ -77,25 +78,25 @@
     {
       "name": "capitalone",
       "ok": true,
-      "count": 357,
+      "count": 349,
       "error": ""
     },
     {
       "name": "fidelity",
       "ok": true,
-      "count": 130,
+      "count": 133,
       "error": ""
     },
     {
       "name": "tmobile",
       "ok": true,
-      "count": 95,
+      "count": 98,
       "error": ""
     },
     {
       "name": "commercebank",
       "ok": true,
-      "count": 48,
+      "count": 49,
       "error": ""
     },
     {
@@ -113,13 +114,13 @@
     {
       "name": "bakertilly",
       "ok": true,
-      "count": 42,
+      "count": 45,
       "error": ""
     },
     {
       "name": "rsm",
       "ok": true,
-      "count": 44,
+      "count": 45,
       "error": ""
     },
     {
@@ -143,19 +144,19 @@
     {
       "name": "matchgroup",
       "ok": true,
-      "count": 74,
+      "count": 75,
       "error": ""
     },
     {
       "name": "tecovas",
       "ok": true,
-      "count": 44,
+      "count": 42,
       "error": ""
     },
     {
       "name": "highradius",
       "ok": true,
-      "count": 67,
+      "count": 63,
       "error": ""
     },
     {
@@ -167,7 +168,7 @@
     {
       "name": "crisp",
       "ok": true,
-      "count": 23,
+      "count": 21,
       "error": ""
     },
     {
@@ -179,7 +180,7 @@
     {
       "name": "pattern",
       "ok": true,
-      "count": 91,
+      "count": 87,
       "error": ""
     }
   ]
