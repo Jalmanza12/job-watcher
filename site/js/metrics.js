@@ -194,7 +194,14 @@
     return AREA_CODES.test(loc) && !/argentina/i.test(loc);
   }
 
-  const api = { isUS, isMyArea, parseCSV, daysBetween, addDays, runDate, allDates, median, newOn, removedOn,
+  // Internship titles ("Finance Intern", "Summer Internship"), not "International"
+  // and not "Intern Conversion" (those are full-time offers).
+  function isInternship(title) {
+    const t = (title || "").toLowerCase();
+    return /(?<![a-z])internships?(?![a-z])|(?<![a-z])interns?(?![a-z])/.test(t) && !/intern conversion/.test(t);
+  }
+
+  const api = { isUS, isMyArea, isInternship, parseCSV, daysBetween, addDays, runDate, allDates, median, newOn, removedOn,
                 newPerDay, removedPerDay, openByEmployer, daysOpen, removedWithin7, topLocations,
                 trackedByFirstSeen };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -9,9 +9,13 @@ Engineers, scientists, IT systems analysts and managers are out.
 The rule reads only the job title (lower-cased, whole words), in this order:
 
   1. SENIOR-LEVEL word present (e.g. "manager", "director")  -> OUT
+  1b. INTERNSHIP that is not a full-time summer one            -> OUT
+      (names fall/spring/winter/semester/co-op/part-time etc. and not
+      "summer", or is a recruiting event like an "Internship Summit")
   2. STRONG phrase present (e.g. "fp&a", "data analyst")     -> IN
   3. EXCLUDE word present (e.g. "engineer", "security")       -> OUT
   4. "analytics" present (e.g. "Marketing Analytics Intern")  -> IN
+  4b. INTERNSHIP AND a DOMAIN or INTERN word ("Finance Intern") -> IN
   5. "analyst" AND a DOMAIN word (e.g. "Risk Analyst")         -> IN
   6. anything else                                             -> OUT
 
@@ -67,6 +71,34 @@ DOMAIN_WORDS = [
 ]
 
 
+# Internships: full-time SUMMER internships in my fields are in.
+INTERN_WORDS = ["intern", "interns", "internship", "internships"]
+
+# Not a full-time summer internship (unless the title also says "summer").
+NOT_SUMMER_WORDS = [
+    "fall", "autumn", "spring", "winter", "january", "february", "semester",
+    "co-op", "coop", "part-time", "part time", "thesis", "traineeship",
+    "6 months", "6+ months", "12-month", "annual",
+]
+# Recruiting events, not jobs: always out.
+EVENT_WORDS = ["summit", "event", "week"]
+
+# Extra fields that count for internships (on top of DOMAIN_WORDS), so
+# "Operations Internship" or "Product Supply Internship" are in.
+INTERN_DOMAIN_WORDS = [
+    "operations", "consulting", "business performance", "product supply",
+    "commercial", "s&op", "brokerage", "truckload", "intermodal",
+    "capacity solutions", "brand",
+]
+# Internship fields that are not mine (lab / design research).
+INTERN_EXCLUDE_WORDS = ["r&d", "research and development", "user experience", "ux"]
+
+
+def is_internship(title: str) -> bool:
+    t = " ".join((title or "").lower().split())
+    return any(_has(t, w) for w in INTERN_WORDS)
+
+
 def _has(title: str, phrase: str) -> bool:
     """Whole-word match: 'data' matches 'Data Analyst' but not 'database'."""
     return re.search(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])", title) is not None
@@ -78,10 +110,20 @@ def in_role(title: str) -> bool:
         return False
     if any(_has(t, w) for w in SENIOR_WORDS):
         return False
+    intern = any(_has(t, w) for w in INTERN_WORDS)
+    if intern:
+        if any(_has(t, w) for w in EVENT_WORDS):
+            return False
+        if not _has(t, "summer") and any(_has(t, w) for w in NOT_SUMMER_WORDS):
+            return False
+        if any(_has(t, w) for w in INTERN_EXCLUDE_WORDS):
+            return False
     if any(_has(t, p) for p in STRONG_PHRASES):
         return True
     if any(_has(t, w) for w in EXCLUDE_WORDS):
         return False
     if _has(t, "analytics"):
+        return True
+    if intern and any(_has(t, w) for w in DOMAIN_WORDS + INTERN_DOMAIN_WORDS):
         return True
     return _has(t, "analyst") and any(_has(t, w) for w in DOMAIN_WORDS)

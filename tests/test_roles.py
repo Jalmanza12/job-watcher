@@ -29,9 +29,26 @@ IN = [
     "Senior Sales Analyst – Walmart Poultry",
     "Sr. Analyst, Ecommerce Sales and Customer Marketing",
     "Senior Analyst, Procurement",
+    # full-time summer internships in my fields
+    "Finance Internship, Summer 2027",
+    "Supply Chain & Logistics Intern",
+    "Operations Intern Summer 2027",
+    "Intern - Commercial Banking, Springfield (Summer 2027)",
+    "Demand Planning Intern",
+    "Spring/Summer 2027 Finance Intern",                   # says summer
 ]
 
 OUT = [
+    # internships that are not full-time summer ones, or not my field
+    "Operations Internship, Fall 2026",
+    "Operations Internship January 2027",
+    "Finance Winter Internship Summit",
+    "Sales Intern (6 Months)",
+    "IT Commercial Analytics Intern (Semester 2027) - P&G Management Internship Program",
+    "Research and Development Intern",
+    "Backend Engineer Intern",
+    "Intern - Human Resources (Summer 2027)",
+    "International Benefits Analyst",                      # "international" is not "intern"
     "Senior Software Engineer, Frontend (Consumer Engineering)",
     "Account Executive, Small Business",
     "Security Analyst",

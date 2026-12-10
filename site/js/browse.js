@@ -38,6 +38,7 @@
     const emp = $("#employer").value, loc = $("#location").value, days = $("#days").value;
     const [lo, hi] = days ? days.split("-").map(x => (x === "" ? Infinity : +x)) : [0, Infinity];
     const starredOnly = $("#starred-only").checked;
+    const internsOnly = $("#interns-only").checked;
     const where = $("#where").value;
     const placeOk = r => where === "all" || (where === "us" ? Metrics.isUS(r.location) : Metrics.isMyArea(r.location));
     const list = open.filter(r =>
@@ -47,6 +48,7 @@
       (!loc || (r.location || "Not listed") === loc) &&
       placeOk(r) &&
       (!days || (r.daysOpen >= lo && r.daysOpen <= hi)) &&
+      (!internsOnly || Metrics.isInternship(r.title)) &&
       (!starredOnly || stars.has(r.posting_id)));
     const dir = $("#sort").value === "old" ? 1 : -1;
     return list.sort((a, b) => dir * a.first_seen.localeCompare(b.first_seen) ||
@@ -105,7 +107,7 @@
   function rerender() { state.shown = PAGE; render(); }
   $("#role-mine").addEventListener("click", () => setRole(true));
   $("#role-all").addEventListener("click", () => setRole(false));
-  for (const id of ["#search", "#employer", "#location", "#days", "#sort", "#where", "#starred-only"]) {
+  for (const id of ["#search", "#employer", "#location", "#days", "#sort", "#where", "#interns-only", "#starred-only"]) {
     $(id).addEventListener(id === "#search" ? "input" : "change", rerender);
   }
   $("#more").addEventListener("click", () => { state.shown += PAGE; render(); });
