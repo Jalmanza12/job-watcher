@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-10T18:54:27Z",
+  "run_time": "2026-12-10T22:41:17Z",
   "first_run_date": "2026-11-26",
   "days_with_success": 13,
-  "open": 3361,
-  "new_today": 400,
-  "removed_today": 375,
+  "open": 3359,
+  "new_today": 407,
+  "removed_today": 385,
   "sources": [
     {
       "name": "walmart",
       "ok": true,
-      "count": 614,
+      "count": 613,
       "employer": "Walmart"
     },
     {
@@ -63,7 +63,7 @@
     {
       "name": "toyota",
       "ok": true,
-      "count": 67,
+      "count": 68,
       "employer": "Toyota"
     },
     {
@@ -81,7 +81,7 @@
     {
       "name": "capitalone",
       "ok": true,
-      "count": 349,
+      "count": 348,
       "employer": "Capital One"
     },
     {
@@ -135,7 +135,7 @@
     {
       "name": "crowe",
       "ok": true,
-      "count": 21,
+      "count": 22,
       "employer": "Crowe"
     },
     {
@@ -147,13 +147,13 @@
     {
       "name": "matchgroup",
       "ok": true,
-      "count": 75,
+      "count": 74,
       "employer": "Match Group"
     },
     {
       "name": "tecovas",
       "ok": true,
-      "count": 42,
+      "count": 43,
       "employer": "Tecovas"
     },
     {
@@ -183,7 +183,7 @@
     {
       "name": "pattern",
       "ok": true,
-      "count": 87,
+      "count": 85,
       "employer": "Pattern"
     }
   ]
